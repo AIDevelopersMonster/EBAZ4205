@@ -1,0 +1,39 @@
+/* EBAZ-28 Device Tree TEMPLATE — not standalone DTS and NOT a bootable DTB.
+ * Place this node inside the verified amba_pl bus node, only AFTER the
+ * matching AXI GPIO slave exists in PL and 0x41200000 is verified free.
+ * Do not copy until you have inspected parent address/size cells and clocks.
+ * This profile intentionally leaves the two lines free: Linux driver or
+ * userspace may own them, but not both at once.
+ */
+ebaz28_gpio: gpio@41200000 {
+    compatible = "xlnx,xps-gpio-1.00.a";
+    reg = <0x41200000 0x00010000>;
+    gpio-controller;
+    #gpio-cells = <2>;
+    xlnx,gpio-width = <2>;
+    xlnx,is-dual = <0>;
+    xlnx,all-inputs = <0>;
+    xlnx,dout-default = <0x00000003>;
+    xlnx,tri-default = <0x00000000>;
+    xlnx,interrupt-present = <0>;
+    status = "okay";
+};
+
+/* OPTIONAL OTHER PROFILE, not enabled by default:
+ * Add a gpio-leds node to the root (and include dt-bindings/gpio/gpio.h).
+ *   leds {
+ *       compatible = "gpio-leds";
+ *       led-red {
+ *           label = "ebaz28:red";
+ *           gpios = <&ebaz28_gpio 0 GPIO_ACTIVE_LOW>;
+ *           default-state = "off";
+ *       };
+ *       led-green {
+ *           label = "ebaz28:green";
+ *           gpios = <&ebaz28_gpio 1 GPIO_ACTIVE_LOW>;
+ *           default-state = "off";
+ *       };
+ *   };
+ * In this optional profile, lines belong to gpio-leds and are controlled via
+ * /sys/class/leds/.../brightness, not /sys/class/gpio/export.
+ */

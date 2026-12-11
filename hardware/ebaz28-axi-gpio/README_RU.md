@@ -1,0 +1,81 @@
+# EBAZ-28 — стандартный AXI GPIO внутри FPGA, без мигания
+
+**Статус на 2026-11-09:** подготовлены Tcl-вставка Vivado, XDC, шаблон Device Tree и тесты интерфейсного контракта. **Vivado сборка, синтез, DRC/STA, загрузка на плату и холодный boot не проверены.** Проект не переписывает NAND, FSBL, U-Boot или заводской bitstream.
+
+## Архитектура
+
+```text
+Zynq PS7 Cortex-A9 + PS DDR3 + ttyPS0
+        |
+        | M_AXI_GP0 / FCLK_CLK0
+        v
+    AXI Interconnect --> AXI GPIO v2.0 (2 outputs)
+                           | bit0 --> W14, красный LED
+                           | bit1 --> W13, зелёный LED
+
+Linux 4.6: Device Tree -> gpio-xilinx -> gpiochip -> /sys/class/gpio
+В будущем: Linux >=4.8 c GPIO chardev -> libgpiod (/dev/gpiochipN)
+Опционально: gpio-leds, тогда управление /sys/class/leds/...
+```
+
+Никакого blink-блока, таймера или heartbeat. Все значения выводов задаёт программное обеспечение. Не смешивать стандартный GPIO-контроллер с частным регистровым протоколом.
+
+### Регистр и битовый контракт
+
+Предлагаемый новый AXI диапазон — **0x41200000–0x4120FFFF** (нужно сверить с *полной* картой PS/PL и DTB). Это не адрес заводского устройства.
+
+| Смещение | Стандартный регистр AXI GPIO | Назначение |
+|---|---|---|
+| 0x00 | GPIO_DATA | 2 бита состояния LED: bit0 = W14 red, bit1 = W13 green; **0 = включить**, **1 = выключить** по референсной схеме |
+| 0x04 | GPIO_TRI | 0 = output, 1 = input/hi-Z, для обоих LED по умолчанию 0 |
+| 0x08/0x0c | GPIO2_DATA/TRI | Второй канал отключён |
+
+**Состояние после reset AXI GPIO:** `DATA=0b11`, `TRI=0`, оба LED выключены. До программирования PL и во время reset электрическое состояние не гарантировано. W13/W14, LVCMOS33, active-low основаны на независимых pin maps; проверить ревизию платы и напряжение FPGA IO-bank.
+
+## Linux API «как на Raspberry Pi»
+
+1. **Низкий уровень:** аппаратные AXI GPIO регистры. Драйвер или проверенное приложение может работать через них, но произвольные `/dev/mem` доступы не годятся для обычной эксплуатации.
+2. **Штатный драйвер Linux:** `gpio-xilinx`, DT `compatible = "xlnx,xps-gpio-1.00.a"`, `gpio-controller`, `#gpio-cells = <2>`. Ядро 4.6 умеет этот драйвер при условии соответствующей конфигурации `CONFIG_GPIO_XILINX`; проверить настройки *реального* ядра платы.
+3. **Приложение на текущем Linux 4.6:** при `CONFIG_GPIO_SYSFS` свободные GPIO управляются через `/sys/class/gpio/gpioN/{direction,value}`. Номер `N` **не фиксируем**: берем `base` нужного `gpiochipN` в рантайме.
+4. **Современный Linux:** после обновления ядра доступен GPIO character device (`/dev/gpiochipN`, ABI v1 появился в Linux 4.8), программы используют `libgpiod`. На исходном ядре 4.6 этого интерфейса может не быть.
+5. **Опционально** `gpio-leds`: ядро **захватывает** GPIO, создает `/sys/class/leds/ebaz28:red/brightness` и `...green...`. В таком режиме прямой `gpio/export` на тех же линиях выдает `busy`. Выбирать одну модель владения GPIO для каждого образа. `default-state="off"`, **нет** `linux,default-trigger="heartbeat"`.
+
+Пример управления только **после успешного boot нового test image** и регистрации **проверенного отдельного AXI GPIO gpiochip**:
+
+```sh
+# Найти основание gpiochip именно этого AXI GPIO: осмотреть label и of_node.
+ls -la /sys/class/gpio/
+for chip in /sys/class/gpio/gpiochip*; do
+    echo "$chip: $(cat "$chip/base" 2>/dev/null) $(cat "$chip/label" 2>/dev/null)"
+done
+# Пример с символическим GPIO_BASE; эти команды нельзя запускать до
+# успешной конфигурации PL и соответствующего DTB:
+# GPIO_BASE=$(cat /sys/class/gpio/gpiochipX/base)
+# echo "$GPIO_BASE" > /sys/class/gpio/export
+# echo high > "/sys/class/gpio/gpio${GPIO_BASE}/direction"  # raw high = LED off
+# echo 0 > "/sys/class/gpio/gpio${GPIO_BASE}/value"         # raw low = LED on
+# echo 1 > "/sys/class/gpio/gpio${GPIO_BASE}/value"         # raw high = LED off
+```
+
+Если драйвер `gpio-leds` привязан, управление идет через `brightness`, а не этот пример. Аппаратный порядок в XDC: bit0=red W14; bit1=green W13. Без доказанного `GPIO_ACTIVE_LOW` и фактического уровня на плате нельзя утверждать какую логику увидит LED.
+
+## Порядок работы
+
+1. **Безопасная инвентаризация заводской Linux:** выяснить `CONFIG_GPIO_XILINX`, `CONFIG_GPIO_SYSFS`, наличие gpiochip/driver, `/proc/device-tree/amba_pl`, PS UART и полный список PL-устройств. На этом этапе **только чтение**.
+2. **Исходный PS7:** новый Vivado block design должен использовать доверенные настройки PS/DDR3/MIO/PS UART, согласованные с FSBL/U-Boot. Данный Tcl **не создаёт** PS7 и не применяет generic PS preset. Имя клетки по умолчанию `processing_system7_0`.
+3. В Vivado Tcl Console в открытом, ранее проверенном новом BD:
+
+   ```tcl
+   source hardware/ebaz28-axi-gpio/add_axi_gpio_to_ps7.tcl
+   ebaz28_add_axi_gpio_leds processing_system7_0
+   ```
+
+   Скрипт добавляет стандартные IP: `axi_gpio:2.0`, `axi_interconnect:2.1`, `proc_sys_reset:5.0`, `xlconstant:1.1`, адрес и внешний порт `ebaz28_led_o[1:0]`. Предварительно проверьте, что `M_AXI_GP0` и `FCLK_CLK0` включены. **Скрипт не выполнялся в Vivado на CHUWI (Vivado там отсутствует).**
+4. Добавить `ebaz28_leds_reference.xdc`; убедиться в отсутствии конфликтов W13/W14 и корректности банка; `validate_bd_design`, HDL wrapper, synthesis, implementation, DRC/STA/route + сохранение SHA полученного test bitstream. Любое нарушение — STOP.
+5. В отдельном **тестовом** DTB отключить отсутствующие PL UARTLite `0x42C00000`, BRAM `0x40000000`, PL-зависимый GEM0/EMIO; включить `gpio@41200000` только после подтверждения, что AXI slave по адресу существует. **Не вставлять .dtsi.in автоматически:** это частичный шаблон внутри проверенной ветви amba_pl.
+6. Проверить физический PS UART recovery, надежность DDR3, безопасное охлаждение вентиляторов и холодный откат. Загрузка тестовой PL должна происходить до Linux через проверенный U-Boot/RAM-only workflow, **не** через горячий `/dev/xdevcfg` и **без NAND writes**.
+7. Успех: холодная загрузка Linux, консоль ttyPS0, правильная DDR, без AXI зависаний, новый gpiochip доступен, LED0 и LED1 независимо управляются внешними программами/драйвером (не мигают сами), проверен откат.
+
+**Статусы:** `EBAZ28_AXI_GPIO_BD_PASS=PENDING`, `EBAZ28_GPIO_LINUX_COLD_BOOT_PASS=PENDING`.
+
+Источники: AMD PG144 (AXI GPIO), UG585 (Zynq PS), Linux `gpio-xilinx` DT bindings 4.x, документация GPIO sysfs и GPIO char device.
