@@ -42,3 +42,24 @@ Vivado предупредил о длине пути проекта (>80 сим�
 Исправление: только в импортированном reference flow разрешён ровно переход GP0 10→50 (или уже неизменное 50) при проверке общей сети и metadata 50 MHz. Другие CONFIG-изменения запрещены; отдельный build_existing по умолчанию сохраняет строгий контроль. Не записываем недоступные C_TRI_DEFAULT и C_EXT_RESET_HIGH; aux_reset_in=1, mb_debug_sys_rst=0, dcm_locked=1. После validate проверяем фактические полярности, reset/clock сети и настройки IP. GPIO остаётся All Outputs, MMIO-тест теперь пишет DATA без TRI. Ссылки: AMD PG144 https://docs.amd.com/r/en-US/pg144-axi-gpio/User-Parameters и PG164 Processor System Reset. 13 автономных тестов guard выполнены в Tcl; полный исправленный Vivado-прогон и аппаратная проверка не выполнены. Не переписывать NAND и не программировать PL.
 
 Следующий запуск: новая копия сохранённого исходного PS7 через `Start-GP0-Reference.ps1` с параметром `-Source` (каталог исходного импортированного кандидата). Ожидаемые метки: EBAZ28_REFERENCE_REOPEN_MATCH_PASS, EBAZ28_GP0_ONLY_CHANGE_PASS, EBAZ28_GPIO_RESET_CLOCK_METADATA_PASS, EBAZ28_PS7_GPIO_DELTA_GATE_PASS, EBAZ28_BD_WRAPPER_CREATED_OFFLINE_ONLY, EBAZ28_BD_ONLY_COMPLETE. Любой STOP анализируется по журналу; не переходить к синтезу без проверки результата.
+
+## Автономная проверка исправленного коммита 83b98fda
+
+В Linux-контейнере выполнены `tclsh test_ps7_gpio_guard.tcl` и `sh run_offline_tests.sh`. Перед запуском проверено совпадение Git blob SHA-1 четырёх тестируемых файлов с коммитом:
+
+- ps7_gpio_guard.tcl: 928a602b6d5ef41ca57335d6e76724a0961d8c0e
+- test_ps7_gpio_guard.tcl: 85633f8ff988c15cc2a5cab4126fc99f03dfb604
+- ebaz28_gpio_reg.c: e093e1cce35d8720588e6c1aaa93cd424435ebb7
+- run_offline_tests.sh: d98eba03d631dd42ce812ca8a838e6d031460e71
+
+Фактические результаты:
+
+```
+EBAZ28_PS7_GPIO_GUARD_TEST_PASS (13 tests; pure Tcl, no Vivado)
+EBAZ28_MMIO_MOCK_TEST_PASS (NO HARDWARE ACCESSED)
+EBAZ28_MMIO_OFFLINE_TESTS_PASS (NO HARDWARE ACCESSED)
+```
+
+Дополнительно 42/42 текстовых проверок содержимого файлов репозитория выполнены независимым анализом: интерфейсный контракт, защита PS7, режим bd_only, отсутствие команд программирования и записи NAND. Это не запуск Python-тестов репозитория, не Vivado-валидация. PowerShell/Vivado в контейнере недоступны; новый сценарий запуска и блок-схема должны быть проверены на Windows-хосте. Синтез, route, bitstream, холодная загрузка, реальные LED и аппаратная эквивалентность PS7 остаются PENDING.
+
+Решение проекта: после верификации собственной полной загрузочной цепочки, устойчивой работы и независимого восстановления отказаться от заводского майнингового ПО. До этого заводской образ сохраняется как средство восстановления; на текущем шаге ничего не удалять и не прошивать.
