@@ -2,6 +2,36 @@
 # This is not a verified physical-board PS7 baseline.
 # Enable GP0 as an explicit isolated change; reuse the November bd_only flow.
 # Arguments: copied.xpr copied.bd report_dir original_requested.tcllist
+# Preserve Tcl string representations: expr ternaries canonicalize numeric values.
+proc ref_value {values key} {
+    if {[dict exists $values $key]} {return [dict get $values $key]}
+    return "__MISSING__"
+}
+# Exact decimal canonicalization, without floating-point rounding or tolerance.
+proc ref_decimal {value} {
+    if {![regexp {^([0-9]+)\.([0-9]+)$} $value -> whole fraction]} {return "INVALID"}
+    set whole [string trimleft $whole 0]
+    if {$whole eq ""} {set whole 0}
+    set fraction [string trimright $fraction 0]
+    return "$whole.$fraction"
+}
+proc ref_equivalence {key expected actual} {
+    if {$expected eq $actual} {return exact}
+    if {$key in {CONFIG.PCW_MIO_TREE_PERIPHERALS CONFIG.PCW_MIO_TREE_SIGNALS} &&
+        [string index $expected 0] eq " " &&
+        [string range $expected 1 end] eq $actual &&
+        [llength [split $actual #]] == 54} {return mio_leading_space}
+    if {[regexp {^CONFIG\.PCW_ACT_(CAN|DCI|ENET0|ENET1|FPGA0|FPGA1|FPGA2|FPGA3|PCAP|QSPI|SDIO|SMC|SPI|TPIU|UART)_PERIPHERAL_FREQMHZ$} $key] ||
+        $key eq "CONFIG.PCW_IO_IO_PLL_FREQMHZ"} {
+        set a [ref_decimal $expected]
+        set b [ref_decimal $actual]
+        if {$a ne "INVALID" && $a eq $b} {return decimal_format}
+    }
+    if {$key eq "CONFIG.PCW_DDR_RAM_HIGHADDR" &&
+        $expected eq "0x0FFFFFFF" && $actual eq "268435455"} {return address_format}
+    return different
+}
+
 proc ref_snapshot {cell} {
     set result [dict create]
     foreach key [lsort [list_property $cell]] {
@@ -22,8 +52,8 @@ proc ref_diff {path before after} {
     set f [open $path w]
     set changes {}
     foreach key [lsort -unique [concat [dict keys $before] [dict keys $after]]] {
-        set a [expr {[dict exists $before $key] ? [dict get $before $key] : "__MISSING__"}]
-        set b [expr {[dict exists $after $key] ? [dict get $after $key] : "__MISSING__"}]
+        set a [ref_value $before $key]
+        set b [ref_value $after $key]
         if {$a ne $b} {
             lappend changes $key
             puts $f [list $key $a $b]
@@ -62,24 +92,26 @@ if {[llength $ps] != 1 || ![string match "*processing_system7:5.5" [get_property
 set before [ref_snapshot $ps]
 ref_write [file join $report_dir reference_before_gp0.tcllist] $before
 
-# Accept only the two previously observed leading-space normalizations.
+# Record recognized formatting-only differences separately.
+# Any unrecognized property mismatch is a STOP. GP0 delta below remains strict.
 set n 0
 set mismatches {}
 set f [open [file join $report_dir reference_reopen_differences.tcllist] w]
+set nf [open [file join $report_dir reference_reopen_normalizations.tcllist] w]
 dict for {key expected} $requested {
-    set actual [expr {[dict exists $before $key] ? [dict get $before $key] : "__MISSING__"}]
-    if {$actual eq $expected} {continue}
-    if {$key in {CONFIG.PCW_MIO_TREE_PERIPHERALS CONFIG.PCW_MIO_TREE_SIGNALS} &&
-        [string index $expected 0] eq " " &&
-        [string range $expected 1 end] eq $actual &&
-        [llength [split $actual #]] == 54} {
+    set actual [ref_value $before $key]
+    set reason [ref_equivalence $key $expected $actual]
+    if {$reason eq "exact"} {continue}
+    if {$reason ne "different"} {
         incr n
+        puts $nf [list $key $expected $actual $reason]
         continue
     }
     lappend mismatches $key
     puts $f [list $key $expected $actual]
 }
 close $f
+close $nf
 if {[llength $mismatches]} {
     error "STOP: reopened reference differs; inspect reference_reopen_differences.tcllist"
 }
