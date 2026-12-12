@@ -14,6 +14,7 @@ ebaz28_gpio: gpio@41200000 {
     xlnx,is-dual = <0>;
     xlnx,all-inputs = <0>;
     xlnx,dout-default = <0x00000003>;
+    /* Driver direction shadow: outputs. Not evidence of HW TRI reset value. */
     xlnx,tri-default = <0x00000000>;
     xlnx,interrupt-present = <0>;
     status = "okay";

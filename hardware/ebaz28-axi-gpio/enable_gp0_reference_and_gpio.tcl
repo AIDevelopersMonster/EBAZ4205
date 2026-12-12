@@ -144,4 +144,5 @@ set ::env(EBAZ28_BD_FILE) $bd_path
 set ::env(EBAZ28_REPORT_DIR) $report_dir
 set ::env(EBAZ28_PS_CELL) processing_system7_0
 set ::env(EBAZ28_BUILD_MODE) bd_only
+set ebaz28_reference_gp0_clock_delta 1
 source [file join $here build_existing_ps7.tcl]

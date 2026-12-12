@@ -1,8 +1,8 @@
 #define _POSIX_C_SOURCE 200809L
 /*
  * EBAZ-28: two-bit Xilinx AXI GPIO MMIO smoke-test.
- * This uses the *standard* Xilinx AXI GPIO DATA/TRI registers, not a custom
- * LED controller. It never reads output DATA as a latch/acknowledgement.
+ * This uses the standard Xilinx AXI GPIO DATA register in All Outputs mode.
+ * It neither writes TRI nor reads DATA as a latch/acknowledgement.
  *
  * DRY-RUN/SELF-TEST by default. Access to /dev/mem is hard-gated and
  * allowed ONLY after a new verified PL + matching test DTB have cold-booted.
@@ -24,7 +24,6 @@
 #define EBAZ28_GPIO_BASE 0x41200000UL
 #define EBAZ28_GPIO_MASK 3u
 #define GPIO_DATA_IDX 0u /* offset 0x00 */
-#define GPIO_TRI_IDX  1u /* offset 0x04 */
 #define DT_COMPAT_PATH "/proc/device-tree/amba_pl/gpio@41200000/compatible"
 #define DT_EXPECTED_COMPAT "xlnx,xps-gpio-1.00.a"
 
@@ -58,16 +57,14 @@ static int parse_raw(const char *input, unsigned *value)
 
 static void write_gpio(volatile uint32_t *regs, unsigned value)
 {
-    /* Put the output data on the bus before enabling the output drivers. */
+    /* Direction is fixed in the IP. Only write DATA. */
     regs[GPIO_DATA_IDX] = (uint32_t)(value & EBAZ28_GPIO_MASK);
-    __sync_synchronize();
-    regs[GPIO_TRI_IDX] = 0u; /* 0 = outputs */
     __sync_synchronize();
 }
 
 static void describe(unsigned raw)
 {
-    printf("EBAZ28 PLAN base=0x%08lX DATA=0x%08X TRI=0x00000000\n",
+    printf("EBAZ28 PLAN base=0x%08lX DATA=0x%08X (fixed outputs; TRI untouched)\n",
            EBAZ28_GPIO_BASE, raw);
     printf("  W14 red: %s; W13 green: %s (reference active-low mapping)\n",
            (raw & 1u) ? "OFF" : "ON", (raw & 2u) ? "OFF" : "ON");
@@ -83,7 +80,7 @@ static int self_test(void)
         mock[2] = 0xdeadbeefu;
         mock[3] = 0x12345678u;
         write_gpio(mock, value);
-        if (mock[0] != value || mock[1] != 0u ||
+        if (mock[0] != value || mock[1] != 0xffffffffu ||
             mock[2] != 0xdeadbeefu || mock[3] != 0x12345678u) {
             fputs("EBAZ28_MMIO_MOCK_TEST_FAIL\n", stderr);
             return 1;
@@ -147,7 +144,7 @@ static int execute(unsigned raw)
     }
     page_base = base & ~((uintptr_t)page_size - 1u);
     page_offset = (size_t)(base - page_base);
-    if (page_offset + 8u > (size_t)page_size) {
+    if (page_offset + 4u > (size_t)page_size) {
         fputs("STOP: register window not within one page\n", stderr);
         return 1;
     }

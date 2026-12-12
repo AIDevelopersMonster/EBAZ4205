@@ -9,12 +9,13 @@ Contents:
 - read_only_target_inventory.sh: stock Linux read-only audit
 - contract_test.py: offline STATIC contract checks
 
-This package has PASSED only static Python contract checks and Tcl parse.
-No Vivado or hardware testing has been performed. Does NOT provide
+The previous BD was built and inspected in Vivado 2025.2.1; the revised BD
+and HDL wrapper are pending Vivado verification. No hardware testing yet. Does NOT provide
 bootable bitstream/DTB/FSBL or guarantee safe Linux boot.
 
 No auto-blinking is implemented. AXI GPIO reg 0x0 is DATA,
-reg 0x4 is TRI, default DATA=0b11 (LEDs off for active-low outputs).
+reg 0x4 is TRI (not written in All Outputs mode), DATA default=0b11
+(LEDs off for active-low outputs).
 PROPOSED new AXI base=0x41200000; confirm physical memory map first.
 
 Never hot-load experimental PL or write factory NAND.

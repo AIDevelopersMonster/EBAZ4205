@@ -116,15 +116,27 @@ ebaz28_write_snapshot [file join $report_dir "ps7_before.tcllist"] $original_ps_
 
 set here [file dirname [file normalize [info script]]]
 source [file join $here "add_axi_gpio_to_ps7.tcl"]
+source [file join $here "ps7_gpio_guard.tcl"]
+# Only the imported reference wrapper opts into the observed GP0 delta.
+if {![info exists ebaz28_reference_gp0_clock_delta]} {set ebaz28_reference_gp0_clock_delta 0}
 puts "EBAZ28_APPLYING_GPIO_TO_TEST_PROJECT_ONLY"
 ebaz28_add_axi_gpio_leds $ps_name
 
 set after_ps_config [ebaz28_ps7_snapshot [get_bd_cells $ps_name]]
 ebaz28_write_snapshot [file join $report_dir "ps7_after.tcllist"] $after_ps_config
-if {$original_ps_config ne $after_ps_config} {
-    error "STOP: PS7 DDR/MIO/UART/FCLK CONFIG property mismatch before/after GPIO integration"
+if {$ebaz28_reference_gp0_clock_delta && [get_property CONFIG.FREQ_HZ [get_bd_pins $ps_name/FCLK_CLK0]] ne "50000000"} {
+    error "STOP: reference FCLK0 metadata must be 50 MHz"
 }
-puts "EBAZ28_PS7_CONFIG_UNCHANGED_PASS (WITHIN THIS PROJECT ONLY)"
+set delta [ebaz28_ps7_gpio_delta $original_ps_config $after_ps_config $ebaz28_reference_gp0_clock_delta]
+set delta_file [open [file join $report_dir ps7_gpio_accepted_delta.tcllist] w]
+foreach entry $delta {puts $delta_file [list {*}$entry]}
+close $delta_file
+if {[llength $delta]} {
+    puts "EBAZ28_PS7_GP0_CLOCK_DELTA_PASS $delta (REFERENCE ONLY)"
+} else {
+    puts "EBAZ28_PS7_CONFIG_UNCHANGED_PASS (WITHIN THIS PROJECT ONLY)"
+}
+puts "EBAZ28_PS7_GPIO_DELTA_GATE_PASS (NO OTHER CONFIG CHANGES)"
 
 # Emitted paths and scripts belong to the PRIVATE Vivado test project.
 set bd_obj [get_files -quiet $bd_path]
@@ -147,7 +159,7 @@ if {![file isfile $xdc]} {
 add_files -fileset constrs_1 -norecurse $xdc
 update_compile_order -fileset sources_1
 save_bd_design
-puts "EBAZ28_BD_WRAPPER_CREATED_OFFLINE_ONLY (PS7 is unchanged within this project)"
+puts "EBAZ28_BD_WRAPPER_CREATED_OFFLINE_ONLY (PS7 delta gate passed)"
 puts "READ: ps7_before.tcllist and ps7_after.tcllist in $report_dir"
 puts "STILL REQUIRED: independently verify inherited PS7/DDR/MIO configuration against real board"
 

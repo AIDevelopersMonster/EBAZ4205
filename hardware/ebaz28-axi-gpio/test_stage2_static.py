@@ -10,7 +10,8 @@ xdc=(root/'ebaz28_leds_reference.xdc').read_text(encoding='utf-8')
 checks={
  'validated_input_project_required': 'EBAZ28_PROJECT_XPR' in script and 'EBAZ28_BD_FILE' in script,
  'target_part_guard': 'xc7z010clg400-1' in script,
- 'ps7_config_snapshot_before_after': 'original_ps_config ne $after_ps_config' in script,
+ 'ps7_config_snapshot_before_after': 'ebaz28_ps7_gpio_delta $original_ps_config $after_ps_config' in script and 'ps7_before.tcllist' in script and 'ps7_after.tcllist' in script,
+ 'reference_delta_gate': 'EBAZ28_PS7_GPIO_DELTA_GATE_PASS' in script and 'ps7_gpio_accepted_delta.tcllist' in script,
  'ps7_type_guard': 'processing_system7' in script,
  'default_bd_only_no_route': 'set build_mode "bd_only"' in script,
  'route_is_explicit_optin': 'if {$build_mode eq "bd_only"}' in script,

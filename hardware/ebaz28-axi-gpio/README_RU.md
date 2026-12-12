@@ -1,6 +1,6 @@
 # EBAZ-28 — стандартный AXI GPIO внутри FPGA, без мигания
 
-**Статус на 2026-11-09:** подготовлены Tcl-вставка Vivado, XDC, шаблон Device Tree и тесты интерфейсного контракта. **Vivado сборка, синтез, DRC/STA, загрузка на плату и холодный boot не проверены.** Проект не переписывает NAND, FSBL, U-Boot или заводской bitstream.
+**Статус на 2026-12-12:** опорный PS7 импортирован; GP0 и AXI GPIO созданы в Vivado 2025.2.1, диагностика сохранённого BD завершена. Исправленная интеграция, wrapper, синтез, DRC/STA, загрузка на плату и холодный boot ещё не проверены. Проект не переписывает NAND, FSBL, U-Boot или заводской bitstream.
 
 ## Архитектура
 
@@ -27,10 +27,10 @@ Linux 4.6: Device Tree -> gpio-xilinx -> gpiochip -> /sys/class/gpio
 | Смещение | Стандартный регистр AXI GPIO | Назначение |
 |---|---|---|
 | 0x00 | GPIO_DATA | 2 бита состояния LED: bit0 = W14 red, bit1 = W13 green; **0 = включить**, **1 = выключить** по референсной схеме |
-| 0x04 | GPIO_TRI | 0 = output, 1 = input/hi-Z, для обоих LED по умолчанию 0 |
+| 0x04 | GPIO_TRI | В двунаправленном режиме: 0 = output, 1 = input/hi-Z. Здесь All Outputs; не записываем TRI и не утверждаем его аппаратное reset/readback-значение |
 | 0x08/0x0c | GPIO2_DATA/TRI | Второй канал отключён |
 
-**Состояние после reset AXI GPIO:** `DATA=0b11`, `TRI=0`, оба LED выключены. До программирования PL и во время reset электрическое состояние не гарантировано. W13/W14, LVCMOS33, active-low основаны на независимых pin maps; проверить ревизию платы и напряжение FPGA IO-bank.
+**Состояние после reset AXI GPIO:** задано `DATA=0b11`, направление фиксировано All Outputs; оба LED должны быть выключены при подтверждённой active-low разводке. До программирования PL и во время reset электрическое состояние не гарантировано. W13/W14, LVCMOS33, active-low основаны на независимых pin maps; проверить ревизию платы и напряжение FPGA IO-bank.
 
 ## Linux API «как на Raspberry Pi»
 
@@ -70,7 +70,7 @@ done
    ebaz28_add_axi_gpio_leds processing_system7_0
    ```
 
-   Скрипт добавляет стандартные IP: `axi_gpio:2.0`, `axi_interconnect:2.1`, `proc_sys_reset:5.0`, `xlconstant:1.1`, адрес и внешний порт `ebaz28_led_o[1:0]`. Предварительно проверьте, что `M_AXI_GP0` и `FCLK_CLK0` включены. **Скрипт не выполнялся в Vivado на CHUWI (Vivado там отсутствует).**
+   Скрипт добавляет стандартные IP: `axi_gpio:2.0`, `axi_interconnect:2.1`, `proc_sys_reset:5.0`, два `xlconstant:1.1` (1 для dcm_locked и aux_reset_in, 0 для mb_debug_sys_rst), адрес и внешний порт `ebaz28_led_o[1:0]`. Предварительно проверьте, что `M_AXI_GP0` и `FCLK_CLK0` включены. **Исправленная версия ещё не выполнялась в Vivado.**
 4. Добавить `ebaz28_leds_reference.xdc`; убедиться в отсутствии конфликтов W13/W14 и корректности банка; `validate_bd_design`, HDL wrapper, synthesis, implementation, DRC/STA/route + сохранение SHA полученного test bitstream. Любое нарушение — STOP.
 5. В отдельном **тестовом** DTB отключить отсутствующие PL UARTLite `0x42C00000`, BRAM `0x40000000`, PL-зависимый GEM0/EMIO; включить `gpio@41200000` только после подтверждения, что AXI slave по адресу существует. **Не вставлять .dtsi.in автоматически:** это частичный шаблон внутри проверенной ветви amba_pl.
 6. Проверить физический PS UART recovery, надежность DDR3, безопасное охлаждение вентиляторов и холодный откат. Загрузка тестовой PL должна происходить до Linux через проверенный U-Boot/RAM-only workflow, **не** через горячий `/dev/xdevcfg` и **без NAND writes**.
