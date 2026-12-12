@@ -83,3 +83,5 @@ EBAZ-24–28 относятся к сохранению/возвращению �
 ## Контрольная точка 12.12.2026 — EBAZ-28.2 SYNTH REPORT REVIEW
 
 Пять отчётов проверены и закреплены SHA-256. 568 LUT (3.23%), 672 FF (1.91%), BRAM/DSP 0; 50 MHz AXI; предварительный WNS +14.095 ns, WHS +0.045 ns, WPWS +9.020 ns. 20 ENET0 constant-clock endpoints и два LED no_output_delay остаются открытыми замечаниями; не маскировать. Разрешён только offline route-only из копии DCP. Следующая операция: Start-Implementation.ps1 -Source C:\E28\SY_20261212_181940_411. Ethernet новой PL — EBAZ-28.3. Физическое программирование и полный BSP PENDING. [Журнал](docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md).
+
+Видео контрольной точки SYNTH REPORT REVIEW: [EBAZ-28.2 — синтез успешно завершён!](https://youtu.be/5oZD_J23I3o).

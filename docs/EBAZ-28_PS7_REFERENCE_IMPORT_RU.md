@@ -157,3 +157,7 @@ Start-Implementation.ps1 -Source C:\E28\SY_20261212_181940_411 сверяет SH
 Документация команд: AMD UG835 Vivado 2025.2 report_route_status (https://docs.amd.com/r/2025.2-English/ug835-vivado-tcl-commands/report_route_status), open_checkpoint и get_timing_paths.
 
 В контейнере выполнены 12/12 чистых Tcl тестов route flags и slack; Git blob SHA-1: route_guard.tcl 1b08e6f3fe51529cb28797b29c99c40150e483b2; test_route_guards.tcl e8a0f1eae6249c2b4f2bcebd8da24f60b7abd4a7. Vivado и PowerShell здесь отсутствуют; launcher, Vivado API и реальный route пока не испытаны. Ожидается EBAZ28_ROUTE_ONLY_COMPLETE, exit 0. Не генерировать bitstream, не подключаться к плате, не менять NAND или очищенную Linux.
+
+### Видео эксперимента
+
+[EBAZ-28.2 — синтез успешно завершён!](https://youtu.be/5oZD_J23I3o) — опубликованная владельцем демонстрация этапа SYNTH ONLY и анализа отчётов. Ссылка не подтверждает прохождение Implementation или аппаратных испытаний.

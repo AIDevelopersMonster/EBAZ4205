@@ -81,3 +81,7 @@ done
 Источники: AMD PG144 (AXI GPIO), UG585 (Zynq PS), Linux `gpio-xilinx` DT bindings 4.x, документация GPIO sysfs и GPIO char device.
 
 Текущий следующий шаг: [журнал EBAZ-28.2](../../docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md), пять отчётов успешной SY-копии проверены; следующий шаг `Start-Implementation.ps1` из SY_20261212_181940_411 (route-only, предварительные gates, без bitstream). Не повторять интеграцию и не менять работающую NAND.
+
+## Видеоматериалы
+
+[EBAZ-28.2 — синтез успешно завершён!](https://youtu.be/5oZD_J23I3o) — синтез и анализ ресурсов/таймингов, до Implementation.
