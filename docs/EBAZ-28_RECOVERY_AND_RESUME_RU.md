@@ -33,3 +33,7 @@ EBAZ-19 v4/v5/v6.1/v7 восстановлены в [tools/ebaz19](../tools/ebaz
 ### Актуализация 12.12.2026, 18:25:36 — SYNTH ONLY PASS
 
 Владельцем передан полный лог: synth_1 100%, synth_design Complete!, четыре OOC DCP прочитаны, два LED-порта W14/W13 LVCMOS33, EBAZ28_SYNTH_ONLY_COMPLETE, Vivado exit 0. Сохранить исходную BD-копию и новый SY_20261212_181940_411, частный DCP в reports. Следующий этап — анализ пяти отчётов синтеза, а не повторное создание BD/синтез. См. [актуальный журнал](EBAZ-28_PS7_REFERENCE_IMPORT_RU.md). Implementation и аппаратные тесты PENDING; не изменять NAND и не программировать PL.
+
+### Актуализация — SYNTH REPORT REVIEW (12.12.2026)
+
+Пять отчётов проверены: 568 LUT, 672 FF, WNS +14.095 ns, WHS +0.045 ns, WPWS +9.020 ns; ENET0 и LED timing замечания документированы. Следующий шаг — Start-Implementation.ps1 из SY_20261212_181940_411; копия DCP, route-only. Не повторять BD/синтез. Реальный route PENDING. [Журнал](EBAZ-28_PS7_REFERENCE_IMPORT_RU.md).

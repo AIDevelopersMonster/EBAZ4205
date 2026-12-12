@@ -130,3 +130,30 @@ VIVADO EXIT CODE: 0
 - Нулевые ошибки относятся к верхнеуровневому синтезу, не к DRC/STA или аппаратуре. Четыре warning в строке Synthesis finished — отдельная внутренняя сводка; итог процесса — 25 warnings. Не смешивать счётчики.
 
 Следующий контрольный шаг — анализ фактических пяти отчётов из SY/reports: synth_utilization.rpt, synth_clocks.rpt, synth_io.rpt, synth_timing_summary.rpt, synth_check_timing.rpt. Их содержание ещё не передано; потребление LUT/FF, slack, unconstrained paths и окончательный timing closure неизвестны. В частности, строки Part Resources (DSPs 80, BRAMs 120) не являются использованием проектом. После отчётов проверить состав объединённого netlist и подготовить отдельный route-only запуск из неизменённой синтезированной контрольной точки. Implementation, bitstream, programming, cold boot, DDR/MIO equivalence to real board, NAND writes — не выполнены в этом эксперименте. Рабочая NAND Linux уже очищена на EBAZ-14/17–19.
+
+## EBAZ-28.2 — проверка пяти отчётов синтеза, 12.12.2026
+
+**REVIEW PASS FOR OFFLINE IMPLEMENTATION ONLY.** Источник: EBAZ28_Synthesis_Reports.zip, SHA-256 939ea1ff30b8ac85b6254da7f7ddc96cb2bc6b84a6f7f47449012224a8dda4d6, пять отчётов SY_20261212_181940_411. Индивидуальные SHA-256 закреплены в Start-Implementation.ps1. Приватный архив и DCP не публикуются.
+
+| Ресурс | Использовано | Доступно | Доля |
+|---|---:|---:|---:|
+| LUT | 568 | 17600 | 3.23% |
+| FF | 672 | 35200 | 1.91% |
+| BRAM36 / BRAM18 | 0 / 0 | 60 / 120 (альтернативные единицы) | 0% |
+| DSP | 0 | 80 | 0% |
+
+Отчёт utilization: 502 logic LUT, 66 SRL, LUTRAM 0. PS7 PL interface 89 LUT/22 FF; AXI Interconnect/protocol converter 421 LUT/562 FF; остаток 58 LUT/88 FF не детализирован. Доступные ресурсы — AMD UG585, DS190. Не считать ресурсы PL интерфейса PS7 реализацией ARM-ядер.
+
+Clocks: clk_fpga_0 20 ns/50 MHz; clk_fpga_3 40 ns/25 MHz (нет setup/hold paths, один pulse-width endpoint). Timing: WNS +14.095 ns, TNS 0, WHS +0.045 ns, THS 0, WPWS +9.020 ns, TPWS 0, 1398 setup/hold и 718 pulse-width endpoints. Worst setup data path 5.487 ns (logic 2.411 ns, estimated route 3.076 ns), 8 logic levels. Hold margin 45 ps — проверить после route, не считать это пределом ресурсов или максимальной частоты.
+
+IO: W14 bit0, W13 bit1, bank 34 HR, LVCMOS33, output, drive 12 mA, slew SLOW, FIXED. Это properties проекта, не физические измерения; до программирования проверить ревизию, разводку LED и VCCO.
+
+check_timing: 20 unconstrained_internal_endpoints ENET0 GMII TX/RX вследствие constant clock, 0 иных внутренних pins без max delay; 2 no_output_delay только асинхронные LED. no_clock/multiple_clock/loops/generated_clocks = 0. Не маскировать фиктивными output delays или broad false_path. Повторно проверить после route. Ethernet новой PL — отдельный этап EBAZ-28.3; сеть действующей очищенной NAND Linux с заводской PL не меняется. Никаких аппаратных изменений на этом шаге.
+
+### Следующий шаг
+
+Start-Implementation.ps1 -Source C:\E28\SY_20261212_181940_411 сверяет SHA-256 пяти отчётов и marker synth PASS, копирует только DCP и evidence в новый RT-каталог, сверяет SHA-256 DCP-копии. Сам исходный DCP не передавался для независимой проверки; его provenance полностью не доказан. Non-project open_checkpoint: проверка отсутствия blackbox, part, W13/W14, LVCMOS33, clocks 20/40 ns; без изменения constraints. opt_design -> place_design -> route_design, placed/routed candidate DCP, 10 отчётов. Автоматические gates: fully placed/routed, no routing errors, no DRC error/critical warning, constrained setup/hold worst slack >=0. Полный review pulse-width, clock groups, unconstrained endpoints, methodology обязателен. Candidate DCP не является выпуском.
+
+Документация команд: AMD UG835 Vivado 2025.2 report_route_status (https://docs.amd.com/r/2025.2-English/ug835-vivado-tcl-commands/report_route_status), open_checkpoint и get_timing_paths.
+
+В контейнере выполнены 12/12 чистых Tcl тестов route flags и slack; Git blob SHA-1: route_guard.tcl 1b08e6f3fe51529cb28797b29c99c40150e483b2; test_route_guards.tcl e8a0f1eae6249c2b4f2bcebd8da24f60b7abd4a7. Vivado и PowerShell здесь отсутствуют; launcher, Vivado API и реальный route пока не испытаны. Ожидается EBAZ28_ROUTE_ONLY_COMPLETE, exit 0. Не генерировать bitstream, не подключаться к плате, не менять NAND или очищенную Linux.
