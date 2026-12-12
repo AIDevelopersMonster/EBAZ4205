@@ -1,6 +1,6 @@
 # EBAZ-28 — стандартный AXI GPIO внутри FPGA, без мигания
 
-**Статус на 2026-12-12:** опорный PS7 импортирован; GP0 и AXI GPIO созданы в Vivado 2025.2.1, диагностика сохранённого BD завершена. Исправленная интеграция, wrapper, синтез, DRC/STA, загрузка на плату и холодный boot ещё не проверены. Проект не переписывает NAND, FSBL, U-Boot или заводской bitstream.
+**Статус на 2026-12-12:** опорный PS7 импортирован; GP0 и AXI GPIO созданы в Vivado 2025.2.1, диагностика сохранённого BD завершена. Исправленная интеграция и wrapper — BD ONLY PASS по фактическому окончанию Vivado 12.12.2026 14:06:18. Синтез, DRC/STA, загрузка на плату и холодный boot ещё не проверены. Проект не переписывает NAND, FSBL, U-Boot или заводской bitstream.
 
 ## Архитектура
 
@@ -70,7 +70,7 @@ done
    ebaz28_add_axi_gpio_leds processing_system7_0
    ```
 
-   Скрипт добавляет стандартные IP: `axi_gpio:2.0`, `axi_interconnect:2.1`, `proc_sys_reset:5.0`, два `xlconstant:1.1` (1 для dcm_locked и aux_reset_in, 0 для mb_debug_sys_rst), адрес и внешний порт `ebaz28_led_o[1:0]`. Предварительно проверьте, что `M_AXI_GP0` и `FCLK_CLK0` включены. **Исправленная версия ещё не выполнялась в Vivado.**
+   Скрипт добавляет стандартные IP: `axi_gpio:2.0`, `axi_interconnect:2.1`, `proc_sys_reset:5.0`, два `xlconstant:1.1` (1 для dcm_locked и aux_reset_in, 0 для mb_debug_sys_rst), адрес и внешний порт `ebaz28_led_o[1:0]`. Предварительно проверьте, что `M_AXI_GP0` и `FCLK_CLK0` включены. **Исправленная версия прошла BD-only в Vivado 2025.2.1.**
 4. Добавить `ebaz28_leds_reference.xdc`; убедиться в отсутствии конфликтов W13/W14 и корректности банка; `validate_bd_design`, HDL wrapper, synthesis, implementation, DRC/STA/route + сохранение SHA полученного test bitstream. Любое нарушение — STOP.
 5. В отдельном **тестовом** DTB отключить отсутствующие PL UARTLite `0x42C00000`, BRAM `0x40000000`, PL-зависимый GEM0/EMIO; включить `gpio@41200000` только после подтверждения, что AXI slave по адресу существует. **Не вставлять .dtsi.in автоматически:** это частичный шаблон внутри проверенной ветви amba_pl.
 6. Проверить физический PS UART recovery, надежность DDR3, безопасное охлаждение вентиляторов и холодный откат. Загрузка тестовой PL должна происходить до Linux через проверенный U-Boot/RAM-only workflow, **не** через горячий `/dev/xdevcfg` и **без NAND writes**.
@@ -79,3 +79,5 @@ done
 **Статусы:** `EBAZ28_AXI_GPIO_BD_PASS=PENDING`, `EBAZ28_GPIO_LINUX_COLD_BOOT_PASS=PENDING`.
 
 Источники: AMD PG144 (AXI GPIO), UG585 (Zynq PS), Linux `gpio-xilinx` DT bindings 4.x, документация GPIO sysfs и GPIO char device.
+
+Текущий следующий шаг: [журнал EBAZ-28.2](../../docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md), `Start-Synthesis.ps1` из успешной GP0-копии. Не повторять интеграцию и не менять работающую NAND.
