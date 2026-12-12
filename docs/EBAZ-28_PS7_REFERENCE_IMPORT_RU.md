@@ -101,3 +101,32 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File .\hardware\ebaz28-axi-gpio\Start-S
 Новый launcher проверяет фактические строки PASS исходного журнала, копирует проект и evidence в новый SY-каталог, сверяет SHA256 .xpr/.bd. Tcl проверяет target part, top, наличие BD и wrapper в копии, LED XDC, запускает только synth_1, проверяет PROGRESS/STATUS, открывает синтезированный netlist и проверяет два LED output. Сохраняет utilization, clocks, IO, предварительный timing, check_timing и частный DCP. Команды Vivado Project Mode: AMD UG939 (2025.2), UG904 (2025.2). Синтез не равен timing closure; не запускать implementation до отдельного анализа.
 
 Автономно в Linux tclsh выполнены 6/6 проверок guard статуса synth_1 (успешный статус и пять отрицательных вариантов). Git blob SHA-1: synth_saved_gpio_bd.tcl 7f11812aa08f2d1a6a0b1a4bfbc347bc84c7fc9e; test_synth_saved_gpio_bd.tcl 4513fad98e18c34813141b29036297809dab9b60. PowerShell и Vivado не доступны в контейнере; полный новый launcher и Vivado-прогон не проверены. Ожидается EBAZ28_SYNTH_ONLY_COMPLETE, код 0. Отчёты и DCP не публиковать автоматически.
+
+## EBAZ-28.2 — SYNTH ONLY PASS (12.12.2026, 18:25:36)
+
+Источник: полный 493-строчный вывод PowerShell/Vivado, представленный владельцем. Фактически загружен коммит 8b91268, успешно запущен Start-Synthesis.ps1 с копией BD PASS. Vivado 2025.2.1, SW Build 6403652, target xc7z010clg400-1, top ps7_reference_bd_wrapper. Сеанс 18:19:43–18:25:36 по часам Windows (5 min 53 s); wait_on_runs 4 min 56 s; собственно верхнеуровневый synth_design 1 min 13 s, peak memory 2021.820 MB. Vivado сообщает checksum a63f80b6 (не SHA-256 файла).
+
+```
+EBAZ28_SYNTH_INPUT_GATE_PASS (EXISTING COPIED BD)
+Synth Design complete | Checksum: a63f80b6
+41 Infos, 25 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+EBAZ28_SYNTH_RUN_STATUS 100% {synth_design Complete!}
+EBAZ28_SYNTH_LED_PORT {ebaz28_led_o[0]} W14 LVCMOS33
+EBAZ28_SYNTH_LED_PORT {ebaz28_led_o[1]} W13 LVCMOS33
+EBAZ28_SYNTH_ONLY_COMPLETE (NO IMPLEMENTATION/BITSTREAM/DEVICE PROGRAMMING)
+VIVADO EXIT CODE: 0
+```
+
+Рабочая копия: `C:\E28\SY_20261212_181940_411`. Сохранены верхнеуровневый DCP и частный объединённый checkpoint `reports/ebaz28_synth_private.dcp`. В журнале верхнего уровня показаны четыре blackbox/stub для IP, отдельно синтезируемых в OOC: PS7, AXI GPIO, AXI Protocol Converter, Processor System Reset. При open_run все четыре соответствующих DCP прочитаны (Project 1-454). Это основание не считать исходный список stub ошибкой синтеза, но отсутствие оставшихся unresolved black boxes необходимо проверить по объединённому netlist перед route.
+
+Открытые предупреждения:
+- Board 49-26 и Project 1-5713 — сторонние board definitions / отсутствие выбранного board part; точный device part установлен и synth PASS.
+- Project 1-5698 — рекомендация миграции двух xlconstant на inline HDL, не менять уже синтезированную схему без отдельной причины.
+- Synth 8-7071/8-7023 — неиспользуемые выходы EMIO Ethernet, GPIO, FCLK3, reset и AXI PROT; минимальная тестовая PL не содержит Ethernet и остальных функций BSP. Их не считать готовыми.
+- Synth 8-7129 — ACLK/ARESETN и M00_ACLK/M00_ARESETN без нагрузки либо не подключены на уровне оптимизированной иерархии. BD clock connectivity ранее PASS, но требуется сопоставление с объединённым netlist, clocks и timing; нельзя считать все предупреждения автоматически безвредными.
+- Project 1-236 — PACKAGE_PIN/IOSTANDARD implementation-specific, загружены при open_run. Свойства W14/W13 LVCMOS33 подтверждены, физический bank voltage/ревизия ещё нет.
+- LED XDC в скопированном проекте ссылается на файл репозитория, а не на самостоятельную локальную копию; перед implementation закрепить его идентичность и не допустить случайного изменения XDC. Не изменять успешный SY-проект.
+- Нулевые ошибки относятся к верхнеуровневому синтезу, не к DRC/STA или аппаратуре. Четыре warning в строке Synthesis finished — отдельная внутренняя сводка; итог процесса — 25 warnings. Не смешивать счётчики.
+
+Следующий контрольный шаг — анализ фактических пяти отчётов из SY/reports: synth_utilization.rpt, synth_clocks.rpt, synth_io.rpt, synth_timing_summary.rpt, synth_check_timing.rpt. Их содержание ещё не передано; потребление LUT/FF, slack, unconstrained paths и окончательный timing closure неизвестны. В частности, строки Part Resources (DSPs 80, BRAMs 120) не являются использованием проектом. После отчётов проверить состав объединённого netlist и подготовить отдельный route-only запуск из неизменённой синтезированной контрольной точки. Implementation, bitstream, programming, cold boot, DDR/MIO equivalence to real board, NAND writes — не выполнены в этом эксперименте. Рабочая NAND Linux уже очищена на EBAZ-14/17–19.

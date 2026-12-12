@@ -1,6 +1,6 @@
 # EBAZ-28 — стандартный AXI GPIO внутри FPGA, без мигания
 
-**Статус на 2026-12-12:** опорный PS7 импортирован; GP0 и AXI GPIO созданы в Vivado 2025.2.1, диагностика сохранённого BD завершена. Исправленная интеграция и wrapper — BD ONLY PASS по фактическому окончанию Vivado 12.12.2026 14:06:18. Синтез, DRC/STA, загрузка на плату и холодный boot ещё не проверены. Проект не переписывает NAND, FSBL, U-Boot или заводской bitstream.
+**Статус на 2026-12-12:** опорный PS7 импортирован; GP0 и AXI GPIO созданы в Vivado 2025.2.1, диагностика сохранённого BD завершена. Исправленная интеграция и wrapper — BD ONLY PASS по фактическому окончанию Vivado 12.12.2026 14:06:18. SYNTH ONLY PASS 12.12.2026 18:25:36 (synth_1 100%, Vivado exit 0). DRC/STA после трассировки, загрузка на плату и холодный boot ещё не проверены. Проект не переписывает NAND, FSBL, U-Boot или заводской bitstream.
 
 ## Архитектура
 
@@ -76,8 +76,8 @@ done
 6. Проверить физический PS UART recovery, надежность DDR3, безопасное охлаждение вентиляторов и холодный откат. Загрузка тестовой PL должна происходить до Linux через проверенный U-Boot/RAM-only workflow, **не** через горячий `/dev/xdevcfg` и **без NAND writes**.
 7. Успех: холодная загрузка Linux, консоль ttyPS0, правильная DDR, без AXI зависаний, новый gpiochip доступен, LED0 и LED1 независимо управляются внешними программами/драйвером (не мигают сами), проверен откат.
 
-**Статусы:** `EBAZ28_AXI_GPIO_BD_PASS=PENDING`, `EBAZ28_GPIO_LINUX_COLD_BOOT_PASS=PENDING`.
+**Статусы:** `EBAZ28_BD_ONLY_COMPLETE=PASS`, `EBAZ28_SYNTH_ONLY_COMPLETE=PASS`, `EBAZ28_GPIO_LINUX_COLD_BOOT_PASS=PENDING`.
 
 Источники: AMD PG144 (AXI GPIO), UG585 (Zynq PS), Linux `gpio-xilinx` DT bindings 4.x, документация GPIO sysfs и GPIO char device.
 
-Текущий следующий шаг: [журнал EBAZ-28.2](../../docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md), `Start-Synthesis.ps1` из успешной GP0-копии. Не повторять интеграцию и не менять работающую NAND.
+Текущий следующий шаг: [журнал EBAZ-28.2](../../docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md), анализ отчётов успешной SY-копии (`synth_utilization`, `synth_clocks`, `synth_io`, `synth_timing_summary`, `synth_check_timing`) и затем отдельный route-only запуск. Не повторять интеграцию и не менять работающую NAND.

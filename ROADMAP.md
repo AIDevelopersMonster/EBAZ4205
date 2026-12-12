@@ -46,7 +46,7 @@ EBAZ-24–28 относятся к сохранению/возвращению �
 | [EBAZ-25](docs/EBAZ-25_COMPATIBLE_PL_RECONSTRUCTION_RU.md) | План собственной совместимой PL с Ethernet, BRAM, UARTLite; исходные проекты исследованы |
 | [EBAZ-26](docs/EBAZ-26_FACTORY_BITSTREAM_FORENSICS_RU.md)–[27](docs/EBAZ-27_FACTORY_PL_RESOURCE_MAPPING_RU.md) | Извлечение bitstream, FASM, ресурсы и ограниченные физические маршруты; не восстановлен полный netlist, не доказана свободная область |
 | EBAZ-28.0/28.1A–E — историческая точка остановки 09.11.2026 | Инвентаризация реального ядра/DT/GPIO; локальные 15/15 статических проверок AXI GPIO; offline mock MMIO PASS. Vivado новой PL, DTB и совместная аппаратная загрузка PENDING |
-| **EBAZ-28.2 — текущая точка** | **BD ONLY PASS 12.12.2026** в Vivado 2025.2.1; следующая операция — синтез копии готового проекта. Маршрутизация, DTB, драйверы и физическая проверка PENDING. [Журнал](docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md) |
+| **EBAZ-28.2 — текущая точка** | **BD ONLY + SYNTH ONLY PASS 12.12.2026** в Vivado 2025.2.1; следующая операция — анализ пяти отчётов синтеза, затем отдельная implementation при отсутствии блокирующих проблем. Маршрутизация, DTB, драйверы и физическая проверка PENDING. [Журнал](docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md) |
 | EBAZ-28.3 | GEM0/EMIO/MII/MDIO/IP101G, проверка 25 MHz PHY, DHCP/SSH; затем BRAM и UARTLite |
 | EBAZ-28.4 | Универсальные PWM и импульсные входы J3/J5, LED/GPIO и дополнительные блоки; без навязывания прикладных сценариев |
 
@@ -66,7 +66,7 @@ EBAZ-24–28 относятся к сохранению/возвращению �
 
 Рабочую NAND не менять и не делать hot PCAP из живой Linux до отдельно согласованного проверенного recovery. Сохранять физический PS UART, проверять охлаждение перед заменой PL, учитывать потерю Ethernet. Не публиковать заводские дампы, bitstreams и закрытые ключи.
 
-**Текущий статус:** программная нулёвка опытной платы практически готова; EBAZ-15 (воспроизводимый пакет/приёмка второго экземпляра) — PENDING; EBAZ-28.2 — BD ONLY PASS; SYNTHESIS/ROUTE/HARDWARE PENDING. Полноценный независимый BSP — PENDING.
+**Текущий статус:** программная нулёвка опытной платы практически готова; EBAZ-15 (воспроизводимый пакет/приёмка второго экземпляра) — PENDING; EBAZ-28.2 — BD ONLY + SYNTH ONLY PASS; SYNTH REPORT REVIEW/ROUTE/HARDWARE PENDING. Полноценный независимый BSP — PENDING.
 
 ## Где хранится прежняя документация
 
@@ -75,3 +75,7 @@ EBAZ-24–28 относятся к сохранению/возвращению �
 ## Контрольная точка 12.12.2026 — EBAZ-28.2 BD ONLY PASS
 
 По сообщению владельца: `EBAZ28_BD_ONLY_COMPLETE (NO SYNTHESIS/ROUTE/BITSTREAM/DEVICE PROGRAMMING)`, `VIVADO EXIT CODE: 0`, время окончания 14:06:18 по часам Windows. Успешный проект `C:\E28\GP0_20261212_140442_276`; сохранить без изменений. Подробный исходный журнал остаётся на хосте. Следующая операция: `Start-Synthesis.ps1 -Source C:\E28\GP0_20261212_140442_276` (новая копия, только synth_1). Не повторять интеграцию GPIO и очистку NAND Linux. Системная PL и независимый BSP ещё не готовы.
+
+## Контрольная точка 12.12.2026 — EBAZ-28.2 SYNTH ONLY PASS
+
+Реальный журнал владельца: `EBAZ28_SYNTH_RUN_STATUS 100% {synth_design Complete!}`, `EBAZ28_SYNTH_ONLY_COMPLETE (NO IMPLEMENTATION/BITSTREAM/DEVICE PROGRAMMING)`, `VIVADO EXIT CODE: 0`; завершение 18:25:36 по часам Windows. Исходная успешная BD-копия сохранена. Рабочий синтезированный проект `C:\E28\SY_20261212_181940_411`; контрольная точка `reports/ebaz28_synth_private.dcp`. Код сценария — коммит 8b91268. Ноль ошибок и критических предупреждений верхнеуровневого синтеза, 25 предупреждений в итоговой сводке процесса synth_design. W14/W13, LVCMOS33 подтверждены как свойства netlist, не как измерение платы. Следующая операция: получить и проверить `synth_utilization.rpt`, `synth_clocks.rpt`, `synth_io.rpt`, `synth_timing_summary.rpt`, `synth_check_timing.rpt`; затем отдельно подготовить route-only копию без bitstream. Не повторять синтез без основания; не программировать PL/NAND. Подробнее — [актуальный журнал](docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md).

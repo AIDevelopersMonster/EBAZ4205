@@ -29,3 +29,7 @@ EBAZ-19 v4/v5/v6.1/v7 восстановлены в [tools/ebaz19](../tools/ebaz
 ## Актуализация 12.12.2026
 
 Прежняя точка 11.12 сохранена выше как историческая. Импорт PS7, включение GP0, интеграция AXI GPIO, проверка reset/clock metadata и wrapper завершились `EBAZ28_BD_ONLY_COMPLETE`, Vivado exit 0. Следующий этап — только синтез новой копии успешного GP0-проекта, см. [актуальный журнал](EBAZ-28_PS7_REFERENCE_IMPORT_RU.md). Не повторять завершённую очистку Linux или создание BD.
+
+### Актуализация 12.12.2026, 18:25:36 — SYNTH ONLY PASS
+
+Владельцем передан полный лог: synth_1 100%, synth_design Complete!, четыре OOC DCP прочитаны, два LED-порта W14/W13 LVCMOS33, EBAZ28_SYNTH_ONLY_COMPLETE, Vivado exit 0. Сохранить исходную BD-копию и новый SY_20261212_181940_411, частный DCP в reports. Следующий этап — анализ пяти отчётов синтеза, а не повторное создание BD/синтез. См. [актуальный журнал](EBAZ-28_PS7_REFERENCE_IMPORT_RU.md). Implementation и аппаратные тесты PENDING; не изменять NAND и не программировать PL.
