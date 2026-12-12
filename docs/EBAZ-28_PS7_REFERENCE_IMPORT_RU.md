@@ -19,3 +19,18 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\hardware\ebaz28-axi-gp
 Каталог создаётся вне публичного репозитория. Результаты: reference-vivado.log, ps7_reference_requested.tcllist, ps7_reference_actual.tcllist, ps7_reference_differences.tcllist, отдельные .xpr/.bd, оригинал и лицензия. Строковые различия могут включать нормализацию значений в новой версии Vivado; их следует изучить. Проект не является полным BD: не подключены остальные интерфейсы, не выполняется validate_bd_design, synth, route, bitstream или аппаратная загрузка. Ошибка импорта останавливает сценарий. Никаких записей NAND или горячего PCAP.
 
 Проверено до публикации: извлечение и уникальность 370 пар из закреплённого upstream Tcl отдельным анализатором; Tcl parse_only на синтетической 370-парной структуре с многострочным значением. PowerShell и Vivado 2025.2.1 в инструментальной среде отсутствуют; реальный импорт и hardware equivalence PENDING. Следующий рубеж: фактический Vivado log и аудит DDR/MIO/clock до включения GP0 и интеграции AXI GPIO.
+
+## Фактический результат импорта — 12.12.2026
+
+Запуск на Windows с Vivado v2025.2.1 (SW Build 6403652, IP Build 6403511), исходники EBAZ-28 на коммите 35278479deb1aaf17ee45857fe540e0a4cd67d1d. По представленному выводу консоли:
+
+- `REFERENCE_BLOB_OK=8c4ba8116e9f9e58e8aeff3760a5a23ab36bf774` (upstream Tcl).
+- `REFERENCE_BLOB_OK=7cf3def7123e188bab2a1b14b60c20566f343620` (MIT License).
+- `EBAZ28_PS7_REFERENCE_PARSE_PASS 370 properties (REFERENCE ONLY)`.
+- Проект для XC7Z010CLG400-1, BD `ps7_reference_bd` и IP processing_system7:5.5 созданы; DDR и FIXED_IO выведены наружу, BD сохранён.
+- `REFERENCE_STRING_DIFFERENCES=2`: 368 из 370 запрошенных значений совпали строково. Содержание двух различий пока не представлено.
+- `EBAZ28_PS7_REFERENCE_IMPORTED_OFFLINE_ONLY`: импорт завершён без ошибки; проверка BD, синтез, реализация и программирование платы не проводились.
+
+Vivado предупредил о длине пути проекта (>80 символов). Для дальнейших сборок предпочтителен короткий рабочий путь, например `C:\E28`; текущий импорт из-за этого не повторять.
+
+Следующий контроль: прочитать `ps7_reference_differences.tcllist` и оценить два расхождения. До анализа не включать GP0 и не считать конфигурацию физически эквивалентной заводской. Аппаратный PASS, проверка DDR/MIO/clock относительно платы, интеграция AXI GPIO остаются PENDING. Заводская NAND и работающая Linux не изменены этим сценарием.
