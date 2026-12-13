@@ -101,3 +101,7 @@ PS UART, штатная загрузка и интерактивный U-Boot п
 ### 13.12.2026 — PS CLOCK MISMATCH / HARDWARE HOLD
 
 Read-only SLCR и DT: IO PLL 999999000 Hz при штатном PLL mode, FCLK0 /8 = 124999875 Hz, FCLK3 /24 = 41666625 Hz. Candidate STA 50/25 MHz не подтверждает работу при этих частотах. Остановить загрузку новой PL, сохранить DCP/.bit. Разработать контролируемое временное согласование только делителей FCLK (PLL/DDR/NAND не менять), проверить реальный gate, reset/shifters, GP0 и Linux clocks. Следующая операция: md.l 0xf800025c 1, md.l 0xf8000174 3, md.l 0xf80001a4 3; затем штатный boot и Ethernet-first staging. Электрический gate и отдельный DTB обязательны. HARDWARE APPROVAL: NO. [Журнал](../../docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md).
+
+### EBAZ-28.2R — пересмотр clock strategy, 13.12.2026
+
+Согласовано с владельцем: адаптируем модель PL к существующей PS, не меняем PLL/SLCR/NAND. Ранее предложенная запись FCLK divisors отменена. Pinned reference IO PLL 1400 MHz FDIV42, физический SLCR ~1000 MHz FDIV30. Целевые FCLK0 125 MHz и FCLK3 41.667 MHz. Сохранить прежние GP0/SY/RT/BT, не использовать old .bit на плате. Следующий шаг — `Start-FactoryClock-Trial.ps1 -Source "C:\E28\GP0_20261212_140442_276"` в отдельный FC_ каталог, только offline requested-clock trial + full property delta review. Не использовать старые hardcoded route/bitgen guards для новой версии. Реальный Vivado run PENDING, HARDWARE APPROVAL NO. [Журнал](../../docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md).

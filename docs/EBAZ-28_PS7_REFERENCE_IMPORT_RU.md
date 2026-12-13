@@ -328,3 +328,24 @@ U-BOOT INTERACTIVE/CAPABILITY PASS; MMC/FAT READ, DTB REVIEW, electrical/PS comp
 **Блокирующее расхождение:** текущий candidate прошёл STA при FCLK0 50 MHz, FCLK3 25 MHz. Не распространять STA PASS на 125/41.667 MHz. Сохранить готовый .bit/DCP; не повторять реализацию без основания. Предпочтительный план — отдельная проверенная временная процедура согласования FCLK divisors до загрузки PL (не менять PLL, DDR, MIO, NAND, factory boot); целевые D0*D1=20/40 при IO PLL ~1 GHz. Например, D0=10 D1=2 и D0=40 D1=1 дают расчётные значения 0x00200A00 и 0x00102800 соответственно. Это только вычисленные кандидаты, не разрешение на запись. Перед реализацией проверить clock gating/throttle, порядок UG585, состояние reset/shifters и GP0, влияние PCAP и Linux clock driver; повторно проверять фактические регистры до AXI accesses. Если не удастся гарантировать безопасный runtime clock contract, отдельный offline STA/build под фактическую PS. Электрический gate W13/W14, VCCO bank34, cooling и test DTB остаются обязательными.
 
 Следующее действие: read-only md.l 0xf800025c 1; md.l 0xf8000174 3; md.l 0xf80001a4 3. После получения вывода вернуть штатную Linux через reset/autoboot или run bootcmd с неизменёнными настройками. Ethernet/MobaXterm — приоритет для переноса файла на смонтированную SD; проверить фактическую сеть/mount. Не выполнять SLCR writes, fpga loadb, fdt изменения оригинала, NAND writes/saveenv. HARDWARE APPROVAL: NO; CLOCK MATCH: FAIL; offline candidate PASS сохранён.
+
+## EBAZ-28.2R — FACTORY-RUNTIME CLOCK ADAPTATION (решение владельца 13.12.2026)
+
+**Прежний план временной записи делителей SLCR отменён.** Аппаратно проверенная инфраструктура PS имеет приоритет над неиспытанной PL. Никаких SLCR/PLL/divider/MIO/DDR изменений на плате ради сохранения старого bitstream. Ethernet + файловый менеджер остаются основным рабочим интерфейсом; собственная PL Ethernet — EBAZ-28.3.
+
+Новый факт из pinned upstream `KeitetsuWorks/EBAZ4205@e72fd06a69686596ef210c8cc1d8a0ea071180e1:vivado/ebaz4205.tcl`, blob 8c4ba8116e9f9e58e8aeff3760a5a23ab36bf774: `PCW_IOPLL_CTRL_FBDIV=42`, `PCW_IO_IO_PLL_FREQMHZ=1400.000`, FCLK0 divisors 7*4 (50 MHz), FCLK3 8*7 (25 MHz). Фактический SLCR платы: IO_PLL_CTRL FDIV30 (~1000 MHz), FCLK0 4*2 (124999875 Hz по указанному DTB reference), FCLK3 24*1 (41666625 Hz). ARM/DDR PLL multipliers 40/32 совпадают с upstream, но полное PS7/DDR/MIO equivalence НЕ доказано. UG585 FPGA0_CLK_CTRL: https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-FPGA0_CLK_CTRL-Details .
+
+Сохранить GP0_20261212_140442_276, SY_20261212_181940_411, RT_20261213_183307_461, BT_20261213_184556_475. Старые STA/bitgen PASS действительны только для 50/25 MHz; старый .bit не кандидат для физического испытания на 125/41.667 MHz. Не применять Start-Implementation/Start-Bitstream-Candidate к новой ветви: они содержат прежние clock guards, hashes и результаты STA.
+
+### Первая операция: offline clock solver trial, отдельный FC_ каталог
+
+```powershell
+Set-Location C:\GitHub\EBAZ4205
+git pull --ff-only
+if ($LASTEXITCODE -ne 0) { throw 'Git pull failed' }
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\hardware\ebaz28-axi-gpio\Start-FactoryClock-Trial.ps1 -Source "C:\E28\GP0_20261212_140442_276"
+```
+
+Скрипт копирует проверенный GPIO BD, проверяет SHA исходных XPR/BD до и после, old BD markers, изменяет только requested FCLK0=125 и FCLK3=41.666667 MHz В КОПИИ, проверяет метаданные/неты, сравнивает IO PLL FDIV30 и divider products 8/24, пишет полный список CONFIG до/после set_property и validate_bd_design и все delta. Auto clock solver может пересчитать PLL/делители и другие частоты; при несоответствии STOP, отчёты сохраняются. Не предполагать, что requested values равны actual, не пробовать неизвестные manual-mode switches. Даже marker EBAZ28_FACTORY_CLOCK_TRIAL_REVIEW_READY означает только подготовку копии для независимого полного delta review; не разрешение на синтез. Если solver не даёт совпадение, отдельно изучить advanced clocking и реальные SLCR register values; не менять плату. FCLK3 пока не используется AXI; clock metadata не гарантирует, что FCLK3 физически активен. Требуется read-only review gating/PS clocks.
+
+Прислать весь каталог FC_.../reports (или factory_clock.log и все factory_clock*.tcllist/factory_clocks*.tcllist), при ошибке тоже. После review: регенерация output products, новый synthesis, route, STA по новым периодам <=8/24 ns, DRC, новый .bit с новыми hashes, затем аппаратные gates. Не переиспользовать старые DCP/bitgen hashes как доказательство. Электрический gate W13/W14, VCCO, cooling, GP0/runtime и тестовый DTB обязательны. Vivado 2025.2.1 на ПК владельца, выполнение новых скриптов ещё PENDING; пока не выполнено реальное новое BD, synthesis, implementation или bitgen. HARDWARE APPROVAL: NO.
