@@ -101,3 +101,7 @@ EBAZ-24–28 относятся к сохранению/возвращению �
 ## Контрольная точка 13.12.2026 — штатная загрузка и PS UART подтверждены
 
 Владелец передал свежий bootlog (SHA-256 присланного текста e959c94c7b77e304df6311cb3341cc66577d99616cd30dc1e1d558ceb2351322). U-Boot 2015.07, factory PL top_ctrl 2016.4 (17.10.2017), DDR 256 MiB, 2 CPU, NAND 128 MiB, Linux 4.6.0-xilinx, root mtd6 JFFS2, UART root login — подтверждены. Autoboot не остановлен; U-Boot diagnostic preflight ещё не выполнен. Обнаружены JFFS2 wrong data CRC и FAT dirty warning; eth0 не получил DHCP lease. Сначала read-only состояние накопителей, затем штатный reboot и остановка autoboot клавишей d. Не выполнять fsck на смонтированных ФС, не записывать образы NAND/PL. HARDWARE APPROVAL: NO. [Журнал](docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md).
+
+## Контрольная точка 13.12.2026 — EBAZ-28.2H U-BOOT INTERACTIVE PREFLIGHT PASS
+
+Фактический вывод владельца из zynq-uboot>: autoboot перехвачен клавишей d; U-Boot 2015.07, DDR 256 MiB, ARM 666 MHz, DDR 533 MHz (bdinfo). Подтверждены наличие fpga loadb, mmc, fatload, tftpboot, bootm, fdt. Наличие команды не означает успешного чтения SD или загрузки нового .bit. Штатный nandboot использует fpga loadb 0 0x100000 0x300000; bootargs ещё не задан до выполнения nandroot. Следующий шаг — read-only MMC/FAT preflight и чтение штатного DTB из NAND в RAM для инвентаризации, без fdt set и без программирования. HARDWARE APPROVAL: NO. [Журнал](docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md).

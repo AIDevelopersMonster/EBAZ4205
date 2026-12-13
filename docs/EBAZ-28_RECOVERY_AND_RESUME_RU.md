@@ -53,3 +53,7 @@ EBAZ-19 v4/v5/v6.1/v7 восстановлены в [tools/ebaz19](../tools/ebaz
 ### Актуализация 13.12.2026 — физический PS UART и штатный boot
 
 Свежий bootlog: заводской top_ctrl загружен, Linux/JFFS2 root и UART root login подтверждены. Autoboot не остановлен. Замечания: один JFFS2 wrong data CRC, FAT dirty, DHCP no lease. Следующее действие: read-only диагностика накопителей, затем штатный reboot и остановка U-Boot клавишей d; без ремонта ФС/записи образов. [Журнал](EBAZ-28_PS7_REFERENCE_IMPORT_RU.md). Hardware approval NO.
+
+### Актуализация 13.12.2026 — интерактивный U-Boot
+
+Перехват d выполнен. bdinfo: DRAM 256 MiB, ARM 666 MHz, DDR 533 MHz. Подтверждены команды fpga loadb, mmc/fatload, tftpboot, bootm, fdt; штатные RAM адреса совпадают с EBAZ-19.17. Следующий шаг — проверить SD/FAT и прочитать заводской DTB в DDR (только nand read/fdt header/list/print). Без Ethernet как обязательного транспорта; никаких PL/NAND writes. HARDWARE APPROVAL: NO. [Журнал](EBAZ-28_PS7_REFERENCE_IMPORT_RU.md).

@@ -282,3 +282,31 @@ HARDWARE APPROVAL: NO
 - Open warnings: spi_flash_probe failed, default U-Boot environment; four NAND bad blocks near end of device (no new bad-block trend established); rtc-pcf8563 write/probe error and no RTC device; invalid GPIO message; FAT mmcblk0p1 not properly unmounted; JFFS2 check_node_data wrong data CRC at 0x0168c170 (read 0xa2b5f43, calculated 0xb624558e). Earlier EBAZ-19 documented CRC issues on the old filesystem and a clean rebuilt image; this current notice must be investigated independently. Log alone does not identify an affected live file or show that the entire filesystem is damaged.
 
 Fresh PS UART and normal boot confirmed with factory PL only. Separate cold rollback with new PL and all hardware approval gates remain PENDING. No new PL programming or NAND image writes recorded. First collect read-only dmesg/storage mount/MTD ECC statistics. No filesystem repair, erasure or write/flash experiments; retain historical backups. Then normal Linux reboot (not forced), press d during countdown, run the previously defined read-only U-Boot diagnostics. No need to recompile the bitstream or repeat EBAZ-19 cleanup. Ethernet restoration in our PL remains EBAZ-28.3.
+
+## EBAZ-28.2H — интерактивный U-Boot и инвентаризация команд (13.12.2026)
+
+Источник: фактический текст консоли, переданный владельцем в чате. Перехват autoboot клавишей d подтверждён приглашением zynq-uboot>. U-Boot 2015.07 (Jun 28 2017), Linaro GCC 5.4.1, baudrate 115200. bdinfo: DRAM bank start 0x00000000, size 0x10000000 (256 MiB), relocaddr 0x0FF29000, TLB 0x0FFF0000, ARM frequency 666 MHz, DDR frequency 533 MHz. Это показания действующего загрузчика, не верификация настроек импортированного PS7. MAC/IP из вывода не публикуются.
+
+Штатная последовательность NAND boot (дословно, без исполнения):
+
+```text
+bootcmd=run $modeboot
+nandboot=echo Copying Linux from NAND flash to RAM... && nand info && run nandroot;nand read 0x100000 0x2220000 0x300000 && fpga loadb 0 0x100000 0x300000 && nand read ${kernel_load_address} 0x300000 ${kernel_size} && nand read ${devicetree_load_address} 0x800000 ${devicetree_size} && bootm ${kernel_load_address} - ${devicetree_load_address}
+```
+
+bootargs not defined на остановленном autoboot; это согласуется с отложенным run nandroot, а не само по себе ошибка ядра. Не запускать nandboot для опыта с новой PL: он загрузит обратно factory bitstream.
+
+| Назначение | RAM base | Размер штатного буфера | NAND source |
+|---|---|---|---|
+| PL .bit | 0x00100000 | 0x00300000 | 0x02220000 |
+| DTB | 0x02000000 | 0x00020000 | 0x00800000 |
+| Linux kernel | 0x02080000 | 0x00500000 | 0x00300000 |
+| RAM-rescue | 0x04000000 | зависит от образа | отдельный временный образ |
+
+Карта совпадает с историческим EBAZ-19.15/17. Новый .bit имеет размер 2083878 bytes (0x1FCC26), помещается в штатный PL buffer; это не подтверждает совместимость parser/PCAP или физической платы. Help подтверждает fpga info, load, loadb (Xilinx bitstream), loadp/loadbp/loadfs/loadmk; mmc list/dev/info/rescan/part; fatload; tftpboot; bootm; fdt addr/header/list/print/move/resize/set. Возможность чтения SD/FAT в текущем сеансе ещё не проверена. Предпочтительный транспорт SD/FAT, чтобы не зависеть от GEM после новой PL; прямой .bit через loadb является планом, а не испытанным результатом. Перед фактической загрузкой нужны точный размер файла и проверка целостности RAM-копии, проверка физического IO/охлаждения и PS7/GP0, отдельный DTB и recovery.
+
+### Следующий read-only этап
+
+В текущем zynq-uboot> выполнить fpga info 0, mmc list, mmc dev 0, mmc rescan, mmc info, mmc part, help fatls, help crc32. Если FAT-раздел 0:1 подтверждён и fatls поддерживается, выполнить fatls mmc 0:1. Затем только при успешном чтении NAND: nand read 0x02000000 0x00800000 0x00020000; fdt addr 0x02000000; fdt header; fdt list /; fdt print /aliases; fdt list /amba; fdt print /amba_pl. Команда nand read читает NAND в DDR; fdt addr выбирает RAM blob; print/list/header не меняют DTB. Если путь отсутствует или команда возвращает ошибку, сохранить вывод и остановить соответствующую ветвь. По реальным путям DTB определить все зависимые от PL узлы и подготовить отдельный тестовый DTB, не меняя оригинал. Не исполнять fpga load*, mmc write/erase, nand write/erase, saveenv, fdt set, bootm до отдельной стадии. Замечание JFFS2 из предыдущего bootlog остаётся отдельной открытой задачей; история EBAZ-16/19 не требует повторного полного исследования сейчас.
+
+U-BOOT INTERACTIVE/CAPABILITY PASS; MMC/FAT READ, DTB REVIEW, electrical/PS compatibility, new PL load, cold test PENDING. HARDWARE APPROVAL: NO.

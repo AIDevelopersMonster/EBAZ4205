@@ -85,3 +85,7 @@ done
 ## Видеоматериалы
 
 [EBAZ-28.2 — синтез успешно завершён!](https://youtu.be/5oZD_J23I3o) — синтез и анализ ресурсов/таймингов, до Implementation.
+
+### Аппаратный preflight — 13.12.2026
+
+PS UART, штатная загрузка и интерактивный U-Boot подтверждены. U-Boot 2015.07 содержит fpga loadb, mmc/fatload, fdt, bootm. Следующий шаг: read-only проверка SD/FAT и действующего DTB в RAM. Наличие команд не подтверждает загрузку нового bitstream. См. [актуальный журнал](../../docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md). Hardware approval NO.
