@@ -49,3 +49,7 @@ EBAZ-19 v4/v5/v6.1/v7 восстановлены в [tools/ebaz19](../tools/ebaz
 ### Актуализация 13.12.2026 — BITSTREAM CANDIDATE PASS
 
 Реальный Vivado успешно сформировал `C:\E28\BT_20261213_184556_475\reports\ebaz28_gpio_OFFLINE_ONLY.bit`, 2083878 bytes, SHA-256 `D03FC48034B17E7B71050D72985E204A72A61403FDEDA4FD61CFE2D73BB3C1F2`, exit 0. HARDWARE APPROVAL: NO. Сохранить локальные BT/RT/SY/GP0 контрольные точки. Следующее действие — свежий read-only preflight физического PS UART/U-Boot и recovery, сверка электрической совместимости/PS7, отдельного DTB и охлаждения. Не повторять bitgen и не программировать плату до отдельного допуска. [Журнал](EBAZ-28_PS7_REFERENCE_IMPORT_RU.md).
+
+### Актуализация 13.12.2026 — физический PS UART и штатный boot
+
+Свежий bootlog: заводской top_ctrl загружен, Linux/JFFS2 root и UART root login подтверждены. Autoboot не остановлен. Замечания: один JFFS2 wrong data CRC, FAT dirty, DHCP no lease. Следующее действие: read-only диагностика накопителей, затем штатный reboot и остановка U-Boot клавишей d; без ремонта ФС/записи образов. [Журнал](EBAZ-28_PS7_REFERENCE_IMPORT_RU.md). Hardware approval NO.
