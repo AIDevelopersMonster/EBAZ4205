@@ -1,6 +1,6 @@
 # EBAZ-28 — стандартный AXI GPIO внутри FPGA, без мигания
 
-**Статус на 2026-12-12:** опорный PS7 импортирован; GP0 и AXI GPIO созданы в Vivado 2025.2.1, диагностика сохранённого BD завершена. Исправленная интеграция и wrapper — BD ONLY PASS по фактическому окончанию Vivado 12.12.2026 14:06:18. SYNTH ONLY PASS 12.12.2026 18:25:36 (synth_1 100%, Vivado exit 0). DRC/STA после трассировки, загрузка на плату и холодный boot ещё не проверены. Проект не переписывает NAND, FSBL, U-Boot или заводской bitstream.
+**Статус на 2026-12-13:** опорный PS7 импортирован; GP0 и AXI GPIO созданы в Vivado 2025.2.1, диагностика сохранённого BD завершена. Исправленная интеграция и wrapper — BD ONLY PASS по фактическому окончанию Vivado 12.12.2026 14:06:18. SYNTH ONLY PASS 12.12.2026 18:25:36 (synth_1 100%, Vivado exit 0). ROUTE ONLY PRELIMINARY PASS 13.12.2026 18:35:03: flags 1/1/0, 0 blocking DRC, worst constrained setup +12.385 ns, hold +0.050 ns. Полный post-route review/STA, bitstream, загрузка на плату и холодный boot ещё не проверены. Проект не переписывает NAND, FSBL, U-Boot или заводской bitstream.
 
 ## Архитектура
 
@@ -76,11 +76,11 @@ done
 6. Проверить физический PS UART recovery, надежность DDR3, безопасное охлаждение вентиляторов и холодный откат. Загрузка тестовой PL должна происходить до Linux через проверенный U-Boot/RAM-only workflow, **не** через горячий `/dev/xdevcfg` и **без NAND writes**.
 7. Успех: холодная загрузка Linux, консоль ttyPS0, правильная DDR, без AXI зависаний, новый gpiochip доступен, LED0 и LED1 независимо управляются внешними программами/драйвером (не мигают сами), проверен откат.
 
-**Статусы:** `EBAZ28_BD_ONLY_COMPLETE=PASS`, `EBAZ28_SYNTH_ONLY_COMPLETE=PASS`, `EBAZ28_GPIO_LINUX_COLD_BOOT_PASS=PENDING`.
+**Статусы:** `EBAZ28_BD_ONLY_COMPLETE=PASS`, `EBAZ28_SYNTH_ONLY_COMPLETE=PASS`, `EBAZ28_ROUTE_ONLY_COMPLETE=PRELIMINARY_PASS`, `EBAZ28_GPIO_LINUX_COLD_BOOT_PASS=PENDING`.
 
 Источники: AMD PG144 (AXI GPIO), UG585 (Zynq PS), Linux `gpio-xilinx` DT bindings 4.x, документация GPIO sysfs и GPIO char device.
 
-Текущий следующий шаг: [журнал EBAZ-28.2](../../docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md), пять отчётов успешной SY-копии проверены; следующий шаг `Start-Implementation.ps1` из SY_20261212_181940_411 (route-only, предварительные gates, без bitstream). Не повторять интеграцию и не менять работающую NAND.
+Текущий следующий шаг: [журнал EBAZ-28.2](../../docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md), route-only завершён; следующий шаг — проверка десяти отчётов из RT_20261213_183307_461/reports. Сохранить candidate DCP, не повторять синтез или route, не генерировать bitstream до review. Не повторять интеграцию и не менять работающую NAND.
 
 ## Видеоматериалы
 

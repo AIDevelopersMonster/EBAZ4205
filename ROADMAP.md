@@ -46,7 +46,7 @@ EBAZ-24–28 относятся к сохранению/возвращению �
 | [EBAZ-25](docs/EBAZ-25_COMPATIBLE_PL_RECONSTRUCTION_RU.md) | План собственной совместимой PL с Ethernet, BRAM, UARTLite; исходные проекты исследованы |
 | [EBAZ-26](docs/EBAZ-26_FACTORY_BITSTREAM_FORENSICS_RU.md)–[27](docs/EBAZ-27_FACTORY_PL_RESOURCE_MAPPING_RU.md) | Извлечение bitstream, FASM, ресурсы и ограниченные физические маршруты; не восстановлен полный netlist, не доказана свободная область |
 | EBAZ-28.0/28.1A–E — историческая точка остановки 09.11.2026 | Инвентаризация реального ядра/DT/GPIO; локальные 15/15 статических проверок AXI GPIO; offline mock MMIO PASS. Vivado новой PL, DTB и совместная аппаратная загрузка PENDING |
-| **EBAZ-28.2 — текущая точка** | **BD ONLY + SYNTH ONLY PASS 12.12.2026** в Vivado 2025.2.1; отчёты синтеза проверены; следующая операция — отдельная route-only implementation из копии DCP. Маршрутизация, DTB, драйверы и физическая проверка PENDING. [Журнал](docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md) |
+| **EBAZ-28.2 — текущая точка** | **BD ONLY + SYNTH ONLY + ROUTE ONLY (preliminary gates) PASS 13.12.2026** в Vivado 2025.2.1. Следующая операция — проверка десяти post-route отчётов, включая полный STA, methodology и незаданные timing constraints. Bitstream, DTB, драйверы и физическая проверка PENDING. [Журнал](docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md) |
 | EBAZ-28.3 | GEM0/EMIO/MII/MDIO/IP101G, проверка 25 MHz PHY, DHCP/SSH; затем BRAM и UARTLite |
 | EBAZ-28.4 | Универсальные PWM и импульсные входы J3/J5, LED/GPIO и дополнительные блоки; без навязывания прикладных сценариев |
 
@@ -66,7 +66,7 @@ EBAZ-24–28 относятся к сохранению/возвращению �
 
 Рабочую NAND не менять и не делать hot PCAP из живой Linux до отдельно согласованного проверенного recovery. Сохранять физический PS UART, проверять охлаждение перед заменой PL, учитывать потерю Ethernet. Не публиковать заводские дампы, bitstreams и закрытые ключи.
 
-**Текущий статус:** программная нулёвка опытной платы практически готова; EBAZ-15 (воспроизводимый пакет/приёмка второго экземпляра) — PENDING; EBAZ-28.2 — BD ONLY + SYNTH ONLY PASS; SYNTH REPORT REVIEW PASS FOR OFFLINE ROUTE; ROUTE/HARDWARE PENDING. Полноценный независимый BSP — PENDING.
+**Текущий статус:** программная нулёвка опытной платы практически готова; EBAZ-15 (воспроизводимый пакет/приёмка второго экземпляра) — PENDING; EBAZ-28.2 — BD ONLY + SYNTH ONLY PASS; SYNTH REPORT REVIEW PASS; ROUTE ONLY PRELIMINARY PASS; POST-ROUTE REVIEW/BITSTREAM/HARDWARE PENDING. Полноценный независимый BSP — PENDING.
 
 ## Где хранится прежняя документация
 
@@ -85,3 +85,7 @@ EBAZ-24–28 относятся к сохранению/возвращению �
 Пять отчётов проверены и закреплены SHA-256. 568 LUT (3.23%), 672 FF (1.91%), BRAM/DSP 0; 50 MHz AXI; предварительный WNS +14.095 ns, WHS +0.045 ns, WPWS +9.020 ns. 20 ENET0 constant-clock endpoints и два LED no_output_delay остаются открытыми замечаниями; не маскировать. Разрешён только offline route-only из копии DCP. Следующая операция: Start-Implementation.ps1 -Source C:\E28\SY_20261212_181940_411. Ethernet новой PL — EBAZ-28.3. Физическое программирование и полный BSP PENDING. [Журнал](docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md).
 
 Видео контрольной точки SYNTH REPORT REVIEW: [EBAZ-28.2 — синтез успешно завершён!](https://youtu.be/5oZD_J23I3o).
+
+## Контрольная точка 13.12.2026 — EBAZ-28.2 ROUTE ONLY PRELIMINARY PASS
+
+Реальный вывод Vivado 2025.2.1, завершение 18:35:03 по часам Windows. `EBAZ28_ROUTE_FLAGS 1 1 0`, `EBAZ28_ROUTE_BLOCKING_DRC_COUNT 0`, `EBAZ28_ROUTE_WORST_SLACK setup 12.385`, `EBAZ28_ROUTE_WORST_SLACK hold 0.050`, `EBAZ28_ROUTE_ONLY_COMPLETE`, exit 0. Каталог `C:\E28\RT_20261213_183307_461\reports`; сохранить `ebaz28_routed_candidate.dcp` и `ebaz28_placed_private.dcp`. Следующая операция — анализ всех десяти `.rpt`, не повторный route. Полный timing signoff, совместимость PS7/DDR/MIO и I/O с платой, безопасное восстановление, DTB, bitstream и физическое испытание остаются открыты. Ethernet собственной PL — EBAZ-28.3. NAND и текущую Linux не изменять. [Журнал](docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md).

@@ -161,3 +161,42 @@ Start-Implementation.ps1 -Source C:\E28\SY_20261212_181940_411 сверяет SH
 ### Видео эксперимента
 
 [EBAZ-28.2 — синтез успешно завершён!](https://youtu.be/5oZD_J23I3o) — опубликованная владельцем демонстрация этапа SYNTH ONLY и анализа отчётов. Ссылка не подтверждает прохождение Implementation или аппаратных испытаний.
+
+## EBAZ-28.2 — ROUTE ONLY PRELIMINARY PASS (13.12.2026, 18:35:03)
+
+Источник: представленный владельцем текстовый вывод Vivado, 755 строк, 39997 байт, SHA-256 `39360bdb761e52d7c924f3f283bd51348642f85d0e5b162cbf2bde6550341639`. Это хеш присланного текста, не хеш полного исходного route.log или DCP. В журнале подтверждено исполнение опубликованного route-only сценария из копии DCP; исходный DCP прочитан, netlist и constraints восстановлены. Vivado 2025.2.1 build 6403652; xc7z010clg400-1. Рабочий каталог `C:\E28\RT_20261213_183307_461`.
+
+```
+EBAZ28_ROUTE_INPUT_GATE_PASS (LINKED DCP, NO NEW CONSTRAINTS)
+opt_design completed successfully
+place_design completed successfully
+route_design completed successfully
+EBAZ28_UNRESOLVED_BLACKBOX_COUNT 0
+EBAZ28_ROUTE_LED_PORT {ebaz28_led_o[0]} W14 LVCMOS33
+EBAZ28_ROUTE_LED_PORT {ebaz28_led_o[1]} W13 LVCMOS33
+EBAZ28_ROUTE_CLOCK clk_fpga_0 20.000
+EBAZ28_ROUTE_CLOCK clk_fpga_3 40.000
+EBAZ28_ROUTE_FLAGS 1 1 0
+EBAZ28_ROUTE_BLOCKING_DRC_COUNT 0
+EBAZ28_ROUTE_WORST_SLACK setup 12.385
+EBAZ28_ROUTE_WORST_SLACK hold 0.050
+EBAZ28_ROUTE_ONLY_COMPLETE (PRELIMINARY GATES PASS; NO BITSTREAM OR PROGRAMMING)
+STOP FOR REVIEW: pulse width, timing groups, unconstrained endpoints, DRC/methodology, physical board constraints
+VIVADO EXIT CODE: 0
+```
+
+По фактическому журналу: open_checkpoint elapsed 42 s, opt_design 9 s, place_design 9 s, route_design 23.838 s. Peak memory 2065.465 MB в ходе implementation. opt_design Retarget создал 4 cells и удалил 29, constant propagation удалил 30, Sweep удалил 234; LUT combining при placement удалил 6 cells. Эти операции нельзя приравнивать к итоговому количеству LUT/FF. Итоговый utilization необходимо прочитать из отчёта.
+
+| Параметр | Synthesis | После route |
+|---|---:|---:|
+| Worst constrained setup slack (ns) | +14.095 | +12.385 |
+| Worst constrained hold slack (ns) | +0.045 | +0.050 |
+| WPWS (ns) | +9.020 | PENDING report |
+| LUT/FF | 568/672 | PENDING report |
+
+В начале route WHS = -0.147 ns, THS = -12.687 ns; после Post Hold Fix router estimate WHS = +0.049 ns, THS = 0, WNS = +12.380 ns, TNS = 0. Отдельно полученные после route worst constrained paths slack +12.385/+0.050 ns не смешивать с оценками маршрутизатора. Окончательный STA signoff ещё не выполнен. Router завершил работу с 0 failed nets, 0 unrouted nets, 0 partially routed nets, 0 node overlaps. Global Vertical Routing Utilization 0.263936%, Global Horizontal 0.444853% (не доли LUT/FF). `opt_design`, `place_design`, `route_design` сообщают 0 errors/critical warnings. Отдельный report_clock_interaction вывел Timing 38-164 о нескольких clocks; это не подтверждает наличие междоменных путей или CDC ошибки. Проверить отчёт. Отсутствие BlackBox подтверждено до и после route; DRC gate не выявил блокирующих нарушений.
+
+Созданы `reports/ebaz28_placed_private.dcp` и `reports/ebaz28_routed_candidate.dcp`. DCP не передавался для независимой проверки; не публиковать автоматически. Сохранить исходные GP0 и SY копии, новый RT каталог и SHA-256 input DCP, не изменять constraints и не повторять route без причины.
+
+Следующая операция — получить десять post-route отчётов:
+`route_status.rpt`, `route_utilization.rpt`, `route_utilization_hier.rpt`, `route_clocks.rpt`, `route_io.rpt`, `route_drc.rpt`, `route_methodology.rpt`, `route_timing_summary.rpt`, `route_check_timing.rpt`, `route_clock_interaction.rpt`. Проверить полноту timing (setup/hold/pulse width), unconstrained endpoints, clock interaction, DRC и methodology; отдельно проследить судьбу 20 ENET0 endpoints и двух асинхронных LED no_output_delay из отчётов synthesis. Из текущего лога их post-route число не выводится. Положительные slack относятся только к constrained paths. Никаких искусственных false_path для скрытия замечаний. До решения о bitstream — проверка физических выводов/банка, PS7/DDR/MIO и отдельно проверенный recovery. Bitstream, новая загрузочная цепочка, DTB и управление LED физически не проверены. Рабочая NAND и очищенная Linux остаются неизменными.

@@ -37,3 +37,7 @@ EBAZ-19 v4/v5/v6.1/v7 восстановлены в [tools/ebaz19](../tools/ebaz
 ### Актуализация — SYNTH REPORT REVIEW (12.12.2026)
 
 Пять отчётов проверены: 568 LUT, 672 FF, WNS +14.095 ns, WHS +0.045 ns, WPWS +9.020 ns; ENET0 и LED timing замечания документированы. Следующий шаг — Start-Implementation.ps1 из SY_20261212_181940_411; копия DCP, route-only. Не повторять BD/синтез. Реальный route PENDING. [Журнал](EBAZ-28_PS7_REFERENCE_IMPORT_RU.md).
+
+### Актуализация 13.12.2026 — ROUTE ONLY PRELIMINARY PASS
+
+Реальный Vivado route-only завершился в 18:35:03, exit 0; flags 1/1/0, 0 BlackBox, 0 blocking DRC, worst setup +12.385 ns, hold +0.050 ns. Сохранить `C:\E28\RT_20261213_183307_461\reports\ebaz28_routed_candidate.dcp` и предыдущие контрольные точки. Следующее действие: собрать и проверить десять `.rpt` из RT/reports. Повторно синтезировать или трассировать не нужно. Не генерировать bitstream до review, не программировать плату. [Журнал](EBAZ-28_PS7_REFERENCE_IMPORT_RU.md).
