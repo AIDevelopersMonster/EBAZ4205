@@ -246,3 +246,28 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File .\hardware\ebaz28-axi-gpio\Start-B
 ```
 
 Before board trial: verify W13/W14, bank voltage and revision; verify compatibility of existing PS init/GP0 and DDR/MIO against real board; verify PS UART and cold rollback (historical EBAZ-19 RAM rescue is evidence but not a fresh test); prepare separate test DTB disabling unavailable GEM/EMIO, BRAM and UARTLite, safe cooling, address/driver contract. Do not use hot PCAP or change NAND. EBAZ-28.3 Ethernet restoration follows the agreed minimal GPIO test. 
+
+## EBAZ-28.2 — BITSTREAM CANDIDATE PASS (13.12.2026, 18:47:03)
+
+Источник: фактический вывод владельца (169 строк, 11168 bytes, SHA-256 текста `b26c83c735d2ddffde301a8623ba8d806cf7523a2525de0f105397730c87f219`). Vivado 2025.2.1 build 6403652. Успешное выполнение сценария Start-Bitstream-Candidate.ps1 / write_gpio_bitstream_candidate.tcl, опубликованного в коммите 80cd7cd. Открыта копия routed DCP, восстановлены физические данные и constraints, выполнены повторные report_drc/report_methodology без waivers, STA/check_timing. Guard подтвердил ранее проверенный набор результатов и два документированных LED TIMING-18. write_bitstream выполнил собственную DRC проверку (0 errors) и закончил без warnings/critical warnings/errors. Отдельно: отсутствие warnings относится к write_bitstream, не означает исчезновение двух methodology warnings.
+
+```
+EBAZ28_BIT_REPORT_GUARD_PASS (REVIEWED CANDIDATE ONLY)
+EBAZ28_BIT_INPUT_GATE_PASS (NO DESIGN OR CONSTRAINT CHANGES)
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+8 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+write_bitstream completed successfully
+EBAZ28_BIT_FILE_BYTES 2083878
+EBAZ28_BITSTREAM_CANDIDATE_COMPLETE (OFFLINE ONLY; NOT APPROVED FOR PROGRAMMING)
+VIVADO EXIT CODE: 0
+BITSTREAM SHA256: D03FC48034B17E7B71050D72985E204A72A61403FDEDA4FD61CFE2D73BB3C1F2
+HARDWARE APPROVAL: NO
+```
+
+Файл: `C:\E28\BT_20261213_184556_475\reports\ebaz28_gpio_OFFLINE_ONLY.bit`. Размер 2083878 bytes. Сессия 18:45:58–18:47:03, 65 s; write_bitstream elapsed 18 s, peak memory 2100.102 MB. Хеш и размер сообщены локальным launcher, бинарный файл и DCP не получены для независимой проверки. Сохранить private BT, RT, SY, GP0 каталоги, candidate_manifest.txt и input_dcp_sha256.txt. Не публиковать бинарный артефакт автоматически. Это собственный минимальный PL candidate, не полная прошивка/BSP и не аппаратный PASS.
+
+### Следующий рубеж: pre-hardware gate
+
+Не повторять уже завершённую очистку NAND Linux, BD, синтез, route или bitgen. Исторический EBAZ-19.17 (05.11.2026) подтверждает фактическую UART/RAM-rescue загрузку с исходным PL; это не доказывает boot с новым PL. Сначала свежий read-only сеанс через физический PS UART с текущей рабочей платой: остановить штатный autoboot, снять version, bdinfo, printenv bootcmd nandboot bootargs kernel_load_address kernel_size devicetree_load_address devicetree_size ramdisk_load_address, help fpga/mmc/fatload/tftpboot/bootm/fdt. Не делать setenv/saveenv, nand write/erase, fpga load, обращения к будущему MMIO. После проверки обычный холодный возврат к действующей Linux и UART login; без изменений постоянной памяти. Локальные сведения U-Boot могут содержать адреса и идентификаторы; не публиковать приватные значения.
+
+Перед отдельным разрешением на программирование остаются обязательными: подтверждение электрической совместимости W14/W13, VCCO bank34 и ревизии платы; безопасное охлаждение без factory PWM; сопоставление действующей PS7 DDR/MIO и GP0 с опорным кандидатом (внешний reference не равен физической верификации); проверка полной карты AXI; подготовка отдельного DTB с отключёнными отсутствующими UARTLite/BRAM/GEM0-EMIO, проверка kernel driver/изолированного raw GPIO workflow; безопасная RAM-only загрузка и cold rollback. Не выполнять hot PCAP из работающей Linux. Точный способ передачи/загрузки .bit либо преобразования формата выбирается только после сверки фактического U-Boot и загрузочной цепочки. Ethernet собственной PL остаётся EBAZ-28.3; сеть текущей очищенной NAND Linux с заводской PL не меняется.

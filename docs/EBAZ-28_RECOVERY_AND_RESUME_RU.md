@@ -45,3 +45,7 @@ EBAZ-19 v4/v5/v6.1/v7 восстановлены в [tools/ebaz19](../tools/ebaz
 ### Актуализация 13.12.2026 — POST-ROUTE REVIEW PASS
 
 Все десять отчётов изучены: 426 LUT, 543 FF, 1042/1042 routed, DRC 0, WNS/WHS/WPWS +12.385/+0.050/+9.020 ns, 0 внутренних unconstrained endpoints, только два LED TIMING-18. Следующая операция — `Start-Bitstream-Candidate.ps1 -Source C:\E28\RT_20261213_183307_461 -OfflineCandidateOnly`. Кандидат .bit только локально; аппаратный допуск не выдан. Сохранить исходные DCP. Проверки платы, PS7/DDR/MIO, DTB и cold recovery остаются обязательными до загрузки. [Журнал](EBAZ-28_PS7_REFERENCE_IMPORT_RU.md).
+
+### Актуализация 13.12.2026 — BITSTREAM CANDIDATE PASS
+
+Реальный Vivado успешно сформировал `C:\E28\BT_20261213_184556_475\reports\ebaz28_gpio_OFFLINE_ONLY.bit`, 2083878 bytes, SHA-256 `D03FC48034B17E7B71050D72985E204A72A61403FDEDA4FD61CFE2D73BB3C1F2`, exit 0. HARDWARE APPROVAL: NO. Сохранить локальные BT/RT/SY/GP0 контрольные точки. Следующее действие — свежий read-only preflight физического PS UART/U-Boot и recovery, сверка электрической совместимости/PS7, отдельного DTB и охлаждения. Не повторять bitgen и не программировать плату до отдельного допуска. [Журнал](EBAZ-28_PS7_REFERENCE_IMPORT_RU.md).

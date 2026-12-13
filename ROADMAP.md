@@ -46,7 +46,7 @@ EBAZ-24–28 относятся к сохранению/возвращению �
 | [EBAZ-25](docs/EBAZ-25_COMPATIBLE_PL_RECONSTRUCTION_RU.md) | План собственной совместимой PL с Ethernet, BRAM, UARTLite; исходные проекты исследованы |
 | [EBAZ-26](docs/EBAZ-26_FACTORY_BITSTREAM_FORENSICS_RU.md)–[27](docs/EBAZ-27_FACTORY_PL_RESOURCE_MAPPING_RU.md) | Извлечение bitstream, FASM, ресурсы и ограниченные физические маршруты; не восстановлен полный netlist, не доказана свободная область |
 | EBAZ-28.0/28.1A–E — историческая точка остановки 09.11.2026 | Инвентаризация реального ядра/DT/GPIO; локальные 15/15 статических проверок AXI GPIO; offline mock MMIO PASS. Vivado новой PL, DTB и совместная аппаратная загрузка PENDING |
-| **EBAZ-28.2 — текущая точка** | **BD + SYNTH + ROUTE + POST-ROUTE REPORT REVIEW PASS 13.12.2026** в Vivado 2025.2.1, STA по заданным ограничениям выполнен, два LED TIMING-18 документированы. Следующий шаг — только локальный offline bitstream candidate из копии DCP; загрузка не разрешена. DTB, драйверы и физическая проверка PENDING. [Журнал](docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md) |
+| **EBAZ-28.2 — текущая точка** | **BD + SYNTH + ROUTE + POST-ROUTE REPORT REVIEW PASS 13.12.2026** в Vivado 2025.2.1, STA по заданным ограничениям выполнен, два LED TIMING-18 документированы. Локальный offline bitstream candidate сформирован (13.12.2026 18:47:03). Следующий шаг — pre-hardware gate, только чтение на плате и проверка отдельного DTB/совместимости. Загрузка не разрешена. [Журнал](docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md) |
 | EBAZ-28.3 | GEM0/EMIO/MII/MDIO/IP101G, проверка 25 MHz PHY, DHCP/SSH; затем BRAM и UARTLite |
 | EBAZ-28.4 | Универсальные PWM и импульсные входы J3/J5, LED/GPIO и дополнительные блоки; без навязывания прикладных сценариев |
 
@@ -66,7 +66,7 @@ EBAZ-24–28 относятся к сохранению/возвращению �
 
 Рабочую NAND не менять и не делать hot PCAP из живой Linux до отдельно согласованного проверенного recovery. Сохранять физический PS UART, проверять охлаждение перед заменой PL, учитывать потерю Ethernet. Не публиковать заводские дампы, bitstreams и закрытые ключи.
 
-**Текущий статус:** программная нулёвка опытной платы практически готова; EBAZ-15 (воспроизводимый пакет/приёмка второго экземпляра) — PENDING; EBAZ-28.2 — BD ONLY + SYNTH ONLY PASS; SYNTH REPORT REVIEW PASS; ROUTE ONLY PASS; POST-ROUTE REVIEW PASS FOR OFFLINE CANDIDATE; BITSTREAM CANDIDATE/HARDWARE PENDING. Полноценный независимый BSP — PENDING.
+**Текущий статус:** программная нулёвка опытной платы практически готова; EBAZ-15 (воспроизводимый пакет/приёмка второго экземпляра) — PENDING; EBAZ-28.2 — BD ONLY + SYNTH ONLY PASS; SYNTH REPORT REVIEW PASS; ROUTE ONLY PASS; POST-ROUTE REVIEW PASS FOR OFFLINE CANDIDATE; BITSTREAM CANDIDATE PASS; HARDWARE PREFLIGHT/APPROVAL/TEST PENDING. Полноценный независимый BSP — PENDING.
 
 ## Где хранится прежняя документация
 
@@ -93,3 +93,7 @@ EBAZ-24–28 относятся к сохранению/возвращению �
 ## Контрольная точка 13.12.2026 — EBAZ-28.2 POST-ROUTE REPORT REVIEW
 
 Проверены все десять отчётов. 426 LUT (2.42%), 543 FF (1.54%), 183 slices (4.16%), 1042/1042 routable nets, DRC 0; WNS +12.385, WHS +0.050, WPWS +9.020 ns; 0 unconstrained internal endpoints, только 2 LED TIMING-18. Следующий шаг — `Start-Bitstream-Candidate.ps1 -Source C:\E28\RT_20261213_183307_461 -OfflineCandidateOnly`. Это отделённый локальный артефакт без допуска к загрузке. Перед загрузкой/выпуском по-прежнему обязательны физические LED/Bank 34, PS7/DDR/MIO, отдельный DTB и cold recovery. Ethernet новой PL — EBAZ-28.3. [Журнал](docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md).
+
+## Контрольная точка 13.12.2026 — EBAZ-28.2 BITSTREAM CANDIDATE PASS
+
+Реальный Vivado: EBAZ28_BIT_REPORT_GUARD_PASS, EBAZ28_BIT_INPUT_GATE_PASS, Bitgen Completed Successfully, EBAZ28_BITSTREAM_CANDIDATE_COMPLETE, exit 0. `C:\E28\BT_20261213_184556_475\reports\ebaz28_gpio_OFFLINE_ONLY.bit`, 2083878 bytes, SHA-256 `D03FC48034B17E7B71050D72985E204A72A61403FDEDA4FD61CFE2D73BB3C1F2` (сообщён локальным launcher; сам файл не передан). HARDWARE APPROVAL: NO. Следующая операция — pre-hardware gate: свежая read-only проверка физического UART/U-Boot и boot recovery, сверка ревизии/LED/Bank34 VCCO, безопасного охлаждения, PS7/DDR/MIO и отдельного тестового DTB. Не повторять синтез/route/bitgen без причины; не программировать PL/NAND до отдельного допуска. [Журнал](docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md).

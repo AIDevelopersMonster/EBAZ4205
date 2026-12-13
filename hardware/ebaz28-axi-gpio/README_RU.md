@@ -1,6 +1,6 @@
 # EBAZ-28 — стандартный AXI GPIO внутри FPGA, без мигания
 
-**Статус на 2026-12-13:** опорный PS7 импортирован; GP0 и AXI GPIO созданы в Vivado 2025.2.1, диагностика сохранённого BD завершена. Исправленная интеграция и wrapper — BD ONLY PASS по фактическому окончанию Vivado 12.12.2026 14:06:18. SYNTH ONLY PASS 12.12.2026 18:25:36 (synth_1 100%, Vivado exit 0). ROUTE ONLY PRELIMINARY PASS 13.12.2026 18:35:03: flags 1/1/0, 0 blocking DRC, worst constrained setup +12.385 ns, hold +0.050 ns. POST-ROUTE REVIEW PASS: 426 LUT/543 FF, DRC 0, STA +12.385/+0.050/+9.020 ns, два LED TIMING-18. Bitstream candidate, загрузка на плату и холодный boot ещё не проверены. Проект не переписывает NAND, FSBL, U-Boot или заводской bitstream.
+**Статус на 2026-12-13:** опорный PS7 импортирован; GP0 и AXI GPIO созданы в Vivado 2025.2.1, диагностика сохранённого BD завершена. Исправленная интеграция и wrapper — BD ONLY PASS по фактическому окончанию Vivado 12.12.2026 14:06:18. SYNTH ONLY PASS 12.12.2026 18:25:36 (synth_1 100%, Vivado exit 0). ROUTE ONLY PRELIMINARY PASS 13.12.2026 18:35:03: flags 1/1/0, 0 blocking DRC, worst constrained setup +12.385 ns, hold +0.050 ns. POST-ROUTE REVIEW PASS: 426 LUT/543 FF, DRC 0, STA +12.385/+0.050/+9.020 ns, два LED TIMING-18. BITSTREAM CANDIDATE PASS 13.12.2026 18:47:03, 2083878 bytes, exit 0. Загрузка на плату и холодный boot ещё не проверены. Проект не переписывает NAND, FSBL, U-Boot или заводской bitstream.
 
 ## Архитектура
 
@@ -76,11 +76,11 @@ done
 6. Проверить физический PS UART recovery, надежность DDR3, безопасное охлаждение вентиляторов и холодный откат. Загрузка тестовой PL должна происходить до Linux через проверенный U-Boot/RAM-only workflow, **не** через горячий `/dev/xdevcfg` и **без NAND writes**.
 7. Успех: холодная загрузка Linux, консоль ttyPS0, правильная DDR, без AXI зависаний, новый gpiochip доступен, LED0 и LED1 независимо управляются внешними программами/драйвером (не мигают сами), проверен откат.
 
-**Статусы:** `EBAZ28_BD_ONLY_COMPLETE=PASS`, `EBAZ28_SYNTH_ONLY_COMPLETE=PASS`, `EBAZ28_ROUTE_ONLY_COMPLETE=PASS`, `POST_ROUTE_REPORT_REVIEW=PASS_FOR_OFFLINE_CANDIDATE`, `EBAZ28_BITSTREAM_CANDIDATE_COMPLETE=PENDING`, `EBAZ28_GPIO_LINUX_COLD_BOOT_PASS=PENDING`.
+**Статусы:** `EBAZ28_BD_ONLY_COMPLETE=PASS`, `EBAZ28_SYNTH_ONLY_COMPLETE=PASS`, `EBAZ28_ROUTE_ONLY_COMPLETE=PASS`, `POST_ROUTE_REPORT_REVIEW=PASS_FOR_OFFLINE_CANDIDATE`, `EBAZ28_BITSTREAM_CANDIDATE_COMPLETE=PASS`, `HARDWARE_APPROVAL=NO`, `EBAZ28_GPIO_LINUX_COLD_BOOT_PASS=PENDING`.
 
 Источники: AMD PG144 (AXI GPIO), UG585 (Zynq PS), Linux `gpio-xilinx` DT bindings 4.x, документация GPIO sysfs и GPIO char device.
 
-Текущий следующий шаг: [журнал EBAZ-28.2](../../docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md), post-route review завершён; следующий шаг `Start-Bitstream-Candidate.ps1 -Source C:\E28\RT_20261213_183307_461 -OfflineCandidateOnly`. Сохранить candidate DCP, не повторять синтез или route. .bit только локальный кандидат, не разрешение на загрузку. Не повторять интеграцию и не менять работающую NAND.
+Текущий следующий шаг: [журнал EBAZ-28.2](../../docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md), bitstream candidate создан; следующий шаг — read-only pre-hardware gate (UART/U-Boot/recovery, электрическая совместимость, PS7/DDR/MIO, отдельный DTB и охлаждение). Сохранить BT и предыдущие контрольные точки; не повторять синтез/route/bitgen. .bit только локальный кандидат, не разрешение на загрузку. Не повторять интеграцию и не менять работающую NAND.
 
 ## Видеоматериалы
 
