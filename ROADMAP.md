@@ -46,7 +46,7 @@ EBAZ-24–28 относятся к сохранению/возвращению �
 | [EBAZ-25](docs/EBAZ-25_COMPATIBLE_PL_RECONSTRUCTION_RU.md) | План собственной совместимой PL с Ethernet, BRAM, UARTLite; исходные проекты исследованы |
 | [EBAZ-26](docs/EBAZ-26_FACTORY_BITSTREAM_FORENSICS_RU.md)–[27](docs/EBAZ-27_FACTORY_PL_RESOURCE_MAPPING_RU.md) | Извлечение bitstream, FASM, ресурсы и ограниченные физические маршруты; не восстановлен полный netlist, не доказана свободная область |
 | EBAZ-28.0/28.1A–E — историческая точка остановки 09.11.2026 | Инвентаризация реального ядра/DT/GPIO; локальные 15/15 статических проверок AXI GPIO; offline mock MMIO PASS. Vivado новой PL, DTB и совместная аппаратная загрузка PENDING |
-| **EBAZ-28.2 — текущая точка** | **BD ONLY + SYNTH ONLY + ROUTE ONLY (preliminary gates) PASS 13.12.2026** в Vivado 2025.2.1. Следующая операция — проверка десяти post-route отчётов, включая полный STA, methodology и незаданные timing constraints. Bitstream, DTB, драйверы и физическая проверка PENDING. [Журнал](docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md) |
+| **EBAZ-28.2 — текущая точка** | **BD + SYNTH + ROUTE + POST-ROUTE REPORT REVIEW PASS 13.12.2026** в Vivado 2025.2.1, STA по заданным ограничениям выполнен, два LED TIMING-18 документированы. Следующий шаг — только локальный offline bitstream candidate из копии DCP; загрузка не разрешена. DTB, драйверы и физическая проверка PENDING. [Журнал](docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md) |
 | EBAZ-28.3 | GEM0/EMIO/MII/MDIO/IP101G, проверка 25 MHz PHY, DHCP/SSH; затем BRAM и UARTLite |
 | EBAZ-28.4 | Универсальные PWM и импульсные входы J3/J5, LED/GPIO и дополнительные блоки; без навязывания прикладных сценариев |
 
@@ -66,7 +66,7 @@ EBAZ-24–28 относятся к сохранению/возвращению �
 
 Рабочую NAND не менять и не делать hot PCAP из живой Linux до отдельно согласованного проверенного recovery. Сохранять физический PS UART, проверять охлаждение перед заменой PL, учитывать потерю Ethernet. Не публиковать заводские дампы, bitstreams и закрытые ключи.
 
-**Текущий статус:** программная нулёвка опытной платы практически готова; EBAZ-15 (воспроизводимый пакет/приёмка второго экземпляра) — PENDING; EBAZ-28.2 — BD ONLY + SYNTH ONLY PASS; SYNTH REPORT REVIEW PASS; ROUTE ONLY PRELIMINARY PASS; POST-ROUTE REVIEW/BITSTREAM/HARDWARE PENDING. Полноценный независимый BSP — PENDING.
+**Текущий статус:** программная нулёвка опытной платы практически готова; EBAZ-15 (воспроизводимый пакет/приёмка второго экземпляра) — PENDING; EBAZ-28.2 — BD ONLY + SYNTH ONLY PASS; SYNTH REPORT REVIEW PASS; ROUTE ONLY PASS; POST-ROUTE REVIEW PASS FOR OFFLINE CANDIDATE; BITSTREAM CANDIDATE/HARDWARE PENDING. Полноценный независимый BSP — PENDING.
 
 ## Где хранится прежняя документация
 
@@ -89,3 +89,7 @@ EBAZ-24–28 относятся к сохранению/возвращению �
 ## Контрольная точка 13.12.2026 — EBAZ-28.2 ROUTE ONLY PRELIMINARY PASS
 
 Реальный вывод Vivado 2025.2.1, завершение 18:35:03 по часам Windows. `EBAZ28_ROUTE_FLAGS 1 1 0`, `EBAZ28_ROUTE_BLOCKING_DRC_COUNT 0`, `EBAZ28_ROUTE_WORST_SLACK setup 12.385`, `EBAZ28_ROUTE_WORST_SLACK hold 0.050`, `EBAZ28_ROUTE_ONLY_COMPLETE`, exit 0. Каталог `C:\E28\RT_20261213_183307_461\reports`; сохранить `ebaz28_routed_candidate.dcp` и `ebaz28_placed_private.dcp`. Следующая операция — анализ всех десяти `.rpt`, не повторный route. Полный timing signoff, совместимость PS7/DDR/MIO и I/O с платой, безопасное восстановление, DTB, bitstream и физическое испытание остаются открыты. Ethernet собственной PL — EBAZ-28.3. NAND и текущую Linux не изменять. [Журнал](docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md).
+
+## Контрольная точка 13.12.2026 — EBAZ-28.2 POST-ROUTE REPORT REVIEW
+
+Проверены все десять отчётов. 426 LUT (2.42%), 543 FF (1.54%), 183 slices (4.16%), 1042/1042 routable nets, DRC 0; WNS +12.385, WHS +0.050, WPWS +9.020 ns; 0 unconstrained internal endpoints, только 2 LED TIMING-18. Следующий шаг — `Start-Bitstream-Candidate.ps1 -Source C:\E28\RT_20261213_183307_461 -OfflineCandidateOnly`. Это отделённый локальный артефакт без допуска к загрузке. Перед загрузкой/выпуском по-прежнему обязательны физические LED/Bank 34, PS7/DDR/MIO, отдельный DTB и cold recovery. Ethernet новой PL — EBAZ-28.3. [Журнал](docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md).

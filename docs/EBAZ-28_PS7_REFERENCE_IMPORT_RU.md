@@ -200,3 +200,49 @@ VIVADO EXIT CODE: 0
 
 Следующая операция — получить десять post-route отчётов:
 `route_status.rpt`, `route_utilization.rpt`, `route_utilization_hier.rpt`, `route_clocks.rpt`, `route_io.rpt`, `route_drc.rpt`, `route_methodology.rpt`, `route_timing_summary.rpt`, `route_check_timing.rpt`, `route_clock_interaction.rpt`. Проверить полноту timing (setup/hold/pulse width), unconstrained endpoints, clock interaction, DRC и methodology; отдельно проследить судьбу 20 ENET0 endpoints и двух асинхронных LED no_output_delay из отчётов synthesis. Из текущего лога их post-route число не выводится. Положительные slack относятся только к constrained paths. Никаких искусственных false_path для скрытия замечаний. До решения о bitstream — проверка физических выводов/банка, PS7/DDR/MIO и отдельно проверенный recovery. Bitstream, новая загрузочная цепочка, DTB и управление LED физически не проверены. Рабочая NAND и очищенная Linux остаются неизменными.
+
+## EBAZ-28.2 — POST-ROUTE REPORT REVIEW PASS (13.12.2026)
+
+Источник: EBAZ28_Implementation_Reports.zip, 17319 bytes, SHA-256 `060f6473b517dc1ae4925550798853d7ae0e85b614c8e56081af91997b085e91`. Прочитаны все десять отчётов; индивидуальные SHA-256 закреплены в Start-Bitstream-Candidate.ps1. Отчёты и DCP не публикуются автоматически.
+
+| Resource | Synth | Route | Available | Route utilization |
+|---|---:|---:|---:|---:|
+| LUT | 568 | 426 | 17600 | 2.42% |
+| FF | 672 | 543 | 35200 | 1.54% |
+| SRL | 66 | 60 | included in LUT | |
+| Slice | | 183 | 4400 | 4.16% |
+| BRAM36 | 0 | 0 | 60 | 0% |
+| DSP | 0 | 0 | 80 | 0% |
+| Bonded IOB (PL) | | 2 | 100 | 2.00% |
+| BUFGCTRL | | 1 | 32 | 3.13% |
+
+LUT reduction 25%, FF reduction 19.2%; 366 logic LUT, 60 SRL, zero LUTRAM. Hierarchical utilization: AXI protocol converter 370 LUT, 466 FF; remaining 56 LUT/77 FF. Report notes cross-hierarchy LUT combining; no separate GPIO resource number inferred. 130 fixed bonded IOPADs belong to PS-related fixed IO/DDR, not exhaustion of PL IOB. Black Boxes table empty, four instantiated IP netlists retained.
+
+Route status: 2495 logical nets, 1453 internally routed/not needing routing, 1042 routable and fully routed, 0 nets with routing errors. Default DRC ruledeck checks found 0; methodology checks found exactly 2 TIMING-18 Warning, both LED outputs.
+
+| Timing | Worst slack (ns) | Total violation (ns) | Failing endpoints | Total endpoints |
+|---|---:|---:|---:|---:|
+| Setup | 12.385 | 0.000 | 0 | 1193 |
+| Hold | 0.050 | 0.000 | 0 | 1193 |
+| Pulse width | 9.020 | 0.000 | 0 | 608 |
+
+All user specified timing constraints are met. Worst setup data path 7.265 ns = 2.518 logic + 4.747 route, 7 logic levels, intra-clock clk_fpga_0; 20 ns period. No timing limit inferred for complete future BSP. Clock report: clk_fpga_0 50 MHz, clk_fpga_3 25 MHz; clock interaction only clk_fpga_0->clk_fpga_0 Clean/Timed, 1193 endpoints; no inter-clock groups in report. check_timing: all 12 categories zero except no_output_delay=2 (ebaz28_led_o[0], ebaz28_led_o[1]); prior 20 ENET0 unconstrained internal endpoints absent after optimization. No artificial exceptions added; asynchronous LED indication does not have an external receiving clock; two TIMING-18 retained and accepted only for the minimal candidate. Full board/boot function not proven by STA.
+
+route_io: W14 bit0, W13 bit1, HR bank 34, LVCMOS33, drive 12mA, SLOW, FIXED; actual board VCCO, wiring, polarity, and revision not measured by Vivado. EBAZ-21 and verification matrix mark these as reference, not hardware PASS.
+
+### Next gate: offline bitstream candidate only
+
+Explicit separation of stages: after successful report review, allow generation of a private .bit file without a board, without modifying DCP/constraints, and without programming. This is not a verified bitstream release and does not remove any board/PS7/DDR/MIO/recovery gate before approval for loading. User must explicitly specify -OfflineCandidateOnly. No BIN conversion, boot image or NAND operation. Existing working NAND/PL untouched.
+
+Launcher checks original route PASS marker, SHA-256 of all ten source reports and copied evidence, SHA-256 of copied DCP vs original, and preserves original DCP. The original DCP has not been independently received; reopened design/report checks are required. Tcl reopens copy, checks part/blackboxes/LED/clock/route flags, regenerates DRC (no waivers), methodology (no waivers), timing summary/check_timing. Guard is deliberately specific to the reviewed candidate and requires exactly the reviewed timing row, all expected timing check counts, two identified LED methodology warnings and zero DRC. Any change or report format discrepancy stops for analysis, not a generic parser. Uses write_bitstream only, not hardware manager. Output ebaz28_gpio_OFFLINE_ONLY.bit and manifest SHA-256/size, HARDWARE_APPROVAL=NO. No bitstream currently generated in this chat.
+
+Autonomous actual Tcl tests in container: 12/12 PASS on four real extracted report texts plus 11 negative mutations, tested blob SHA-1 bitstream_report_guard.tcl `59347a0fa7da625cf0e34f1f569a04785cffff84`, test_bitstream_report_guard.tcl `4fee8957b79302ceaafcb158a2bdd8ec050051fc`. This is not a real Vivado invocation or PowerShell integration test. Commands checked against AMD UG835 2025.2 write_bitstream and report_methodology. New launcher/Tcl integration and actual bitstream output PENDING.
+
+```powershell
+Set-Location C:\GitHub\EBAZ4205
+git pull --ff-only
+if ($LASTEXITCODE -ne 0) { throw "Git pull failed" }
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\hardware\ebaz28-axi-gpio\Start-Bitstream-Candidate.ps1 -Source "C:\E28\RT_20261213_183307_461" -OfflineCandidateOnly
+```
+
+Before board trial: verify W13/W14, bank voltage and revision; verify compatibility of existing PS init/GP0 and DDR/MIO against real board; verify PS UART and cold rollback (historical EBAZ-19 RAM rescue is evidence but not a fresh test); prepare separate test DTB disabling unavailable GEM/EMIO, BRAM and UARTLite, safe cooling, address/driver contract. Do not use hot PCAP or change NAND. EBAZ-28.3 Ethernet restoration follows the agreed minimal GPIO test. 

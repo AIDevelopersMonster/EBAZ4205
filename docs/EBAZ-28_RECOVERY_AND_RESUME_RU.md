@@ -41,3 +41,7 @@ EBAZ-19 v4/v5/v6.1/v7 восстановлены в [tools/ebaz19](../tools/ebaz
 ### Актуализация 13.12.2026 — ROUTE ONLY PRELIMINARY PASS
 
 Реальный Vivado route-only завершился в 18:35:03, exit 0; flags 1/1/0, 0 BlackBox, 0 blocking DRC, worst setup +12.385 ns, hold +0.050 ns. Сохранить `C:\E28\RT_20261213_183307_461\reports\ebaz28_routed_candidate.dcp` и предыдущие контрольные точки. Следующее действие: собрать и проверить десять `.rpt` из RT/reports. Повторно синтезировать или трассировать не нужно. Не генерировать bitstream до review, не программировать плату. [Журнал](EBAZ-28_PS7_REFERENCE_IMPORT_RU.md).
+
+### Актуализация 13.12.2026 — POST-ROUTE REVIEW PASS
+
+Все десять отчётов изучены: 426 LUT, 543 FF, 1042/1042 routed, DRC 0, WNS/WHS/WPWS +12.385/+0.050/+9.020 ns, 0 внутренних unconstrained endpoints, только два LED TIMING-18. Следующая операция — `Start-Bitstream-Candidate.ps1 -Source C:\E28\RT_20261213_183307_461 -OfflineCandidateOnly`. Кандидат .bit только локально; аппаратный допуск не выдан. Сохранить исходные DCP. Проверки платы, PS7/DDR/MIO, DTB и cold recovery остаются обязательными до загрузки. [Журнал](EBAZ-28_PS7_REFERENCE_IMPORT_RU.md).
