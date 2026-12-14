@@ -124,7 +124,7 @@ ebaz28_add_axi_gpio_leds $ps_name
 
 set after_ps_config [ebaz28_ps7_snapshot [get_bd_cells $ps_name]]
 ebaz28_write_snapshot [file join $report_dir "ps7_after.tcllist"] $after_ps_config
-if {$ebaz28_reference_gp0_clock_delta && [get_property CONFIG.FREQ_HZ [get_bd_pins $ps_name/FCLK_CLK0]] ne "50000000"} {
+if {$ebaz28_reference_gp0_clock_delta && [ebaz28_normalize_clock_hz [get_property CONFIG.FREQ_HZ [get_bd_pins $ps_name/FCLK_CLK0]]] != 50000000} {
     error "STOP: reference FCLK0 metadata must be 50 MHz"
 }
 set delta [ebaz28_ps7_gpio_delta $original_ps_config $after_ps_config $ebaz28_reference_gp0_clock_delta]

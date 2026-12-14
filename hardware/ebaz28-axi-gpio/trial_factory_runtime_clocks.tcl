@@ -100,8 +100,14 @@ foreach {k expected} {
 } {
     if {[fc_value $before $k] ne $expected} {error "STOP: original reference invariant $k"}
 }
+# Vivado may serialize Hz as decimal or scientific notation on reopening a BD.
+source [file join $here gpio_clock_guard.tcl]
 foreach {i expected} {0 50000000 3 25000000} {
-    if {[get_property CONFIG.FREQ_HZ [get_bd_pins $ps/FCLK_CLK$i]] ne $expected} {error "STOP: source is not the 50/25 MHz control version"}
+    set raw [get_property CONFIG.FREQ_HZ [get_bd_pins $ps/FCLK_CLK$i]]
+    if {[catch {ebaz28_normalize_clock_hz $raw} actual] || $actual != $expected} {
+        error "STOP: source clock FCLK$i mismatch: actual=$raw expected=$expected Hz"
+    }
+    puts [list FACTORY_CLOCK_BASELINE_MATCH FCLK$i $raw $actual]
 }
 set req [list CONFIG.PCW_FPGA0_PERIPHERAL_FREQMHZ 125 CONFIG.PCW_FPGA3_PERIPHERAL_FREQMHZ 41.666667]
 foreach {k v} $req {

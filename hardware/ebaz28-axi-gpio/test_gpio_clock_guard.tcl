@@ -50,6 +50,19 @@ proc check {name changes expect_error pattern} {
     puts "PASS $name"
 }
 check explicit_all {} 0 50000000
+check scientific_source {set freq(ps/FCLK_CLK0) 5e+07} 0 50000000
+check scientific_sink {set freq(axi/ACLK) 5e+07} 0 50000000
+check decimal_sink {set freq(gpio/s_axi_aclk) 50000000.0} 0 50000000
+check factory_125mhz {foreach p $::pins {set freq($p) 125000000}; set freq(ps/FCLK_CLK0) 1.25e+08} 0 125000000
+check different_scientific {set freq(axi/ACLK) 5.0000001e+07} 1 {*metadata mismatch*}
+check invalid_sink {set freq(axi/ACLK) bad} 1 {*metadata mismatch*}
+check fractional_source {set freq(ps/FCLK_CLK0) 50000000.5} 1 {*invalid FCLK0 metadata*}
+check nonfinite_source {set freq(ps/FCLK_CLK0) 1e999} 1 {*invalid FCLK0 metadata*}
+check fractional_sink {set freq(axi/ACLK) 50000000.5} 1 {*metadata mismatch*}
+check zero_sink {set freq(axi/ACLK) 0} 1 {*metadata mismatch*}
+# Exact baseline equality must also work for the reopened FCLK3.
+if {[ebaz28_normalize_clock_hz 2.5e+07] != 25000000} {error "FAIL FCLK3 baseline"}
+puts "PASS FCLK3 baseline scientific format"
 check observed_aclk_empty {set freq(axi/ACLK) ""} 0 50000000
 check all_interconnect_metadata_absent {unset freq(axi/ACLK) freq(axi/S00_ACLK) freq(axi/M00_ACLK)} 0 50000000
 check all_inputs_metadata_absent {foreach p $::inputs {unset freq($p)}} 0 50000000
