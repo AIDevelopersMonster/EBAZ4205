@@ -66,3 +66,7 @@
 - [EBAZ-21 — EBAZ4205 pinout](EBAZ-21_BOARD_PINOUT_AND_FACTORY_FPGA_RU.md), [EBAZ-23 — PS MIO/EMIO](EBAZ-23_PS_MIO_EMIO_AVAILABLE_PINS_RU.md), [EBAZ-25 — собственная PL](EBAZ-25_COMPATIBLE_PL_RECONSTRUCTION_RU.md), [EBAZ-28 — safe boot](EBAZ-28_SAFE_BOOT_AND_DRIVER_STUBS_RU.md).
 - [Физически проверенные кнопки SW2/SW3](../sdcard/EBAZ4205/tests/buttons/README.md).
 - [Linux: subsystem drivers using GPIO](https://www.kernel.org/doc/html/v5.13/driver-api/gpio/drivers-on-gpio.html), [Linux pwm-fan hwmon](https://docs.kernel.org/next/hwmon/pwm-fan.html).
+
+## Параллельное исследование 14.12.2026
+
+[Независимая загрузка без NAND](EBAZ4205_NAND_INDEPENDENT_BOOT_PLAN_RU.md): JTAG и SD cold boot как отдельные пути bring-up/recovery без изменения существующей NAND. Это PLAN, не подтверждённая функция платы.

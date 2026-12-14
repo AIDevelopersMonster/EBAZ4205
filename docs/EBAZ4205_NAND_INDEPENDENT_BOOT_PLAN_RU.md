@@ -1,0 +1,42 @@
+# EBAZ4205 — независимая загрузка без NAND (параллельное исследование)
+
+Дата открытия направления: 14.12.2026. По инициативе владельца. Статус: PLAN / NOT TESTED. Не заменяет EBAZ-28.2R и не меняет текущий аппаратный допуск.
+
+## Задача и различия
+
+- NAND-write-free: текущий U-Boot из NAND загружает временный bitstream/образы в DDR/PL. Не записывает NAND, но зависит от существующего FSBL/U-Boot.
+- NAND-independent: от холодного старта загрузка не требует чтения FSBL/U-Boot/ядра/rootfs/PL из NAND. Наличие физически установленной NAND допустимо; её стирание/демонтаж для проверки не требуется.
+- JTAG configuration: volatile .bit в конфигурационную SRAM PL; не является самостоятельным PS boot. Для AXI GPIO нужен работающий PS, FCLK/reset, PS–PL интерфейсы.
+- JTAG boot/debug PS + PL: проверенный non-secure JTAG boot/access, собственная PS init (OCM/DDR/MIO/clock/reset/shifters), .bit, bare-metal ELF, затем опционально U-Boot/Linux. Не считать загрузку через JTAG после factory FSBL доказательством независимости.
+- SD cold boot: BootROM → FSBL → PL bitstream / standalone ELF либо U-Boot → kernel + DTB + rootfs на SD или RAM. BOOT.BIN по выбранной архитектуре. Наличие FAT-карты в U-Boot не доказывает boot straps SD и возможность холодного SD boot.
+
+## Исходные данные
+
+Один экземпляр: XC7Z010, DDR 256 MiB, PS UART ttyPS0 115200, NAND 128 MiB, SDHC SC16G 14.8 GiB; U-Boot 2015.07, Linux 4.6.0-xilinx, очищенный NAND rootfs, ранее работавшие DHCP/SSH. Фактический PS SLCR IO PLL FDIV30 (~1000 MHz), FCLK0 4*2 (~125 MHz), FCLK3 24*1 (~41.667 MHz). Архитектурный принцип: сохранять проверенную инфраструктуру PS; не менять штатные SLCR/PLL/NAND ради адаптации экспериментальной PL. Новая модель BD FC_20261214_045703_208 — CLOCK TRIAL REVIEW READY, 17 deltas, не новый bitstream. Полная PS7/DDR/MIO эквивалентность не установлена. Ethernet новой PL — EBAZ-28.3; Ethernet + файловый менеджер MobaXterm — приоритет обычной работы. UART/SD/JTAG — независимые каналы по мере фактической проверки.
+
+Исторический EBAZ-19.17: RAM-rescue Linux PASS на заводской PL после NAND FSBL/U-Boot. Это не NAND-independent cold boot. Штатный SD/FAT directory read PASS из NAND U-Boot, не SD boot mode.
+
+## Предлагаемая последовательность (не аппаратный допуск)
+
+1. Изучить PCB revision, BOOT_MODE straps и документированную схему, физическую доступность JTAG, Vref, GND и безопасные уровни. Установить фактическое состояние boot mode только read-only. Не паять/замыкать/менять straps по непроверенному pinout. Не стирать NAND.
+2. JTAG chain discovery / read IDCODE без программирования; проверить доступ к PL TAP и ARM DAP. Сначала подтвердить recovery штатным холодным NAND boot и UART. Наличие JTAG-площадок не равно проверенному JTAG-доступу.
+3. Изолированное JTAG bring-up: после проверки электрического gate и выбранного boot mode — отдельный автономный PL-only опыт (если требуется) либо PS init и bare-metal AXI GPIO с контролируемой FCLK и UART. Потребуются собственные проверенные PS init, безопасная DDR/MIO и соответствующий .bit. Не делать горячую замену PL при работающей Linux. Не использовать .bit 50/25 MHz на PS 125/41.667 MHz.
+4. Независимый cold SD boot: проверенный способ выбора SD boot на конкретной ревизии платы, отдельная карта/BOOT.BIN/FSBL + ELF, затем U-Boot и Linux с SD/RAM rootfs. Никаких изменений существующей NAND; после холодного возврата в исходный режим проверить привычный UART boot. Не менять штатную карту автоматически.
+5. Интегрировать удачные результаты в собственный BSP; NAND deployment только отдельным согласованным этапом. Полноценная независимость требует доказательства, что холодный запуск не зависит от чтения NAND, а не просто другого rootfs.
+
+## Разграничение веток
+
+Основная EBAZ-28.2R: полный clock delta review → новый synthesis → route/STA → bitstream → отдельный hardware gate. Не менять статус на PASS без физического результата. Параллельная ветка: исследование самостоятельной PS/PL загрузки по JTAG и SD, отдельные артефакты и контрольные точки. Номер следующей лаборатории назначить после сверки ROADMAP, не занимать существующие номера.
+
+## Источники и handoff
+
+- [Актуальный журнал EBAZ-28](EBAZ-28_PS7_REFERENCE_IMPORT_RU.md)
+- [Восстановление контекста](EBAZ-28_RECOVERY_AND_RESUME_RU.md)
+- [Требования BSP](EBAZ4205_BSP_REQUIREMENTS_RU.md)
+- [Плата / pinout](EBAZ-21_BOARD_PINOUT_AND_FACTORY_FPGA_RU.md)
+- [RAM rescue](EBAZ-19_CLEAN_JFFS2_REBUILD_RU.md)
+- AMD [UG1283, Zynq 7000 boot modes](https://docs.amd.com/r/2025.1-English/ug1283-bootgen-user-guide/Zynq-7000-SoC-Boot-and-Configuration)
+- AMD [UG585, Basic Boot Sequence](https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Basic-Boot-Sequence)
+- AMD [UG585, PL initialization](https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/PL-Initialization-and-Configuration)
+
+Старт нового диалога в проекте: «EBAZ4205 — независимая загрузка без NAND. Изучи этот план и текущий журнал, продолжим с проверки JTAG и выбора boot mode, не изменяя NAND и не повторяя завершённые исследования». Пока всё направление PLAN; реальный JTAG/SD cold boot не подтверждены.
