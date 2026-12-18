@@ -2,6 +2,10 @@
 
 **Восстановлена 11.12.2026 из ранее сохранённых журналов.** Это навигационный индекс прежней программы, а не новый план и не новый аппаратный результат. Исходная контрольная точка: [коммит 716e04a от 09.11.2026](https://github.com/AIDevelopersMonster/EBAZ4205/commit/716e04aba028ea7a4959ca28645093ff8585d21b).
 
+## Актуальная контрольная точка 18.12.2026
+
+**18.12.2026 — EBAZ-28.2H: UART/DDR/PCAP + AXI GPIO FUNCTIONAL PASS.** Передан точный BIT от 13.12.2026 (2 083 878 B, SHA-256 `D03FC48034B17E7B71050D72985E204A72A61403FDEDA4FD61CFE2D73BB3C1F2`, CRC32 `A37BD434`); `fpga loadb` exit 0, DONE=1, подтверждены все четыре состояния LED из U-Boot. Без JTAG/Ethernet/SD и записи NAND. Один экземпляр, штатный FSBL/U-Boot; полноценный NAND-independent boot, новый Linux/DTB и timing sign-off этого BIT на штатных частотах не подтверждены. Ветка EBAZ-28.2R не заменена. [Воспроизводимый протокол](docs/EBAZ-28.2H_UART_DDR_PCAP_AXI_GPIO_RU.md) · [Аппаратные выдержки](evidence/public/EBAZ-28.2H_UART_DDR_PCAP_2026-12-18.md). Ранее записанные этапы и ограничения остаются историческими; не повторять synth/route/bitgen данного кандидата для повторения опыта.
+
 ## Назначение
 
 Полноценная управляемая Linux-платформа EBAZ4205 без ненужной майнинговой логики и программ. Исторический порядок работ ниже сохранён; полезные штатные аппаратные интерфейсы возвращаются поэтапно. Уточнения владельца 11.12.2026 о полноте BSP (кнопки, вентиляторы, GPIO, драйверы и прочие возможности платы) отдельно зафиксированы в [требованиях BSP](docs/EBAZ4205_BSP_REQUIREMENTS_RU.md). Их нельзя считать пройденными испытаниями или датировать ноябрём.
@@ -46,7 +50,8 @@ EBAZ-24–28 относятся к сохранению/возвращению �
 | [EBAZ-25](docs/EBAZ-25_COMPATIBLE_PL_RECONSTRUCTION_RU.md) | План собственной совместимой PL с Ethernet, BRAM, UARTLite; исходные проекты исследованы |
 | [EBAZ-26](docs/EBAZ-26_FACTORY_BITSTREAM_FORENSICS_RU.md)–[27](docs/EBAZ-27_FACTORY_PL_RESOURCE_MAPPING_RU.md) | Извлечение bitstream, FASM, ресурсы и ограниченные физические маршруты; не восстановлен полный netlist, не доказана свободная область |
 | EBAZ-28.0/28.1A–E — историческая точка остановки 09.11.2026 | Инвентаризация реального ядра/DT/GPIO; локальные 15/15 статических проверок AXI GPIO; offline mock MMIO PASS. Vivado новой PL, DTB и совместная аппаратная загрузка PENDING |
-| **EBAZ-28.2 — текущая точка** | **BD + SYNTH + ROUTE + POST-ROUTE REPORT REVIEW PASS 13.12.2026** в Vivado 2025.2.1, STA по заданным ограничениям выполнен, два LED TIMING-18 документированы. Локальный offline bitstream candidate сформирован (13.12.2026 18:47:03). Следующий шаг — pre-hardware gate, только чтение на плате и проверка отдельного DTB/совместимости. Загрузка не разрешена. [Журнал](docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md) |
+| **EBAZ-28.2 — историческая контрольная точка 13.12.2026** | **BD + SYNTH + ROUTE + POST-ROUTE REPORT REVIEW PASS 13.12.2026** в Vivado 2025.2.1, STA по заданным ограничениям выполнен, два LED TIMING-18 документированы. Локальный offline bitstream candidate сформирован (13.12.2026 18:47:03). Следующий шаг — pre-hardware gate, только чтение на плате и проверка отдельного DTB/совместимости. Загрузка не разрешена. [Журнал](docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md) |
+| **EBAZ-28.2H — 18.12.2026** | **UART/Kermit → DDR → PCAP → AXI GPIO, LED 4/4 PASS** — [протокол](docs/EBAZ-28.2H_UART_DDR_PCAP_AXI_GPIO_RU.md); временное наблюдение на одном экземпляре, отдельный 125 MHz timing sign-off/новая Linux ещё PENDING |
 | EBAZ-28.3 | GEM0/EMIO/MII/MDIO/IP101G, проверка 25 MHz PHY, DHCP/SSH; затем BRAM и UARTLite |
 | EBAZ-28.4 | Универсальные PWM и импульсные входы J3/J5, LED/GPIO и дополнительные блоки; без навязывания прикладных сценариев |
 

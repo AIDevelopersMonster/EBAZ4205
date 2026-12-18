@@ -2,6 +2,10 @@
 
 Дата открытия направления: 14.12.2026. По инициативе владельца. Статус: PLAN / NOT TESTED. Не заменяет EBAZ-28.2R и не меняет текущий аппаратный допуск.
 
+## Актуализация 18.12.2026 — NAND-write-free
+
+**18.12.2026 — EBAZ-28.2H: UART/DDR/PCAP + AXI GPIO FUNCTIONAL PASS.** Передан точный BIT от 13.12.2026 (2 083 878 B, SHA-256 `D03FC48034B17E7B71050D72985E204A72A61403FDEDA4FD61CFE2D73BB3C1F2`, CRC32 `A37BD434`); `fpga loadb` exit 0, DONE=1, подтверждены все четыре состояния LED из U-Boot. Без JTAG/Ethernet/SD и записи NAND. Один экземпляр, штатный FSBL/U-Boot; полноценный NAND-independent boot, новый Linux/DTB и timing sign-off этого BIT на штатных частотах не подтверждены. Ветка EBAZ-28.2R не заменена. [EBAZ-28.2H — UART → DDR → PCAP → AXI GPIO](EBAZ-28.2H_UART_DDR_PCAP_AXI_GPIO_RU.md). Штатный PS/U-Boot уже работал: это достижение в NAND-write-free режиме, а не закрытие всей задачи NAND-independent. Исходный план холодной независимой загрузки ниже сохранён как самостоятельное исследование; для его завершения нового результата пока нет.
+
 ## Задача и различия
 
 - NAND-write-free: текущий U-Boot из NAND загружает временный bitstream/образы в DDR/PL. Не записывает NAND, но зависит от существующего FSBL/U-Boot.
