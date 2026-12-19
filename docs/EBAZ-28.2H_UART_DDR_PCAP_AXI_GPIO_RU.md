@@ -4,6 +4,8 @@
 
 [Главная](../README.md) · [Матрица испытаний](VERIFICATION_MATRIX_RU.md) · [Проект AXI GPIO](../hardware/ebaz28-axi-gpio/README_RU.md) · [Фактические выдержки из сеанса](../evidence/public/EBAZ-28.2H_UART_DDR_PCAP_2026-12-18.md)
 
+> **Продолжение 19.12.2026:** новый отдельный [FACTORY_125 BIT (EBAZ-28.2R)](EBAZ-28.2R_FACTORY125_UART_PCAP_AXI_GPIO_RU.md) прошёл STA 125 MHz и аппаратный тест LED 4/4. Это не изменяет исторический статус исходного BIT от 13.12.2026.
+
 ## 1. Цель и границы
 
 Показать, что на работающем PS Zynq-7000 можно передать собственный Xilinx BIT по UART, проверить файл в DDR, сконфигурировать PL через PCAP штатным U-Boot и управлять реализованным в PL стандартным AXI GPIO непосредственно из ARM-консоли U-Boot. Linux для этого опыта не требуется.
