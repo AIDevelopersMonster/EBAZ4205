@@ -13,6 +13,7 @@
 | Что за плата, как безопасно начать? | [Первый запуск: UART, Linux, SD и кнопки](QUICKSTART_RU.md) |
 | Какие блоки находятся в ARM/PS и FPGA/PL? | [Архитектура и карта интерфейсов](ARCHITECTURE_RU.md) |
 | Что действительно испытано на нашей плате? | [Матрица аппаратной верификации](VERIFICATION_MATRIX_RU.md) |
+| Как получить STA и аппаратный PASS на штатных 125 MHz? | [EBAZ-28.2R — FACTORY_125](EBAZ-28.2R_FACTORY125_UART_PCAP_AXI_GPIO_RU.md) — 19.12.2026, RTL/STA/PCAP/AXI GPIO |
 | Как загрузить собственную PL без JTAG? | [EBAZ-28.2H — UART → DDR → PCAP → AXI GPIO](EBAZ-28.2H_UART_DDR_PCAP_AXI_GPIO_RU.md) — аппаратный PASS 18.12.2026; bitstream, Kermit, CRC, PCAP, GPIO, ограничения |
 | Как развивать исходники и документацию? | [CONTRIBUTING](../CONTRIBUTING.md) |
 | Чем отличаются платы и прошивки других авторов? | [Атлас сторонних проектов](EBAZ-21_COMMUNITY_PROJECTS_REVIEW_RU.md) |
