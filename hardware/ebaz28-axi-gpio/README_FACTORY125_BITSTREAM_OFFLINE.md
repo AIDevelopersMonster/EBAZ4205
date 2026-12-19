@@ -1,5 +1,7 @@
 # EBAZ-28.2R — FACTORY_125 — offline BIT candidate
 
+> **2026-12-19 update:** this exact workflow completed in Vivado 2025.2.1, exit 0. The resulting BIT was separately hash-checked and passed a limited U-Boot PCAP/AXI GPIO hardware test. See [FACTORY_125 report](../../docs/EBAZ-28.2R_FACTORY125_UART_PCAP_AXI_GPIO_RU.md). This script remains offline-only; its original manifest is not blanket hardware approval. Do not rerun merely to reproduce the already built candidate.
+
 ## Scope
 
 Offline workflow in the EBAZ4205 repo. Does not replace the 50/25 MHz scripts.
