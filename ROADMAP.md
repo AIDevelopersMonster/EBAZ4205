@@ -2,7 +2,13 @@
 
 **Восстановлена 11.12.2026 из ранее сохранённых журналов.** Это навигационный индекс прежней программы, а не новый план и не новый аппаратный результат. Исходная контрольная точка: [коммит 716e04a от 09.11.2026](https://github.com/AIDevelopersMonster/EBAZ4205/commit/716e04aba028ea7a4959ca28645093ff8585d21b).
 
-## Актуальная контрольная точка 18.12.2026
+## Актуальная контрольная точка 19.12.2026 — EBAZ-28.2R FACTORY_125 PASS
+
+**ROUTE / STA / BITSTREAM / UART → DDR → PCAP → AXI GPIO / LED 4/4 PASS.** WNS +1.335 ns, WHS +0.050 ns, WPWS +3.020 ns, 1043/1043 nets, DRC 0; BIT SHA-256 `6CE0E275079967B5DADFB3347B4030690313A7098278B24687A085C02AAC9033`, CRC32 `C17D3A1C`, 2083878 B. Runtime PS clock settings matched model 125/41.667 MHz before/after (not measured), PCAP exit 0, DONE=1, GPIO responded. One board/one session; old 50/25 MHz BIT timing status unchanged. No NAND/SLCR writes in reported session. [Отчёт](docs/EBAZ-28.2R_FACTORY125_UART_PCAP_AXI_GPIO_RU.md) · [Выдержки](evidence/public/EBAZ-28.2R_FACTORY125_2026-12-19.md).
+
+**Следующий этап EBAZ-28.3 — Ethernet собственной PL:** сохранить действующий GPIO BIT, холодно вернуть штатную PL и подтвердить baseline Linux/GEM0/IP101G, затем отдельная копия FACTORY_125 и GEM0 EMIO/MII/MDIO. Проверить источник 25 MHz PHY (FCLK3 = 41.667 MHz, нельзя подключить напрямую), электрические условия, timing и отдельный test DTB/driver contract. Приёмка carrier/ping/SSH. Никаких изменений NAND или hot PCAP. Новый Linux/BSP, BRAM/UARTLite и независимый cold boot ещё PENDING.
+
+## Историческая контрольная точка 18.12.2026
 
 **18.12.2026 — EBAZ-28.2H: UART/DDR/PCAP + AXI GPIO FUNCTIONAL PASS.** Передан точный BIT от 13.12.2026 (2 083 878 B, SHA-256 `D03FC48034B17E7B71050D72985E204A72A61403FDEDA4FD61CFE2D73BB3C1F2`, CRC32 `A37BD434`); `fpga loadb` exit 0, DONE=1, подтверждены все четыре состояния LED из U-Boot. Без JTAG/Ethernet/SD и записи NAND. Один экземпляр, штатный FSBL/U-Boot; полноценный NAND-independent boot, новый Linux/DTB и timing sign-off этого BIT на штатных частотах не подтверждены. Ветка EBAZ-28.2R не заменена. [Воспроизводимый протокол](docs/EBAZ-28.2H_UART_DDR_PCAP_AXI_GPIO_RU.md) · [Аппаратные выдержки](evidence/public/EBAZ-28.2H_UART_DDR_PCAP_2026-12-18.md). Ранее записанные этапы и ограничения остаются историческими; не повторять synth/route/bitgen данного кандидата для повторения опыта.
 
@@ -52,6 +58,7 @@ EBAZ-24–28 относятся к сохранению/возвращению �
 | EBAZ-28.0/28.1A–E — историческая точка остановки 09.11.2026 | Инвентаризация реального ядра/DT/GPIO; локальные 15/15 статических проверок AXI GPIO; offline mock MMIO PASS. Vivado новой PL, DTB и совместная аппаратная загрузка PENDING |
 | **EBAZ-28.2 — историческая контрольная точка 13.12.2026** | **BD + SYNTH + ROUTE + POST-ROUTE REPORT REVIEW PASS 13.12.2026** в Vivado 2025.2.1, STA по заданным ограничениям выполнен, два LED TIMING-18 документированы. Локальный offline bitstream candidate сформирован (13.12.2026 18:47:03). Следующий шаг — pre-hardware gate, только чтение на плате и проверка отдельного DTB/совместимости. Загрузка не разрешена. [Журнал](docs/EBAZ-28_PS7_REFERENCE_IMPORT_RU.md) |
 | **EBAZ-28.2H — 18.12.2026** | **UART/Kermit → DDR → PCAP → AXI GPIO, LED 4/4 PASS** — [протокол](docs/EBAZ-28.2H_UART_DDR_PCAP_AXI_GPIO_RU.md); временное наблюдение на одном экземпляре, отдельный 125 MHz timing sign-off/новая Linux ещё PENDING |
+| **EBAZ-28.2R — 19.12.2026** | **FACTORY_125 STA + PCAP + LED 4/4 PASS** — [отчёт](docs/EBAZ-28.2R_FACTORY125_UART_PCAP_AXI_GPIO_RU.md); частоты расчётные, новая Linux/BSP PENDING |
 | EBAZ-28.3 | GEM0/EMIO/MII/MDIO/IP101G, проверка 25 MHz PHY, DHCP/SSH; затем BRAM и UARTLite |
 | EBAZ-28.4 | Универсальные PWM и импульсные входы J3/J5, LED/GPIO и дополнительные блоки; без навязывания прикладных сценариев |
 
