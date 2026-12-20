@@ -11,3 +11,5 @@
 ## Опубликованные результаты
 
 - [EBAZ-28.2H, 18.12.2026 — UART → DDR → PCAP, AXI GPIO](EBAZ-28.2H_UART_DDR_PCAP_2026-12-18.md): выдержки ввода/вывода и подтверждение оператора; [инструкция и пределы](../../docs/EBAZ-28.2H_UART_DDR_PCAP_AXI_GPIO_RU.md).
+
+- [EBAZ-28.3C, 20.12.2026 — ETH125, Ethernet, Linux, AXI GPIO LED6](EBAZ-28.3C_ETH125_LINUX_AXI_GPIO_2026-12-20.md): выдержки UART, результаты ICMP и MMIO, наблюдение оператора.

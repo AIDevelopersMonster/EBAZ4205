@@ -18,6 +18,11 @@
 | Как развивать исходники и документацию? | [CONTRIBUTING](../CONTRIBUTING.md) |
 | Чем отличаются платы и прошивки других авторов? | [Атлас сторонних проектов](EBAZ-21_COMMUNITY_PROJECTS_REVIEW_RU.md) |
 
+## GPIO и управление устройствами
+
+- **[AXI GPIO](AXI_GPIO/README.md)** — отдельный раздел PS → AXI → PL: [набортные LED](AXI_GPIO/LED/README.md) (U-Boot и Linux, PASS), [внешние устройства](AXI_GPIO/EXTERNAL/README.md) (план, PENDING).
+- [PS GPIO / MIO — кнопки SW2 и SW3](EBAZ-23_PS_MIO_EMIO_AVAILABLE_PINS_RU.md) — отдельная подсистема.
+
 ## Аппаратная часть
 
 - [Архитектура PS/PL, интерфейсы, SD, NAND и ограничения заводской FPGA](ARCHITECTURE_RU.md) — компактная карта для всех.
