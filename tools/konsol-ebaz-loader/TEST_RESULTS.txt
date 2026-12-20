@@ -1,0 +1,32 @@
+test_already_past_window (test_autoboot.AutoBootTests.test_already_past_window) ... ok
+test_fragment_at_every_offset (test_autoboot.AutoBootTests.test_fragment_at_every_offset) ... ok
+test_linux_not_matched (test_autoboot.AutoBootTests.test_linux_not_matched) ... ok
+test_manual_break (test_autoboot.AutoBootTests.test_manual_break) ... ok
+test_one_per_boot_and_rearm (test_autoboot.AutoBootTests.test_one_per_boot_and_rearm) ... ok
+test_worker_enabled (test_autoboot.AutoBootTests.test_worker_enabled) ... ok
+test_bit_validation (test_loader.Tests.test_bit_validation) ... ok
+test_crc_failure (test_loader.Tests.test_crc_failure) ... ok
+test_explicit_short (test_loader.Tests.test_explicit_short) ... ok
+test_long_all_bytes_and_wrap (test_loader.Tests.test_long_all_bytes_and_wrap) ... ok
+test_oversize (test_loader.Tests.test_oversize) ... ok
+test_program_failure (test_loader.Tests.test_program_failure) ... ok
+test_program_success (test_loader.Tests.test_program_success) ... ok
+test_short_fallback (test_loader.Tests.test_short_fallback) ... ok
+test_fragmented_prompts (test_reboot.RebootTests.test_fragmented_prompts) ... ok
+test_linux_restart (test_reboot.RebootTests.test_linux_restart) ... ok
+test_no_repeat (test_reboot.RebootTests.test_no_repeat) ... ok
+test_refuse_changed_mode (test_reboot.RebootTests.test_refuse_changed_mode) ... ok
+test_refuse_login (test_reboot.RebootTests.test_refuse_login) ... ok
+test_refuse_unknown (test_reboot.RebootTests.test_refuse_unknown) ... ok
+test_uboot_restart_and_auto (test_reboot.RebootTests.test_uboot_restart_and_auto) ... ok
+test_cancel_before_packet (test_v02.Version2.test_cancel_before_packet) ... ok
+test_program_no_retransmit (test_v02.Version2.test_program_no_retransmit) ... ok
+test_program_rechecks_crc (test_v02.Version2.test_program_rechecks_crc) ... ok
+test_session_crc_failure_no_fpga (test_v02.Version2.test_session_crc_failure_no_fpga) ... ok
+test_session_full_workflow (test_v02.Version2.test_session_full_workflow) ... ok
+test_stale_prompt_and_crc (test_v02.Version2.test_stale_prompt_and_crc) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.165s
+
+OK
