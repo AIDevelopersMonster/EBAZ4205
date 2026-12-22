@@ -1,6 +1,6 @@
 # KonSol EBAZ Loader v0.2.3
 
-[Русская документация и пошаговый практикум](README_RU.md)
+[Русская документация и пошаговый практикум](README_RU.md) · [KonSol EBAZ Loader video demonstration](https://youtu.be/Vnt-NxRe01s) · [EBAZ4205 video index (RU/EN)](../../VIDEO_INDEX.md)
 
 A standalone Python/Tkinter desktop tool and CLI for EBAZ4205 (Zynq-7010).
 Developed within the KonSol project through collaborative engineering by
