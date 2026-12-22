@@ -20,6 +20,8 @@
 
 **[Полное оглавление документации](docs/README.md)** — маршруты по EBAZ-03…28, справочникам, исходникам и лабораторным материалам.
 
+**[Видеолетопись EBAZ4205 / Video index (RU/EN)](VIDEO_INDEX.md)** — все 15 опубликованных видео по состоянию на 23.12.2026, прямые ссылки YouTube и соответствующие технические материалы. [Общий плейлист FPGA](https://www.youtube.com/playlist?list=PLVoFIRfTAAI7-d_Yk6bNVnj4atUdMxvT5).
+
 ## Что представляет собой плата
 
 | Компонент | Описание |
@@ -87,6 +89,7 @@ sh /run/media/mmcblk0p1/EBAZ4205/tests/buttons/test-buttons.sh
 
 ```text
 README.md           Главная страница / точка входа
+VIDEO_INDEX.md      Видеолетопись / Video index (RU/EN)
 docs/               Справочники, инструкции и архив лабораторий EBAZ-03…28
 hardware/           Машиночитаемые таблицы PS MIO и PL DATA
 software/           Исходники ARM/Linux-программ и инструкции сборки
