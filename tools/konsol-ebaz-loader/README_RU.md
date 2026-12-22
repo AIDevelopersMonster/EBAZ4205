@@ -1,5 +1,7 @@
 # KonSol EBAZ Loader v0.2.3 — GUI + CLI
 
+[Видео демонстрации KonSol EBAZ Loader](https://youtu.be/Vnt-NxRe01s) · [Видеолетопись EBAZ4205](../../VIDEO_INDEX.md)
+
 Windows, Python 3, pyserial 3.5, Tkinter (в обычной установке Python для Windows).
 Целевой стенд: EBAZ4205, XC7Z010, U-Boot 2015.07, выбранный UART-порт, 115200 8N1.
 Адрес загрузки 0x00100000, размер до 3 МиБ. Автоматические операции не пишут NAND.
