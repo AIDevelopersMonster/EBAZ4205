@@ -4,13 +4,19 @@
 
 **[Видеолетопись проекта / Video index](VIDEO_INDEX.md)** — хронология опубликованных видеоматериалов с прямыми ссылками и привязкой к техническим документам. При новых публикациях обновлять этот индекс; видео не заменяют журналы испытаний.
 
-## Актуальная контрольная точка 20.12.2026 — EBAZ-28.3C ETH125 + Linux + AXI GPIO PASS
+## Актуальная контрольная точка 23.12.2026 — EBAZ-28.3D KonSol v0.2.4 Auto Deploy (`.bit → PCAP → NAND Linux`) PASS
+
+`KonSol EBAZ Loader v0.2.4` (GUI) аппаратно подтверждён на стенде: автоматический перехват `autoboot` (`d`) → передача `.bit` (`ebaz28_eth125_mii_TEST.bit`, 2 083 878 B, CRC32 `F43B51FE`) в DDR → проверка CRC32 → PCAP (`exit 0`, `PCFG_DONE=1`) → автоматический запуск штатной Linux из NAND без `nandboot` (`run nandroot`, `nand read` ядра/DTB, `bootm`) до `zedboard-zynq7 login:` без ручных команд U-Boot. Под загруженной Linux подтверждены `ping -c 3 8.8.8.8` (3/3, 0% потерь) и управление `LED6` через `AXI GPIO 0x41200000` (`0x00000003`, запись `0` и `3`, наблюдение оператора). 42/42 offline модульных теста пройдены. [Аппаратный протокол](evidence/public/EBAZ-28.3D_KONSOL_V024_AUTO_LINUX_2026-12-23.md) · [Лаборатория воспроизведения](docs/EBAZ-28.3D_KONSOL_AUTO_LINUX_BOOT_RU.md) · [KonSol v0.2.4](tools/konsol-ebaz-loader/README_RU.md).
+
+Следующие шаги: загрузка `.bit` по **TFTP** в KonSol (ускорение с минут до секунд) и фильтрация/ответ на VT100 `resize`; [AXI GPIO — набортные LED, C, Device Tree/драйвер](docs/AXI_GPIO/LED/README.md), [внешние устройства](docs/AXI_GPIO/EXTERNAL/README.md); проверка SSH, разбор предупреждения MACB о 25 MHz, собственный DT/ядро и независимый cold boot.
+
+## Предыдущая контрольная точка 20.12.2026 — EBAZ-28.3C ETH125 + Linux + AXI GPIO PASS
 
 Собственная PL `ebaz28_eth125_mii_TEST.bit`, CRC32 F43B51FE, UART/DDR/PCAP PASS; MII/DHCP и внешний ICMP в U-Boot PASS; штатная Linux запущена вручную без загрузки заводского BIT в U-Boot. Linux Ethernet 100/Full, ping 8.8.8.8 15/15, AXI GPIO LED6 через devmem — PASS (чтение + наблюдение оператора). [Аппаратный протокол](evidence/public/EBAZ-28.3C_ETH125_LINUX_AXI_GPIO_2026-12-20.md).
 
 Следующие шаги: [AXI GPIO — набортные LED, C, Device Tree/драйвер](docs/AXI_GPIO/LED/README.md), [внешние устройства](docs/AXI_GPIO/EXTERNAL/README.md); развитие KonSol, проверка TFTP/SSH, собственный DT/ядро. Предупреждение MACB о 25 MHz, полная совместимость DT, timing/electrical sign-off и независимый cold boot открыты.
 
-## Предыдущая контрольная точка 19.12.2026 — EBAZ-28.2R FACTORY_125 PASS
+## Историческая контрольная точка 19.12.2026 — EBAZ-28.2R FACTORY_125 PASS
 
 **ROUTE / STA / BITSTREAM / UART → DDR → PCAP → AXI GPIO / LED 4/4 PASS.** WNS +1.335 ns, WHS +0.050 ns, WPWS +3.020 ns, 1043/1043 nets, DRC 0; BIT SHA-256 `6CE0E275079967B5DADFB3347B4030690313A7098278B24687A085C02AAC9033`, CRC32 `C17D3A1C`, 2083878 B. Runtime PS clock settings matched model 125/41.667 MHz before/after (not measured), PCAP exit 0, DONE=1, GPIO responded. One board/one session; old 50/25 MHz BIT timing status unchanged. No NAND/SLCR writes in reported session. [Отчёт](docs/EBAZ-28.2R_FACTORY125_UART_PCAP_AXI_GPIO_RU.md) · [Выдержки](evidence/public/EBAZ-28.2R_FACTORY125_2026-12-19.md).
 

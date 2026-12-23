@@ -1,4 +1,4 @@
-# KonSol EBAZ Loader v0.2.3
+# KonSol EBAZ Loader v0.2.5
 
 [Русская документация и пошаговый практикум](README_RU.md) · [KonSol EBAZ Loader video demonstration](https://youtu.be/Vnt-NxRe01s) · [EBAZ4205 video index (RU/EN)](../../VIDEO_INDEX.md)
 
@@ -60,3 +60,39 @@ U-Boot Explorer, PS/PL register explorer, Device Tree inspection,
 on-board peripheral and Linux driver diagnostics, RAM-only Linux kernel /
 DTB / initramfs boot, reproducible laboratory scripts. These are future modules,
 not current features.
+## v0.2.4 — Automated NAND Linux boot with custom PL
+
+Implements the EBAZ-28.3C boot sequence in both GUI and CLI without calling
+stock `nandboot` (which would reload the factory bitstream):
+
+- Verifies `PCFG_DONE` (`0xf800700c` bit 2) and required U-Boot environment
+  variables (`nandroot`, `kernel_load_address`, `kernel_size`,
+  `devicetree_load_address`, `devicetree_size`).
+- Runs `run nandroot`, reads kernel (`0x300000`) and DTB (`0x800000`) from NAND
+  checking both `bytes read: OK` and `echo $? == 0`, then executes `bootm` and
+  confirms `Starting kernel ...`.
+- GUI adds one-click **Upload .bit → FPGA → Linux** (`deploy`) and standalone
+  **Boot Linux (current PL)** (`boot_linux`), handing UART straight back to the
+  live terminal to stream Linux boot until `zedboard-zynq7 login:`.
+- CLI adds `boot-linux`, `--boot-linux` (for `upload --program` and `program`),
+  and `--wait-login`.
+- Offline unit test suite expanded to 42 tests (see `TEST_RESULTS.txt`).
+- **Hardware verified on Dec 23, 2026 (BOARD PASS, one board / one session):**
+  GUI auto-break into U-Boot, Kermit upload of verified custom `ETH125` `.bit`
+  (2,083,878 B, CRC32 `F43B51FE`), PCAP (`exit 0`, `PCFG_DONE=1`), automated
+  NAND Linux boot skipping factory PL, Linux ICMP (`8.8.8.8`, 3/3, 0% loss),
+  and AXI GPIO `0x41200000` LED6 control. See
+  [EBAZ-28.3D evidence](../../evidence/public/EBAZ-28.3D_KONSOL_V024_AUTO_LINUX_2026-12-23.md)
+  and [reproducibility lab guide (RU)](../../docs/EBAZ-28.3D_KONSOL_AUTO_LINUX_BOOT_RU.md).
+## v0.2.5 — Launch-directory `.bit` workflow
+
+- File open and log save dialogs start in the loader launch directory (or its
+  `bit/` subfolder when present) instead of the user's home directory.
+- Added a local `.bit` quick-selector in the GUI (scanning the launch folder
+  and `bit/`; never auto-selected on startup).
+- Added a **Save .bit to loader folder** action that validates the Xilinx
+  `7z010clg400` header, copies the file locally, verifies CRC32, and asks
+  before overwriting a differing file.
+- CLI bare filenames also resolve against `./bit/` if not found in cwd.
+- `.gitignore` already ignores `*.bit` and `EBAZ_*.txt`.
+- Offline test suite expanded to 48 tests (`TEST_RESULTS.txt`).

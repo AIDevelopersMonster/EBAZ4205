@@ -30,6 +30,104 @@ def read_image(path):
     return data
 
 
+def _has_bit_files(directory):
+    try:
+        return any(p.is_file() and p.suffix.lower() == ".bit" for p in directory.iterdir())
+    except OSError:
+        return False
+
+
+def resolve_initial_dir(current_path=None, launch_dir=None, app_dir=None):
+    """Choose starting directory for file dialogs: last folder, else launch folder (or launch/bit)."""
+    if current_path is not None:
+        parent = Path(current_path).parent
+        if parent.is_dir():
+            return parent
+    launch = Path.cwd() if launch_dir is None else Path(launch_dir)
+    if launch.is_dir():
+        bit_sub = launch / "bit"
+        if bit_sub.is_dir() and not _has_bit_files(launch):
+            return bit_sub
+        return launch
+    fallback = Path(__file__).resolve().parent if app_dir is None else Path(app_dir)
+    if fallback.is_dir():
+        return fallback
+    return Path.home()
+
+
+def default_bit_storage_dir(launch_dir=None):
+    """Target directory inside launch_dir where ready .bit files are stored."""
+    launch = Path.cwd() if launch_dir is None else Path(launch_dir)
+    bit_sub = launch / "bit"
+    if bit_sub.is_dir():
+        return bit_sub
+    return launch
+
+
+def is_in_local_bit_dirs(path, launch_dir=None):
+    """Return True if path already resides directly in launch_dir or launch_dir/bit."""
+    if path is None:
+        return False
+    launch = (Path.cwd() if launch_dir is None else Path(launch_dir)).resolve()
+    parent = Path(path).resolve().parent
+    return parent == launch or parent == (launch / "bit")
+
+
+def find_local_bits(launch_dir=None):
+    """Find .bit files directly in launch_dir and launch_dir/bit without recursion."""
+    launch = Path.cwd() if launch_dir is None else Path(launch_dir)
+    found = []
+    seen = set()
+    for prefix, folder in (("", launch), ("bit/", launch / "bit")):
+        if not folder.is_dir():
+            continue
+        try:
+            entries = sorted(
+                (p for p in folder.iterdir() if p.is_file() and p.suffix.lower() == ".bit"),
+                key=lambda p: p.name.lower(),
+            )
+        except OSError:
+            continue
+        for p in entries:
+            key = p.resolve()
+            if key in seen:
+                continue
+            seen.add(key)
+            found.append((prefix + p.name, p))
+    return found
+
+
+def copy_bit_to_dir(src_path, target_dir, overwrite=False):
+    """Validate a .bit image, copy it into target_dir, and verify CRC32."""
+    src = Path(src_path)
+    if src.suffix.lower() != ".bit":
+        raise LoaderError("Копирование поддерживается только для файлов .bit")
+    data = read_image(src)
+    inspect_bit(data)
+    src_crc = binascii.crc32(data) & 0xFFFFFFFF
+    dst_dir = Path(target_dir)
+    if not dst_dir.is_dir():
+        raise LoaderError(f"Целевой каталог недоступен: {dst_dir}")
+    dst = dst_dir / src.name
+    if src.resolve() == dst.resolve():
+        return dst, "same", src_crc
+    if dst.exists():
+        try:
+            existing = dst.read_bytes()
+        except OSError:
+            existing = None
+        if existing == data:
+            return dst, "identical", src_crc
+        if not overwrite:
+            raise FileExistsError(str(dst))
+    dst.write_bytes(data)
+    written = dst.read_bytes()
+    dst_crc = binascii.crc32(written) & 0xFFFFFFFF
+    if len(written) != len(data) or dst_crc != src_crc:
+        raise LoaderError("Ошибка проверки CRC32 после копирования .bit")
+    return dst, "copied", dst_crc
+
+
 class AutoBootDetector:
     """Recognize the exact EBAZ prompt across fragmented idle UART reads."""
     PATTERN = re.compile(rb"(?:^|[\r\n])(?:U-Boot [0-9]|Hit 'd' to stop autoboot)")
@@ -198,12 +296,16 @@ class Session:
                         self.detector.manual_break()
                     self.port.write(args[0])
                     self.port.flush()
-                elif action in ("probe", "upload", "program", "verify"):
+                elif action in ("probe", "upload", "program", "verify", "boot_linux", "deploy"):
                     self.detector.tail = b""
                     self._invalidate_prompt()
-                    self._operation(action, *args)
-                    self._set_mode("uboot")
-                    self.detector.tail = b""
+                    leaves_uboot = self._operation(action, *args)
+                    if leaves_uboot:
+                        self.detector.armed = False
+                        self.detector.tail = b""
+                    else:
+                        self._set_mode("uboot")
+                        self.detector.tail = b""
                 else:
                     raise LoaderError("Unknown action")
             except Exception as exc:
@@ -215,22 +317,24 @@ class Session:
     def _operation(self, action, *args):
         board = Board(self.port, self._output)
         data = None
-        if action != "probe":
+        if action not in ("probe", "boot_linux"):
             path, = args
             data = read_image(path)
-            if action == "program":
+            if action in ("program", "deploy"):
                 if Path(path).suffix.lower() != ".bit":
                     raise LoaderError("Для PCAP необходим .bit")
                 inspect_bit(data)
-            self._output(f"LOCAL size={len(data)} CRC32={binascii.crc32(data):08x}")
+            self._output(f"LOCAL size={len(data)} CRC32={binascii.crc32(data)&0xffffffff:08x}")
         # Never send an empty command, which would repeat the last U-Boot command.
-        if action == "upload" and self.cancel.is_set():
+        if action in ("upload", "deploy") and self.cancel.is_set():
             raise LoaderError("Transfer cancelled before upload")
         board.probe()
         if action == "probe":
             self._output("UBOOT_PROBE_PASS")
             self.emit("result", "U-Boot подтверждён")
+            return False
         elif action == "upload":
+            self.emit("phase", "upload")
             begin = time.monotonic()
             last = -1
             def progress(n, total):
@@ -244,10 +348,44 @@ class Session:
             crc = board.upload(data, progress, cancelled=self.cancel.is_set)
             self._output(f"DDR_CRC_PASS address=0x{ADDRESS:08x} size={len(data)} CRC32={crc:08x}")
             self.emit("result", "DDR CRC PASS — PL не изменена")
+            return False
         elif action == "verify":
             crc = board.verify_ddr(data)
             self._output(f"DDR_CRC_PASS address=0x{ADDRESS:08x} size={len(data)} CRC32={crc:08x}")
             self.emit("result", "DDR CRC PASS")
+            return False
         elif action == "program":
+            self.emit("phase", "program")
             board.program(data)
             self.emit("result", "PCAP PASS — DONE=1; функциональный тест отдельно")
+            return False
+        elif action == "boot_linux":
+            self.emit("phase", "boot_linux")
+            board.boot_linux()
+            self.emit("result", "Linux запускается с текущей PL — ждём login:")
+            return True
+        elif action == "deploy":
+            self.emit("phase", "upload")
+            begin = time.monotonic()
+            last = -1
+            def progress(n, total):
+                nonlocal last
+                percent = n*100//total
+                if last != percent or n == total:
+                    last = percent
+                    self.emit("progress", (n, total, time.monotonic()-begin))
+            if self.cancel.is_set():
+                raise LoaderError("Transfer cancelled before loadb")
+            crc = board.upload(data, progress, cancelled=self.cancel.is_set)
+            self._output(f"DDR_CRC_PASS address=0x{ADDRESS:08x} size={len(data)} CRC32={crc:08x}")
+            if self.cancel.is_set():
+                raise LoaderError("Cancelled after DDR upload; PL not changed")
+            self.emit("phase", "program")
+            board.program(data)
+            if self.cancel.is_set():
+                raise LoaderError("Cancelled after PCAP; Linux boot not started")
+            self.emit("phase", "boot_linux")
+            board.boot_linux()
+            self.emit("result", "FPGA прошита, Linux запускается — ждём login:")
+            return True
+        return False

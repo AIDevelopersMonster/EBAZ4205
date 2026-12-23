@@ -13,3 +13,5 @@
 - [EBAZ-28.2H, 18.12.2026 — UART → DDR → PCAP, AXI GPIO](EBAZ-28.2H_UART_DDR_PCAP_2026-12-18.md): выдержки ввода/вывода и подтверждение оператора; [инструкция и пределы](../../docs/EBAZ-28.2H_UART_DDR_PCAP_AXI_GPIO_RU.md).
 
 - [EBAZ-28.3C, 20.12.2026 — ETH125, Ethernet, Linux, AXI GPIO LED6](EBAZ-28.3C_ETH125_LINUX_AXI_GPIO_2026-12-20.md): выдержки UART, результаты ICMP и MMIO, наблюдение оператора.
+
+- [EBAZ-28.3D, 23.12.2026 — KonSol v0.2.4: автоматическая загрузка `.bit → FPGA → Linux`](EBAZ-28.3D_KONSOL_V024_AUTO_LINUX_2026-12-23.md): полный автоматический цикл без ручных команд U-Boot, подтверждение сети ICMP и AXI GPIO LED6 под Linux; [лаборатория воспроизведения](../../docs/EBAZ-28.3D_KONSOL_AUTO_LINUX_BOOT_RU.md).

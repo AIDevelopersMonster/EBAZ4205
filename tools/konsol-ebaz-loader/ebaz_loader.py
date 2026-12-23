@@ -1,4 +1,4 @@
-"""KonSol EBAZ Loader v0.2.3: volatile DDR upload for U-Boot loadb."""
+"""KonSol EBAZ Loader v0.2.5: volatile DDR upload, PCAP, and NAND Linux boot."""
 import argparse
 import binascii
 import re
@@ -13,6 +13,15 @@ PROMPT = b"zynq-uboot>"
 START = b"\x01"
 EOL = b"\r"
 INIT = b"~% @-#N1N" + bytes((34, 32, 126, 126))
+KERNEL_NAND_OFFSET = 0x300000
+DTB_NAND_OFFSET = 0x800000
+LINUX_BOOT_VARS = (
+    "nandroot",
+    "kernel_load_address",
+    "kernel_size",
+    "devicetree_load_address",
+    "devicetree_size",
+)
 
 class LoaderError(Exception):
     pass
@@ -187,6 +196,41 @@ class Board:
         result = self.wait(pattern, timeout)
         return re.search(pattern, result).group(0)
 
+    def _check_exit_zero(self, step):
+        result = self.command("echo $?")
+        if not re.search(rb"(?:^|[\r\n])0\s*[\r\n]", result):
+            raise LoaderError(f"{step} exit status not zero or unavailable")
+
+    def check_pl_done(self):
+        result = self.command("md.l 0xf800700c 1")
+        match = re.search(rb"f800700c:\s*([0-9a-fA-F]{8})", result, re.I)
+        if not match or not int(match[1], 16) & 4:
+            raise LoaderError("PCFG_DONE status bit not observed")
+        return int(match[1], 16)
+
+    def check_linux_boot_env(self):
+        cmd = "printenv " + " ".join(LINUX_BOOT_VARS)
+        result = self.command(cmd)
+        self._check_exit_zero("printenv")
+        if re.search(rb"not defined", result, re.I):
+            raise LoaderError("Required U-Boot Linux boot variable is not defined")
+        parsed = {}
+        for var in LINUX_BOOT_VARS:
+            m = re.search(
+                rb"(?:^|[\r\n])" + re.escape(var.encode("ascii")) + rb"=([^\r\n]+)",
+                result,
+            )
+            if not m:
+                raise LoaderError(f"Missing U-Boot env variable: {var}")
+            val = m.group(1).decode("ascii", "replace").strip()
+            if var != "nandroot":
+                if not re.fullmatch(r"(?:0x)?[0-9a-fA-F]+", val) or int(val, 16) == 0:
+                    raise LoaderError(f"Invalid U-Boot env value {var}={val!r}")
+            elif not val:
+                raise LoaderError("Empty U-Boot env variable: nandroot")
+            parsed[var] = val
+        return parsed
+
     def probe(self):
         text = self.command("version")
         if b"U-Boot" not in text:
@@ -222,20 +266,86 @@ class Board:
         inspect_bit(data)
         self.verify_ddr(data)
         self.command(f"fpga loadb 0 0x{ADDRESS:08x} 0x{len(data):x}", 60)
-        result = self.command("echo $?")
-        if not re.search(rb"(?:^|[\r\n])0\s*[\r\n]", result):
-            raise LoaderError("FPGA load exit status not zero or unavailable")
-        result = self.command("md.l 0xf800700c 1")
-        match = re.search(rb"f800700c:\s*([0-9a-fA-F]{8})",result,re.I)
-        if not match or not int(match[1],16)&4:
-            raise LoaderError("PCFG_DONE status bit not observed")
+        self._check_exit_zero("FPGA load")
+        self.check_pl_done()
         self.output("FPGA_LOAD_COMMAND_PASS; DONE bit set. Functional tests remain required.")
+
+    def wait_linux_login(self, timeout=90):
+        deadline = time.monotonic() + timeout
+        line = bytearray()
+        tail = b""
+        pattern = re.compile(
+            rb"(?:^|[\r\n])(?:zedboard-zynq7 login:|root@zedboard-zynq7:[^\r\n]*?#)"
+        )
+        while time.monotonic() < deadline:
+            chunk = self.port.read(1)
+            if not chunk:
+                continue
+            line.extend(chunk)
+            tail = (tail + chunk)[-256:]
+            if chunk == b"\n" or len(line) >= 512:
+                self.output(line.decode("ascii", "replace").rstrip("\r\n"))
+                line.clear()
+            if pattern.search(tail):
+                if line:
+                    self.output(line.decode("ascii", "replace").rstrip("\r\n"))
+                self.output("LINUX_LOGIN_PROMPT_DETECTED")
+                return
+        if line:
+            self.output(line.decode("ascii", "replace").rstrip("\r\n"))
+        raise LoaderError("Timeout waiting for Linux login prompt")
+
+    def boot_linux(self, wait_login=False, login_timeout=90):
+        """Boot stock NAND Linux kernel + DTB without overwriting current PL."""
+        self.check_pl_done()
+        self.check_linux_boot_env()
+        self.command("run nandroot", 10)
+        self._check_exit_zero("run nandroot")
+        kern = self.command(
+            f"nand read ${{kernel_load_address}} 0x{KERNEL_NAND_OFFSET:x} ${{kernel_size}}",
+            30,
+        )
+        self._check_exit_zero("nand read kernel")
+        if not re.search(rb"bytes read:\s*OK", kern):
+            raise LoaderError("Kernel NAND read did not report OK")
+        dtb = self.command(
+            f"nand read ${{devicetree_load_address}} 0x{DTB_NAND_OFFSET:x} ${{devicetree_size}}",
+            15,
+        )
+        self._check_exit_zero("nand read devicetree")
+        if not re.search(rb"bytes read:\s*OK", dtb):
+            raise LoaderError("Devicetree NAND read did not report OK")
+        cmd = "bootm ${kernel_load_address} - ${devicetree_load_address}"
+        self.port.write(cmd.encode("ascii") + b"\r")
+        self.port.flush()
+        result = self.wait(
+            rb"Starting kernel\s*\.\.\.|(?<=[\r\n])zynq-uboot>",
+            20,
+        )
+        if not re.search(rb"Starting kernel\s*\.\.\.", result):
+            raise LoaderError("bootm returned to U-Boot; Linux kernel did not start")
+        self.output(
+            "LINUX_BOOT_STARTED; NAND Linux booting with current PL (factory bitstream skipped)."
+        )
+        if wait_login:
+            self.wait_linux_login(login_timeout)
+
+def resolve_cli_image_path(path, launch_dir=None):
+    """Resolve CLI image path: exact/cwd first, then launch_dir/bit for bare filenames."""
+    p = Path(path)
+    if p.exists() or len(p.parts) != 1:
+        return p
+    base = Path.cwd() if launch_dir is None else Path(launch_dir)
+    candidate = base / "bit" / p.name
+    if candidate.is_file():
+        return candidate
+    return p
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action",required=True)
     sub.add_parser("ports")
-    for action in ("probe","upload","program"):
+    for action in ("probe","upload","program","boot-linux"):
         p = sub.add_parser(action)
         p.add_argument("--port",required=True)
         p.add_argument("--at-uboot",action="store_true",required=True,
@@ -243,9 +353,16 @@ def main(argv=None):
         p.add_argument("--log",type=Path)
         if action in ("upload","program"):
             p.add_argument("file",type=Path)
+            p.add_argument("--boot-linux",action="store_true",
+                           help="Boot stock NAND Linux keeping programmed PL (skips factory bitstream)")
+            p.add_argument("--wait-login",action="store_true",
+                           help="Wait for Linux login prompt after bootm")
         if action=="upload":
             p.add_argument("--short",action="store_true",help="Disable long packets")
             p.add_argument("--program",action="store_true",help="Explicitly configure PL after CRC check")
+        if action=="boot-linux":
+            p.add_argument("--wait-login",action="store_true",
+                           help="Wait for Linux login prompt after bootm")
     args = parser.parse_args(argv)
     try:
         import serial
@@ -263,15 +380,20 @@ def main(argv=None):
             log.write(message+"\n")
             log.flush()
     try:
+        if args.action=="upload" and args.boot_linux and not args.program:
+            raise LoaderError("--boot-linux with upload requires --program")
+        if args.action in ("upload","program") and args.wait_login and not args.boot_linux:
+            raise LoaderError("--wait-login requires --boot-linux")
         if args.action in ("upload","program"):
-            if not 0 < args.file.stat().st_size <= MAX_FILE:
+            img_path = resolve_cli_image_path(args.file)
+            if not 0 < img_path.stat().st_size <= MAX_FILE:
                 raise LoaderError("File must be 1 byte to 3 MiB")
-            data = args.file.read_bytes()
+            data = img_path.read_bytes()
             if args.action=="program" or args.program:
-                if args.file.suffix.lower()!=".bit":
+                if img_path.suffix.lower()!=".bit":
                     raise LoaderError("--program accepts .bit only")
                 inspect_bit(data)
-            output(f"LOCAL size={len(data)} CRC32={binascii.crc32(data)&0xffffffff:08x}")
+            output(f"LOCAL path={img_path} size={len(data)} CRC32={binascii.crc32(data)&0xffffffff:08x}")
         if args.log:
             log = args.log.open("x",encoding="utf-8")
         port = serial.Serial(port=None,baudrate=BAUD,timeout=0.1,write_timeout=5,
@@ -294,10 +416,16 @@ def main(argv=None):
                 output(f"DDR_CRC_PASS address=0x{ADDRESS:08x} size={len(data)} CRC32={crc:08x}")
                 if args.program:
                     board.program(data)
+                    if args.boot_linux:
+                        board.boot_linux(wait_login=args.wait_login)
                 else:
                     output("DDR only; PL not changed. No NAND write commands sent.")
             elif args.action=="program":
                 board.program(data)
+                if args.boot_linux:
+                    board.boot_linux(wait_login=args.wait_login)
+            elif args.action=="boot-linux":
+                board.boot_linux(wait_login=args.wait_login)
             else:
                 output("UBOOT_PROBE_PASS")
         return 0
