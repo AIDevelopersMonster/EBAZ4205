@@ -1,10 +1,18 @@
-"""KonSol EBAZ Loader v0.2.5: volatile DDR upload, PCAP, and NAND Linux boot."""
+"""KonSol EBAZ Loader v0.3.0: DDR upload (UART Kermit + TFTP), PCAP, and NAND Linux boot."""
 import argparse
 import binascii
 import re
 import sys
 import time
 from pathlib import Path
+
+from ebaz_tftp import (
+    DEFAULT_PORT as TFTP_DEFAULT_PORT,
+    MiniTftpServer,
+    detect_local_ipv4s,
+    is_valid_ipv4,
+    make_tftp_filename,
+)
 
 ADDRESS = 0x00100000
 MAX_FILE = 0x300000
@@ -252,6 +260,142 @@ class Board:
             raise LoaderError("U-Boot size/start address differs from expected")
         return self.verify_ddr(data)
 
+    def _wait_cancellable(self, pattern, timeout=30, cancelled=lambda: False):
+        deadline = time.monotonic() + timeout
+        data = bytearray()
+        while time.monotonic() < deadline:
+            if cancelled():
+                self.port.write(b"\x03")
+                self.port.flush()
+                raise LoaderError("Операция остановлена пользователем (отправлен Ctrl+C)")
+            chunk = self.port.read(1)
+            if not chunk:
+                continue
+            data.extend(chunk)
+            if len(data) > 65536:
+                raise LoaderError("Excessive console output")
+            if re.search(pattern, data):
+                self.output(data.decode("ascii", "replace"))
+                return bytes(data)
+        self.output(data.decode("ascii", "replace"))
+        raise LoaderError(f"Timeout waiting for {pattern!r}")
+
+    def _command_cancellable(self, cmd, timeout=30, cancelled=lambda: False):
+        self.port.write(cmd.encode("ascii") + b"\r")
+        self.port.flush()
+        pattern = (
+            rb"(?:^|[\r\n])(?:zynq-uboot>)?[ \t]*"
+            + re.escape(cmd.encode("ascii"))
+            + rb"[ \t]*[\r\n]+[\s\S]*?(?<=[\r\n])zynq-uboot>"
+        )
+        result = self._wait_cancellable(pattern, timeout, cancelled=cancelled)
+        return re.search(pattern, result).group(0)
+
+    def _require_pl_for_ethernet(self):
+        result = self.command("md.l 0xf800700c 1")
+        match = re.search(rb"f800700c:\s*([0-9a-fA-F]{8})", result, re.I)
+        if not match or not (int(match[1], 16) & 4):
+            raise LoaderError(
+                "PL не сконфигурирована (PCFG_DONE=0): Ethernet на EBAZ4205 проходит через FPGA. "
+                "После холодного включения используйте канал UART (Kermit) или предварительно загрузите PL с Ethernet."
+            )
+        return int(match[1], 16)
+
+    def _configure_uboot_network(self, serverip, use_dhcp=True, board_ip="", cancelled=lambda: False):
+        if not is_valid_ipv4(serverip):
+            raise LoaderError(f"Некорректный IP TFTP-сервера: {serverip!r}")
+        serverip = serverip.strip()
+        board_ip = (board_ip or "").strip()
+        if board_ip and not is_valid_ipv4(board_ip):
+            raise LoaderError(f"Некорректный статический IP платы: {board_ip!r}")
+        self._require_pl_for_ethernet()
+        if use_dhcp:
+            self.command("setenv autoload no", 10)
+            self._check_exit_zero("setenv autoload")
+            dhcp_out = self._command_cancellable("dhcp", timeout=35, cancelled=cancelled)
+            self._check_exit_zero("dhcp")
+            if re.search(rb"Retry count exceeded|No link|BOOTP broadcast.*fail", dhcp_out, re.I):
+                raise LoaderError("DHCP в U-Boot не получил адрес; проверьте кабель Ethernet и совместимость PL")
+        elif board_ip:
+            self.command(f"setenv ipaddr {board_ip}", 10)
+            self._check_exit_zero("setenv ipaddr")
+        # Always set serverip AFTER dhcp so router siaddr/next-server cannot override PC IP.
+        self.command(f"setenv serverip {serverip}", 10)
+        self._check_exit_zero("setenv serverip")
+        return serverip
+
+    def check_network(self, serverip, use_dhcp=True, board_ip="", cancelled=lambda: False):
+        """Verify PL DONE, U-Boot IP configuration, and ICMP ping to serverip (RAM-only env)."""
+        ip = self._configure_uboot_network(serverip, use_dhcp=use_dhcp, board_ip=board_ip, cancelled=cancelled)
+        ping_out = self._command_cancellable(f"ping {ip}", timeout=20, cancelled=cancelled)
+        if not re.search(rb"host\s+" + re.escape(ip.encode("ascii")) + rb"\s+is\s+alive", ping_out, re.I):
+            raise LoaderError(
+                f"Плата не видит ПК {ip} по ping (проверьте брандмауэр Windows/ICMP и кабель Ethernet)"
+            )
+        self.output(f"UBOOT_NET_PASS serverip={ip}")
+        return ip
+
+    def upload_tftp(
+        self,
+        data,
+        filename,
+        serverip,
+        *,
+        port=TFTP_DEFAULT_PORT,
+        builtin_server=True,
+        use_dhcp=True,
+        board_ip="",
+        progress=lambda n, t: None,
+        cancelled=lambda: False,
+    ):
+        """Transfer image to DDR 0x00100000 via U-Boot tftpboot and verify CRC32."""
+        if not 0 < len(data) <= MAX_FILE:
+            raise LoaderError("Only 1 byte to 3 MiB in tested staging region allowed")
+        try:
+            safe_name = make_tftp_filename(filename, external=not builtin_server)
+        except ValueError as exc:
+            raise LoaderError(str(exc)) from exc
+        if builtin_server and int(port) != TFTP_DEFAULT_PORT:
+            raise LoaderError(
+                "Штатный U-Boot tftpboot обращается к UDP-порту 69; для встроенного сервера укажите порт 69"
+            )
+        ip = self._configure_uboot_network(serverip, use_dhcp=use_dhcp, board_ip=board_ip, cancelled=cancelled)
+        server = None
+        try:
+            if builtin_server:
+                try:
+                    server = MiniTftpServer(
+                        safe_name,
+                        data,
+                        bind_ip=ip,
+                        port=int(port),
+                        progress=progress,
+                        log=self.output,
+                        cancelled=cancelled,
+                    ).start()
+                except OSError as exc:
+                    raise LoaderError(str(exc)) from exc
+            out = self._command_cancellable(
+                f"tftpboot 0x{ADDRESS:08x} {safe_name}",
+                timeout=60,
+                cancelled=cancelled,
+            )
+            self._check_exit_zero("tftpboot")
+            if re.search(rb"TFTP error:|Retry count exceeded|Abort|ARP Retry count exceeded", out, re.I):
+                extra = ""
+                if server is not None and server.transfers_completed == 0:
+                    extra = " (проверьте разрешение входящего UDP 69 в брандмауэре Windows)"
+                raise LoaderError("Ошибка передачи TFTP в U-Boot" + extra)
+            m = re.search(rb"Bytes transferred\s*=\s*(\d+)", out, re.I)
+            if not m or int(m.group(1)) != len(data):
+                raise LoaderError("U-Boot TFTP размер переданного файла отличается от ожидаемого")
+            if not builtin_server:
+                progress(len(data), len(data))
+        finally:
+            if server is not None:
+                server.stop()
+        return self.verify_ddr(data)
+
     def verify_ddr(self, data):
         if not 0 < len(data) <= MAX_FILE:
             raise LoaderError("File must be 1 byte to 3 MiB")
@@ -358,8 +502,15 @@ def main(argv=None):
             p.add_argument("--wait-login",action="store_true",
                            help="Wait for Linux login prompt after bootm")
         if action=="upload":
-            p.add_argument("--short",action="store_true",help="Disable long packets")
+            p.add_argument("--short",action="store_true",help="Disable long packets (UART Kermit)")
             p.add_argument("--program",action="store_true",help="Explicitly configure PL after CRC check")
+            p.add_argument("--transport",choices=("uart","tftp"),default="uart",
+                           help="DDR upload transport: uart (Kermit) or tftp (Ethernet)")
+            p.add_argument("--serverip",help="PC IPv4 address for TFTP server (auto-detected if omitted)")
+            p.add_argument("--external-tftp",action="store_true",
+                           help="Use external TFTP server instead of built-in read-only server")
+            p.add_argument("--no-dhcp",action="store_true",help="Skip U-Boot dhcp before tftpboot")
+            p.add_argument("--ipaddr",default="",help="Optional static U-Boot ipaddr when --no-dhcp is used")
         if action=="boot-linux":
             p.add_argument("--wait-login",action="store_true",
                            help="Wait for Linux login prompt after bootm")
@@ -412,7 +563,24 @@ def main(argv=None):
                     if percent>=last+5 or n==total:
                         output(f"DDR upload: {n}/{total} ({percent}%)")
                         last=percent
-                crc=board.upload(data,progress,args.short)
+                if args.transport=="tftp":
+                    srv_ip = args.serverip
+                    if not srv_ip:
+                        detected = detect_local_ipv4s()
+                        if not detected:
+                            raise LoaderError("Не удалось определить локальный IPv4; укажите --serverip")
+                        srv_ip = detected[0]
+                    crc=board.upload_tftp(
+                        data,
+                        img_path.name,
+                        srv_ip,
+                        builtin_server=not args.external_tftp,
+                        use_dhcp=not args.no_dhcp,
+                        board_ip=args.ipaddr,
+                        progress=progress,
+                    )
+                else:
+                    crc=board.upload(data,progress,args.short)
                 output(f"DDR_CRC_PASS address=0x{ADDRESS:08x} size={len(data)} CRC32={crc:08x}")
                 if args.program:
                     board.program(data)

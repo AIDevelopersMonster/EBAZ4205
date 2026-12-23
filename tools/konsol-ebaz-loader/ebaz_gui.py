@@ -1,4 +1,4 @@
-"""Tk desktop front end for KonSol EBAZ Loader v0.2.5."""
+"""Tk desktop front end for KonSol EBAZ Loader v0.3.0."""
 from pathlib import Path
 from queue import Empty
 import binascii
@@ -17,6 +17,7 @@ from ebaz_session import (
     find_local_bits,
     copy_bit_to_dir,
 )
+from ebaz_tftp import DEFAULT_PORT as TFTP_DEFAULT_PORT, detect_local_ipv4s, is_valid_ipv4
 
 BG="#eef2f6"
 INK="#152d45"
@@ -27,9 +28,11 @@ PANEL="#ffffff"
 DARK="#112338"
 
 PHASE_LABELS={
-    "upload":"Загрузка .bit в DDR…",
+    "upload":"Загрузка в DDR (UART Kermit)…",
+    "upload_tftp":"Загрузка в DDR (TFTP / Ethernet)…",
     "program":"Программирование FPGA (PCAP)…",
     "boot_linux":"Запуск Linux из NAND (без заводской PL)…",
+    "net_check":"Проверка сети в U-Boot (DHCP + ping)…",
 }
 
 class App:
@@ -39,6 +42,15 @@ class App:
         self.session=Session()
         self.auto_boot=tk.BooleanVar(value=True)
         self.session.auto_break.set()
+        self.auto_resize=tk.BooleanVar(value=True)
+        self.session.auto_resize.set()
+        self.transport=tk.StringVar(value="tftp")
+        self.tftp_builtin=tk.BooleanVar(value=True)
+        self.tftp_dhcp=tk.BooleanVar(value=True)
+        self.serverip=tk.StringVar()
+        self.tftp_port=tk.StringVar(value=str(TFTP_DEFAULT_PORT))
+        self.board_ip=tk.StringVar(value="")
+        self.transport_hint=tk.StringVar(value="")
         self.connected=False
         self.mode="unknown"
         self.mode_label=tk.StringVar(value="Режим: неизвестен")
@@ -58,14 +70,16 @@ class App:
         self.progress=tk.DoubleVar(value=0)
         self.progress_text=tk.StringVar(value="Ожидание")
         self.cmd=tk.StringVar()
-        root.title("KonSol EBAZ Loader v0.2.5")
-        root.geometry("1180x800")
-        root.minsize(920,680)
+        root.title("KonSol EBAZ Loader v0.3.0")
+        root.geometry("1200x820")
+        root.minsize(950,690)
         root.configure(bg=BG)
         root.protocol("WM_DELETE_WINDOW",self.close)
         self.build()
         self.refresh()
         self.refresh_local_bits()
+        self.refresh_ips()
+        self.update_transport_hint()
         self.sync()
         root.after(40,self.poll)
 
@@ -84,11 +98,13 @@ class App:
         style.configure("Panel.TFrame",background=PANEL)
         style.configure("Panel.TLabel",background=PANEL)
         style.configure("PanelMuted.TLabel",background=PANEL,foreground=MUTED)
+        style.configure("Panel.TRadiobutton",background=PANEL)
+        style.configure("Panel.TCheckbutton",background=PANEL)
         header=tk.Frame(r,bg=DARK,padx=22,pady=14)
         header.pack(fill="x")
         tk.Label(header,text="KonSol EBAZ Loader",font=("Segoe UI",22,"bold"),bg=DARK,fg="white").pack(side="left")
-        tk.Label(header,text="v0.2.5  /  XC7Z010",font=("Segoe UI",11),bg=DARK,fg="#adc9df",padx=16).pack(side="left")
-        tk.Label(header,textvariable=self.state,font=("Segoe UI",10,"bold"),bg=DARK,fg="#8de0d0",wraplength=550,justify="right").pack(side="right")
+        tk.Label(header,text="v0.3.0  /  XC7Z010  /  TFTP + UART",font=("Segoe UI",11),bg=DARK,fg="#adc9df",padx=16).pack(side="left")
+        tk.Label(header,textvariable=self.state,font=("Segoe UI",10,"bold"),bg=DARK,fg="#8de0d0",wraplength=520,justify="right").pack(side="right")
         bar=ttk.Frame(r,padding=(18,10))
         bar.pack(fill="x")
         ttk.Label(bar,text="COM-порт").pack(side="left",padx=(0,8))
@@ -101,61 +117,129 @@ class App:
         self.connect_btn.pack(side="left",padx=3)
         self.disconnect_btn=ttk.Button(bar,text="Отключить",command=lambda:self.action("disconnect"))
         self.disconnect_btn.pack(side="left")
-        ttk.Label(bar,text="115200 · 8N1",foreground=MUTED).pack(side="left",padx=6)
+        ttk.Label(bar,text="115200 · 8N1 (управление и диагностика)",foreground=MUTED).pack(side="left",padx=8)
         self.probe_btn=ttk.Button(bar,text="Проверить U-Boot",command=lambda:self.operation("probe"))
         self.probe_btn.pack(side="right")
         self.reboot_btn=ttk.Button(bar,text="Перезапуск",command=self.restart)
         self.reboot_btn.pack(side="right",padx=(0,6))
         pane=ttk.Panedwindow(r,orient="horizontal")
         pane.pack(fill="both",expand=True,padx=18,pady=(0,10))
-        left=ttk.Frame(pane,style="Panel.TFrame",padding=14,width=350)
+        left_wrap=ttk.Frame(pane,style="Panel.TFrame",width=370)
         right=ttk.Frame(pane,style="Panel.TFrame",padding=12)
-        pane.add(left,weight=0)
+        pane.add(left_wrap,weight=0)
         pane.add(right,weight=1)
-        ttk.Label(left,text="Образ FPGA / DDR",style="Panel.TLabel",font=("Segoe UI",14,"bold")).pack(anchor="w")
-        ttk.Label(left,text="Локальные .bit (папка запуска / bit):",style="PanelMuted.TLabel").pack(anchor="w",pady=(8,3))
-        bitrow=ttk.Frame(left,style="Panel.TFrame")
-        bitrow.pack(fill="x",pady=(0,6))
+
+        self.nb=ttk.Notebook(left_wrap)
+        self.nb.pack(fill="both",expand=True)
+        tab_load=ttk.Frame(self.nb,style="Panel.TFrame",padding=14)
+        tab_net=ttk.Frame(self.nb,style="Panel.TFrame",padding=14)
+        self.nb.add(tab_load,text="Загрузка")
+        self.nb.add(tab_net,text="Сеть / TFTP")
+
+        # --- Tab 1: Main loading workflow ---
+        ttk.Label(tab_load,text="Образ FPGA / DDR",style="Panel.TLabel",font=("Segoe UI",13,"bold")).pack(anchor="w")
+        ttk.Label(tab_load,text="Локальные .bit (папка запуска / bit):",style="PanelMuted.TLabel").pack(anchor="w",pady=(6,2))
+        bitrow=ttk.Frame(tab_load,style="Panel.TFrame")
+        bitrow.pack(fill="x",pady=(0,5))
         self.local_bits_box=ttk.Combobox(bitrow,textvariable=self.local_bit_var,state="readonly")
         self.local_bits_box.pack(side="left",fill="x",expand=True)
         self.local_bits_box.bind("<<ComboboxSelected>>",self.on_local_bit_selected)
         self.rescan_bits_btn=ttk.Button(bitrow,text="↻",width=3,command=self.refresh_local_bits)
         self.rescan_bits_btn.pack(side="left",padx=(4,0))
-        self.choose_btn=ttk.Button(left,text="Выбрать файл…",command=self.choose)
-        self.choose_btn.pack(fill="x",pady=(2,3))
-        self.copy_local_btn=ttk.Button(left,text="Сохранить .bit в папку лоадера",command=self.copy_to_local)
-        self.copy_local_btn.pack(fill="x",pady=(0,3))
-        self.test_btn=ttk.Button(left,text="Контрольный файл · 4 КБ",command=lambda:self.select_file(Path(__file__).with_name("ddr-test.bin")))
-        self.test_btn.pack(fill="x",pady=(0,8))
-        ttk.Label(left,textvariable=self.file,style="Panel.TLabel",wraplength=300,justify="left",font=("Segoe UI",10,"bold")).pack(anchor="w",fill="x")
-        ttk.Label(left,textvariable=self.meta,style="PanelMuted.TLabel",wraplength=300,justify="left").pack(anchor="w",pady=(4,6))
-        ttk.Separator(left).pack(fill="x",pady=5)
-        ttk.Label(left,text="DDR: 0x00100000   |   до 3 МиБ",style="Panel.TLabel",font=("Consolas",10)).pack(anchor="w",pady=(0,6))
-        self.upload_btn=ttk.Button(left,text="Загрузить в DDR",command=lambda:self.operation("upload"),style="Primary.TButton")
+        self.choose_btn=ttk.Button(tab_load,text="Выбрать файл…",command=self.choose)
+        self.choose_btn.pack(fill="x",pady=(2,2))
+        self.copy_local_btn=ttk.Button(tab_load,text="Сохранить .bit в папку лоадера",command=self.copy_to_local)
+        self.copy_local_btn.pack(fill="x",pady=(0,2))
+        self.test_btn=ttk.Button(tab_load,text="Контрольный файл · 4 КБ",command=lambda:self.select_file(Path(__file__).with_name("ddr-test.bin")))
+        self.test_btn.pack(fill="x",pady=(0,6))
+        ttk.Label(tab_load,textvariable=self.file,style="Panel.TLabel",wraplength=320,justify="left",font=("Segoe UI",10,"bold")).pack(anchor="w",fill="x")
+        ttk.Label(tab_load,textvariable=self.meta,style="PanelMuted.TLabel",wraplength=320,justify="left").pack(anchor="w",pady=(2,5))
+
+        ttk.Separator(tab_load).pack(fill="x",pady=5)
+        ttk.Label(tab_load,text="Канал передачи в DDR (0x00100000):",style="Panel.TLabel",font=("Segoe UI",10,"bold")).pack(anchor="w",pady=(0,3))
+        trow=ttk.Frame(tab_load,style="Panel.TFrame")
+        trow.pack(fill="x",pady=(0,2))
+        self.rb_tftp=ttk.Radiobutton(trow,text="TFTP (быстрый)",variable=self.transport,value="tftp",style="Panel.TRadiobutton",command=self.on_transport_change)
+        self.rb_tftp.pack(side="left",padx=(0,10))
+        self.rb_uart=ttk.Radiobutton(trow,text="UART Kermit (резерв)",variable=self.transport,value="uart",style="Panel.TRadiobutton",command=self.on_transport_change)
+        self.rb_uart.pack(side="left")
+        ttk.Label(tab_load,textvariable=self.transport_hint,style="PanelMuted.TLabel",wraplength=320,justify="left").pack(anchor="w",pady=(0,5))
+
+        self.upload_btn=ttk.Button(tab_load,text="Загрузить в DDR",command=lambda:self.operation("upload"),style="Primary.TButton")
         self.upload_btn.pack(fill="x",pady=2)
-        self.verify_btn=ttk.Button(left,text="Проверить CRC32 в DDR",command=lambda:self.operation("verify"))
+        self.verify_btn=ttk.Button(tab_load,text="Проверить CRC32 в DDR",command=lambda:self.operation("verify"))
         self.verify_btn.pack(fill="x",pady=2)
-        self.program_btn=ttk.Button(left,text="Программировать FPGA",command=lambda:self.operation("program"))
+        self.program_btn=ttk.Button(tab_load,text="Программировать FPGA",command=lambda:self.operation("program"))
         self.program_btn.pack(fill="x",pady=2)
-        ttk.Separator(left).pack(fill="x",pady=6)
-        ttk.Label(left,text="Linux из NAND (без заводской PL)",style="Panel.TLabel",font=("Segoe UI",10,"bold")).pack(anchor="w",pady=(0,4))
-        self.deploy_btn=ttk.Button(left,text="Загрузить .bit → FPGA → Linux",command=lambda:self.operation("deploy"),style="Deploy.TButton")
+        ttk.Separator(tab_load).pack(fill="x",pady=5)
+        ttk.Label(tab_load,text="Linux из NAND (без заводской PL)",style="Panel.TLabel",font=("Segoe UI",10,"bold")).pack(anchor="w",pady=(0,3))
+        self.deploy_btn=ttk.Button(tab_load,text="Загрузить .bit → FPGA → Linux",command=lambda:self.operation("deploy"),style="Deploy.TButton")
         self.deploy_btn.pack(fill="x",pady=2)
-        self.boot_btn=ttk.Button(left,text="Загрузить Linux (текущая PL)",command=lambda:self.operation("boot_linux"))
+        self.boot_btn=ttk.Button(tab_load,text="Загрузить Linux (текущая PL)",command=lambda:self.operation("boot_linux"))
         self.boot_btn.pack(fill="x",pady=2)
-        ttk.Progressbar(left,variable=self.progress,maximum=100).pack(fill="x",pady=(10,4))
-        ttk.Label(left,textvariable=self.progress_text,style="PanelMuted.TLabel",wraplength=300,justify="left").pack(anchor="w")
-        self.cancel_btn=ttk.Button(left,text="Остановить передачу",command=self.cancel)
-        self.cancel_btn.pack(fill="x",pady=(6,4))
-        ttk.Label(left,text="Автоматические операции не записывают NAND.",style="PanelMuted.TLabel",wraplength=300).pack(side="bottom",anchor="w",pady=(6,0))
+        ttk.Progressbar(tab_load,variable=self.progress,maximum=100).pack(fill="x",pady=(8,3))
+        ttk.Label(tab_load,textvariable=self.progress_text,style="PanelMuted.TLabel",wraplength=320,justify="left").pack(anchor="w")
+        self.cancel_btn=ttk.Button(tab_load,text="Остановить передачу",command=self.cancel)
+        self.cancel_btn.pack(fill="x",pady=(5,3))
+        ttk.Label(tab_load,text="Автоматические операции не записывают NAND.",style="PanelMuted.TLabel",wraplength=320).pack(side="bottom",anchor="w",pady=(4,0))
+
+        # --- Tab 2: Network / TFTP settings & diagnostics ---
+        ttk.Label(tab_net,text="Настройки TFTP (Ethernet)",style="Panel.TLabel",font=("Segoe UI",13,"bold")).pack(anchor="w")
+        ttk.Label(tab_net,text="Ускоряет передачу .bit в DDR до 1–2 сек. UART остаётся каналом управления, логов и резервной загрузки.",style="PanelMuted.TLabel",wraplength=320,justify="left").pack(anchor="w",pady=(4,10))
+
+        self.builtin_chk=ttk.Checkbutton(tab_net,text="Встроенный TFTP-сервер KonSol (read-only)",variable=self.tftp_builtin,style="Panel.TCheckbutton",command=self.on_transport_change)
+        self.builtin_chk.pack(anchor="w",pady=(0,8))
+
+        ttk.Label(tab_net,text="IP-адрес ПК (serverip для U-Boot):",style="Panel.TLabel").pack(anchor="w")
+        iprow=ttk.Frame(tab_net,style="Panel.TFrame")
+        iprow.pack(fill="x",pady=(3,8))
+        self.ip_box=ttk.Combobox(iprow,textvariable=self.serverip)
+        self.ip_box.pack(side="left",fill="x",expand=True)
+        self.ip_box.bind("<<ComboboxSelected>>",lambda _e:self.on_transport_change())
+        self.ip_box.bind("<KeyRelease>",lambda _e:self.on_transport_change())
+        self.refresh_ip_btn=ttk.Button(iprow,text="↻",width=3,command=self.refresh_ips)
+        self.refresh_ip_btn.pack(side="left",padx=(4,0))
+
+        portrow=ttk.Frame(tab_net,style="Panel.TFrame")
+        portrow.pack(fill="x",pady=(0,8))
+        ttk.Label(portrow,text="UDP-порт TFTP:",style="Panel.TLabel").pack(side="left")
+        self.tftp_port_entry=ttk.Entry(portrow,textvariable=self.tftp_port,width=8,font=("Consolas",10))
+        self.tftp_port_entry.pack(side="left",padx=(8,8))
+        ttk.Label(portrow,text="(U-Boot использует 69)",style="PanelMuted.TLabel").pack(side="left")
+
+        ttk.Separator(tab_net).pack(fill="x",pady=8)
+        self.dhcp_chk=ttk.Checkbutton(tab_net,text="Получать IP платы по DHCP перед TFTP",variable=self.tftp_dhcp,style="Panel.TCheckbutton",command=self.on_transport_change)
+        self.dhcp_chk.pack(anchor="w",pady=(0,6))
+        ttk.Label(tab_net,text="Статический IP платы (если DHCP выключен):",style="PanelMuted.TLabel").pack(anchor="w")
+        self.board_ip_entry=ttk.Entry(tab_net,textvariable=self.board_ip,font=("Consolas",10))
+        self.board_ip_entry.pack(fill="x",pady=(3,10))
+
+        self.net_check_btn=ttk.Button(tab_net,text="Проверить сеть в U-Boot (DHCP + ping ПК)",command=lambda:self.operation("net_check"),style="Primary.TButton")
+        self.net_check_btn.pack(fill="x",pady=(0,10))
+
+        note=(
+            "Важно для EBAZ4205:\n"
+            "• Ethernet подключён через FPGA (EMIO). Для TFTP в U-Boot "
+            "должна быть активна PL с Ethernet (PCFG_DONE=1, например после "
+            "перезагрузки из Linux). После холодного включения используйте "
+            "резервный канал UART Kermit.\n"
+            "• Если TFTP не отвечает, разрешите входящий UDP 69 для Python "
+            "в брандмауэре Windows.\n"
+            "• Настройки сети в U-Boot (serverip/ipaddr) живут только в RAM "
+            "и не записываются в NAND (saveenv не вызывается)."
+        )
+        ttk.Label(tab_net,text=note,style="PanelMuted.TLabel",wraplength=320,justify="left").pack(anchor="w",pady=(4,0))
+
+        # --- Right panel: UART terminal ---
         tools=ttk.Frame(right,style="Panel.TFrame")
-        tools.pack(fill="x",pady=(0,8))
-        ttk.Label(tools,text="UART / U-Boot",style="Panel.TLabel",font=("Segoe UI",13,"bold")).pack(side="left")
+        tools.pack(fill="x",pady=(0,6))
+        ttk.Label(tools,text="UART / U-Boot / Linux",style="Panel.TLabel",font=("Segoe UI",13,"bold")).pack(side="left")
         ttk.Button(tools,text="Сохранить журнал",command=self.save).pack(side="right",padx=(6,0))
         ttk.Button(tools,text="Очистить",command=self.clear).pack(side="right")
         ttk.Label(right,textvariable=self.mode_label,style="PanelMuted.TLabel").pack(anchor="w",pady=(0,5))
         self.term=ScrolledText(right,wrap="char",bg="#101d2c",fg="#e0eaf4",insertbackground="white",font=("Consolas",11),relief="flat",padx=12,pady=10,state="disabled")
         self.term.pack(fill="both",expand=True)
+        self.term.bind("<Configure>",self.on_term_resize)
         cmdrow=ttk.Frame(right,style="Panel.TFrame")
         cmdrow.pack(fill="x",pady=(10,0))
         self.entry=ttk.Entry(cmdrow,textvariable=self.cmd,font=("Consolas",11))
@@ -167,8 +251,10 @@ class App:
         self.send_btn.pack(side="left",padx=(6,0))
         rawrow=ttk.Frame(right,style="Panel.TFrame")
         rawrow.pack(fill="x",pady=(8,0))
-        self.auto_check=ttk.Checkbutton(rawrow,text="Авто-вход в U-Boot",variable=self.auto_boot,command=self.toggle_auto)
+        self.auto_check=ttk.Checkbutton(rawrow,text="Авто-вход в U-Boot",variable=self.auto_boot,style="Panel.TCheckbutton",command=self.toggle_auto)
         self.auto_check.pack(side="left",padx=(0,8))
+        self.resize_check=ttk.Checkbutton(rawrow,text="Авто-ответ resize (VT100)",variable=self.auto_resize,style="Panel.TCheckbutton",command=self.toggle_resize)
+        self.resize_check.pack(side="left",padx=(0,8))
         self.stopboot=ttk.Button(rawrow,text="Прервать autoboot (d)",command=lambda:self.action("send",b"d"))
         self.stopboot.pack(side="left")
         self.ctrlc=ttk.Button(rawrow,text="Ctrl+C",command=lambda:self.action("send",b"\x03"))
@@ -176,6 +262,42 @@ class App:
         self.enterbtn=ttk.Button(rawrow,text="Enter",command=self.send_enter)
         self.enterbtn.pack(side="left")
 
+    def on_term_resize(self,event=None):
+        if event is None:
+            return
+        # Approximate rows/cols for Consolas 11 (~9x19 px) so BusyBox resize gets sensible bounds.
+        cols=max(60,min(220,(event.width-28)//9))
+        rows=max(18,min(100,(event.height-24)//19))
+        self.session.set_terminal_size(rows,cols)
+
+    def refresh_ips(self):
+        ips=detect_local_ipv4s()
+        self.ip_box["values"]=ips
+        if not self.serverip.get().strip() and ips:
+            self.serverip.set(ips[0])
+        self.update_transport_hint()
+
+    def on_transport_change(self):
+        self.update_transport_hint()
+        self.sync()
+
+    def update_transport_hint(self):
+        if self.transport.get()=="tftp":
+            ip=self.serverip.get().strip() or "IP не задан"
+            srv="встроенный" if self.tftp_builtin.get() else "внешний"
+            self.transport_hint.set(f"TFTP: {ip}:{self.tftp_port.get().strip() or '69'} ({srv}) · настройки во вкладке «Сеть / TFTP»")
+        else:
+            self.transport_hint.set("UART Kermit 115200 · резервный канал без сети и без активной PL")
+
+    def current_tftp_cfg(self):
+        return {
+            "transport":self.transport.get(),
+            "serverip":self.serverip.get().strip(),
+            "port":int(self.tftp_port.get().strip() or TFTP_DEFAULT_PORT),
+            "builtin":self.tftp_builtin.get(),
+            "use_dhcp":self.tftp_dhcp.get(),
+            "board_ip":self.board_ip.get().strip(),
+        }
 
     def refresh_local_bits(self):
         items=find_local_bits(self.launch_dir)
@@ -249,6 +371,12 @@ class App:
         else:
             self.session.auto_break.clear()
 
+    def toggle_resize(self):
+        if self.auto_resize.get():
+            self.session.auto_resize.set()
+        else:
+            self.session.auto_resize.clear()
+
     def refresh(self):
         try:
             from serial.tools import list_ports
@@ -269,7 +397,7 @@ class App:
             return
         self.busy=action
         self.phase=None
-        if action in ("upload","deploy"):
+        if action in ("upload","deploy","net_check"):
             self.session.cancel.clear()
         self.sync()
         self.session.submit(action,*args)
@@ -277,21 +405,50 @@ class App:
     def operation(self,action):
         if not self.connected or self.busy:
             return
-        if action not in ("probe","boot_linux") and self.path is None:
+        if action not in ("probe","boot_linux","net_check") and self.path is None:
             return
+        tftp_cfg=None
+        needs_tftp=(action=="net_check") or (action in ("upload","deploy") and self.transport.get()=="tftp")
+        if needs_tftp:
+            ip=self.serverip.get().strip()
+            if not is_valid_ipv4(ip):
+                messagebox.showerror("Сеть / TFTP","Укажите корректный IPv4-адрес ПК во вкладке «Сеть / TFTP».")
+                self.nb.select(1)
+                return
+            try:
+                pnum=int(self.tftp_port.get().strip() or TFTP_DEFAULT_PORT)
+                if not 1 <= pnum <= 65535:
+                    raise ValueError
+            except ValueError:
+                messagebox.showerror("Сеть / TFTP","Некорректный номер UDP-порта TFTP.")
+                self.nb.select(1)
+                return
+            tftp_cfg=self.current_tftp_cfg()
         text="Плата находится на приглашении zynq-uboot> и не выполняет передачу?"
-        if action=="program":
+        if action=="net_check":
+            text+=f"\n\nБудет проверена активная PL (DONE=1), настроен IP и выполнен ping {tftp_cfg['serverip']} (без записи NAND)."
+        elif action=="upload" and needs_tftp:
+            text+=f"\n\nЗагрузка {self.path.name} в DDR через TFTP ({tftp_cfg['serverip']}:{tftp_cfg['port']}) и проверка CRC32. PL не изменится."
+        elif action=="program":
             text+="\n\nИзменится конфигурация PL. CRC выбранного .bit в DDR будет проверена повторно. Продолжить?"
         elif action=="boot_linux":
             text+="\n\nБудет проверен PCFG_DONE=1, считаны ядро и DTB из NAND (без загрузки заводского bitstream) и выполнен bootm. Загрузчик не пишет NAND; Linux монтирует rootfs в режиме rw. Продолжить?"
         elif action=="deploy":
-            text+=f"\n\nПолный цикл для {self.path.name}:\n1) Загрузка .bit в DDR и проверка CRC32\n2) Программирование FPGA (PCAP, DONE=1)\n3) Запуск штатной Linux из NAND без перезаписи PL\n\nЗагрузчик не пишет NAND; Linux монтирует rootfs в режиме rw. Продолжить?"
+            via=f"TFTP ({tftp_cfg['serverip']})" if needs_tftp else "UART Kermit"
+            text+=f"\n\nПолный цикл для {self.path.name} через {via}:\n1) Загрузка .bit в DDR и проверка CRC32\n2) Программирование FPGA (PCAP, DONE=1)\n3) Запуск штатной Linux из NAND без перезаписи PL\n\nЗагрузчик не пишет NAND; Linux монтирует rootfs в режиме rw. Продолжить?"
         if not messagebox.askyesno("Подтверждение U-Boot",text):
             return
         self.progress.set(0)
         self.progress_text.set("Выполняется: "+action)
         self.state.set("Выполняется: "+action)
-        self.action(action,*(() if action in ("probe","boot_linux") else (self.path,)))
+        if action in ("probe","boot_linux"):
+            self.action(action)
+        elif action=="net_check":
+            self.action(action,tftp_cfg)
+        elif action in ("upload","deploy"):
+            self.action(action,self.path,tftp_cfg)
+        else:
+            self.action(action,self.path)
 
     def choose(self):
         initial=resolve_initial_dir(self.path,self.launch_dir)
@@ -359,9 +516,9 @@ class App:
             self.action("send",b"\r")
 
     def cancel(self):
-        if self.busy=="upload" or (self.busy=="deploy" and self.phase in (None,"upload")):
+        if self.busy in ("upload","net_check") or (self.busy=="deploy" and self.phase in (None,"upload","upload_tftp")):
             self.session.cancel.set()
-            self.progress_text.set("Остановка после текущего пакета…")
+            self.progress_text.set("Остановка передачи…")
             self.cancel_btn.configure(state="disabled")
 
     def sync(self):
@@ -379,12 +536,21 @@ class App:
         enable(self.choose_btn,idle)
         enable(self.copy_local_btn,idle and self.valid_bit and self.path is not None and not is_in_local_bit_dirs(self.path,self.launch_dir))
         enable(self.test_btn,idle)
+        enable(self.rb_tftp,idle)
+        enable(self.rb_uart,idle)
+        enable(self.builtin_chk,idle)
+        enable(self.ip_box,idle)
+        enable(self.refresh_ip_btn,idle)
+        enable(self.tftp_port_entry,idle and not self.tftp_builtin.get())
+        enable(self.dhcp_chk,idle)
+        enable(self.board_ip_entry,idle and not self.tftp_dhcp.get())
+        enable(self.net_check_btn,idle and self.connected)
         enable(self.upload_btn,idle and self.connected and self.path is not None)
         enable(self.verify_btn,idle and self.connected and self.path is not None)
         enable(self.program_btn,idle and self.connected and self.valid_bit)
         enable(self.deploy_btn,idle and self.connected and self.valid_bit)
         enable(self.boot_btn,idle and self.connected)
-        can_cancel=(self.busy=="upload" or (self.busy=="deploy" and self.phase in (None,"upload")))
+        can_cancel=(self.busy in ("upload","net_check") or (self.busy=="deploy" and self.phase in (None,"upload","upload_tftp")))
         enable(self.cancel_btn,can_cancel and not self.session.cancel.is_set())
 
     def append(self,s):
@@ -421,8 +587,8 @@ class App:
                     self.append("\n[Ошибка] "+value+"\n")
                 elif kind=="progress":
                     n,total,t=value
-                    self.progress.set(100*n/total)
-                    self.progress_text.set(f"{n:,} / {total:,} байт · {100*n/total:.1f}%\n{t:.1f} с · {n/max(t,.001)/1024:.1f} КиБ/с")
+                    self.progress.set(100*n/max(total,1))
+                    self.progress_text.set(f"{n:,} / {total:,} байт · {100*n/max(total,1):.1f}%\n{t:.1f} с · {n/max(t,.001)/1024:.1f} КиБ/с")
                 elif kind=="result":
                     self.state.set(value)
                     self.progress_text.set(value)

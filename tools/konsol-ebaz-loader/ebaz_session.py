@@ -128,6 +128,85 @@ def copy_bit_to_dir(src_path, target_dir, overwrite=False):
     return dst, "copied", dst_crc
 
 
+class TerminalFilter:
+    """Strip VT100/ANSI escape sequences for display/prompt detection and detect ESC[6n (resize)."""
+
+    def __init__(self):
+        self.pending = bytearray()
+
+    def reset(self):
+        self.pending.clear()
+
+    def feed(self, chunk):
+        data = bytes(self.pending) + chunk
+        self.pending.clear()
+        out = bytearray()
+        cpr_queries = 0
+        i = 0
+        n = len(data)
+        while i < n:
+            b = data[i]
+            if b != 0x1B:
+                out.append(b)
+                i += 1
+                continue
+            if i + 1 >= n:
+                self.pending.extend(data[i:])
+                break
+            nxt = data[i + 1]
+            # CSI: ESC [ params intermediate final (0x40..0x7E)
+            if nxt == ord("["):
+                j = i + 2
+                while j < n and not (0x40 <= data[j] <= 0x7E):
+                    if j - i > 32:
+                        break
+                    j += 1
+                if j >= n:
+                    if n - i <= 32:
+                        self.pending.extend(data[i:])
+                        break
+                    # Malformed overly long sequence: drop ESC and continue
+                    i += 1
+                    continue
+                if j - i > 32:
+                    i += 1
+                    continue
+                seq = data[i : j + 1]
+                if seq == b"\x1b[6n":
+                    cpr_queries += 1
+                i = j + 1
+                continue
+            # OSC: ESC ] ... (BEL or ST)
+            if nxt == ord("]"):
+                j = i + 2
+                found_end = False
+                while j < n and j - i <= 128:
+                    if data[j] == 0x07:
+                        j += 1
+                        found_end = True
+                        break
+                    if data[j] == 0x1B and j + 1 < n and data[j + 1] == ord("\\"):
+                        j += 2
+                        found_end = True
+                        break
+                    j += 1
+                if not found_end:
+                    if n - i <= 128:
+                        self.pending.extend(data[i:])
+                        break
+                    i += 1
+                    continue
+                i = j
+                continue
+            # 2-byte VT100 sequences (e.g. ESC 7 save cursor, ESC 8 restore cursor, ESC =, ESC >)
+            if nxt in b"78DEHM=>c":
+                i += 2
+                continue
+            # Unknown ESC sequence: skip ESC only to preserve printable text
+            i += 1
+        return bytes(out), cpr_queries
+
+
 class AutoBootDetector:
     """Recognize the exact EBAZ prompt across fragmented idle UART reads."""
     PATTERN = re.compile(rb"(?:^|[\r\n])(?:U-Boot [0-9]|Hit 'd' to stop autoboot)")
@@ -189,12 +268,20 @@ class Session:
         self.events = Queue()
         self.cancel = Event()
         self.auto_break = Event()
+        self.auto_resize = Event()
+        self.term_rows = 30
+        self.term_cols = 100
+        self.term_filter = TerminalFilter()
         self.detector = AutoBootDetector()
         self.port = None
         self.prompt = PromptDetector()
         self.mode = "unknown"
         self.thread = Thread(target=self._run, daemon=True)
         self.thread.start()
+
+    def set_terminal_size(self, rows, cols):
+        self.term_rows = max(10, min(200, int(rows)))
+        self.term_cols = max(40, min(300, int(cols)))
 
     def emit(self, kind, value=None):
         self.events.put((kind, value))
@@ -212,22 +299,30 @@ class Session:
 
     def _invalidate_prompt(self):
         self.prompt = PromptDetector()
+        self.term_filter.reset()
         self._set_mode("unknown")
 
     def _idle_read(self):
         n = self.port.in_waiting
         if n:
             chunk = self.port.read(min(n, 4096))
-            mode = self.prompt.feed(chunk)
-            if mode is not None:
-                self._set_mode(mode)
+            clean, cpr_count = self.term_filter.feed(chunk)
+            if clean:
+                mode = self.prompt.feed(clean)
+                if mode is not None:
+                    self._set_mode(mode)
+                self.emit("raw", clean)
             detected = self.detector.feed(chunk)
-            self.emit("raw", chunk)
             if detected and self.auto_break.is_set():
                 self._invalidate_prompt()
                 self.port.write(b"d")
                 self.port.flush()
                 self._output("\n[AUTOBOOT] marker detected; sent d (once). Waiting for U-Boot prompt.")
+            elif cpr_count and self.auto_resize.is_set():
+                reply = f"\x1b[{self.term_rows};{self.term_cols}R".encode("ascii")
+                for _ in range(cpr_count):
+                    self.port.write(reply)
+                self.port.flush()
 
     def _restart(self, expected):
         # Consume bytes already waiting before trusting the last prompt.
@@ -296,7 +391,7 @@ class Session:
                         self.detector.manual_break()
                     self.port.write(args[0])
                     self.port.flush()
-                elif action in ("probe", "upload", "program", "verify", "boot_linux", "deploy"):
+                elif action in ("probe", "upload", "program", "verify", "boot_linux", "deploy", "net_check"):
                     self.detector.tail = b""
                     self._invalidate_prompt()
                     leaves_uboot = self._operation(action, *args)
@@ -314,11 +409,45 @@ class Session:
             finally:
                 self.emit("done", action)
 
+    def _transfer_to_ddr(self, board, path, data, tftp_cfg=None):
+        use_tftp = bool(tftp_cfg and tftp_cfg.get("transport") == "tftp")
+        self.emit("phase", "upload_tftp" if use_tftp else "upload")
+        begin = time.monotonic()
+        last = -1
+        def progress(n, total):
+            nonlocal last
+            percent = n * 100 // max(total, 1)
+            if last != percent or n == total:
+                last = percent
+                self.emit("progress", (n, total, time.monotonic() - begin))
+        if self.cancel.is_set():
+            raise LoaderError("Transfer cancelled before upload")
+        if use_tftp:
+            return board.upload_tftp(
+                data,
+                Path(path).name,
+                tftp_cfg.get("serverip", ""),
+                port=int(tftp_cfg.get("port", 69)),
+                builtin_server=bool(tftp_cfg.get("builtin", True)),
+                use_dhcp=bool(tftp_cfg.get("use_dhcp", True)),
+                board_ip=tftp_cfg.get("board_ip", ""),
+                progress=progress,
+                cancelled=self.cancel.is_set,
+            )
+        return board.upload(data, progress, cancelled=self.cancel.is_set)
+
     def _operation(self, action, *args):
         board = Board(self.port, self._output)
         data = None
-        if action not in ("probe", "boot_linux"):
-            path, = args
+        path = None
+        tftp_cfg = None
+        if action == "net_check":
+            tftp_cfg, = args
+        elif action not in ("probe", "boot_linux"):
+            if len(args) == 1:
+                path, = args
+            else:
+                path, tftp_cfg = args
             data = read_image(path)
             if action in ("program", "deploy"):
                 if Path(path).suffix.lower() != ".bit":
@@ -326,28 +455,28 @@ class Session:
                 inspect_bit(data)
             self._output(f"LOCAL size={len(data)} CRC32={binascii.crc32(data)&0xffffffff:08x}")
         # Never send an empty command, which would repeat the last U-Boot command.
-        if action in ("upload", "deploy") and self.cancel.is_set():
-            raise LoaderError("Transfer cancelled before upload")
+        if action in ("upload", "deploy", "net_check") and self.cancel.is_set():
+            raise LoaderError("Transfer cancelled before start")
         board.probe()
         if action == "probe":
             self._output("UBOOT_PROBE_PASS")
             self.emit("result", "U-Boot подтверждён")
             return False
+        elif action == "net_check":
+            self.emit("phase", "net_check")
+            ip = board.check_network(
+                tftp_cfg.get("serverip", ""),
+                use_dhcp=bool(tftp_cfg.get("use_dhcp", True)),
+                board_ip=tftp_cfg.get("board_ip", ""),
+                cancelled=self.cancel.is_set,
+            )
+            self.emit("result", f"Сеть U-Boot PASS (ПК {ip} доступен)")
+            return False
         elif action == "upload":
-            self.emit("phase", "upload")
-            begin = time.monotonic()
-            last = -1
-            def progress(n, total):
-                nonlocal last
-                percent = n*100//total
-                if last != percent or n == total:
-                    last = percent
-                    self.emit("progress", (n, total, time.monotonic()-begin))
-            if self.cancel.is_set():
-                raise LoaderError("Transfer cancelled before loadb")
-            crc = board.upload(data, progress, cancelled=self.cancel.is_set)
+            crc = self._transfer_to_ddr(board, path, data, tftp_cfg)
             self._output(f"DDR_CRC_PASS address=0x{ADDRESS:08x} size={len(data)} CRC32={crc:08x}")
-            self.emit("result", "DDR CRC PASS — PL не изменена")
+            via = "TFTP" if (tftp_cfg and tftp_cfg.get("transport") == "tftp") else "UART"
+            self.emit("result", f"DDR CRC PASS ({via}) — PL не изменена")
             return False
         elif action == "verify":
             crc = board.verify_ddr(data)
@@ -365,18 +494,7 @@ class Session:
             self.emit("result", "Linux запускается с текущей PL — ждём login:")
             return True
         elif action == "deploy":
-            self.emit("phase", "upload")
-            begin = time.monotonic()
-            last = -1
-            def progress(n, total):
-                nonlocal last
-                percent = n*100//total
-                if last != percent or n == total:
-                    last = percent
-                    self.emit("progress", (n, total, time.monotonic()-begin))
-            if self.cancel.is_set():
-                raise LoaderError("Transfer cancelled before loadb")
-            crc = board.upload(data, progress, cancelled=self.cancel.is_set)
+            crc = self._transfer_to_ddr(board, path, data, tftp_cfg)
             self._output(f"DDR_CRC_PASS address=0x{ADDRESS:08x} size={len(data)} CRC32={crc:08x}")
             if self.cancel.is_set():
                 raise LoaderError("Cancelled after DDR upload; PL not changed")

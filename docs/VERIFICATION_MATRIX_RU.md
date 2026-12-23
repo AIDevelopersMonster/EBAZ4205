@@ -76,6 +76,20 @@
 
 [Публичный протокол EBAZ-28.3D](../evidence/public/EBAZ-28.3D_KONSOL_V024_AUTO_LINUX_2026-12-23.md) · [Лаборатория воспроизведения](EBAZ-28.3D_KONSOL_AUTO_LINUX_BOOT_RU.md) · [KonSol v0.2.4](../tools/konsol-ebaz-loader/README_RU.md). Не изменяет статус открытых вопросов (собственный DTB, драйвер AXI GPIO, `macb 25 MHz`, TFTP/SSH, cold boot).
 
+## Быстрая загрузка по TFTP и фикс VT100 `resize`: EBAZ-28.3E / KonSol EBAZ Loader v0.3.0 (23.12.2026)
+
+| Проверка | Статус | Доказательство и ограничение |
+|---|---|---|
+| Автоперехват `autoboot` (`d`) и проверка сети U-Boot (GUI) | **PASS** | `0xf800700c = 0x5802100f` (`DONE=1`), `dhcp` `1842 ms`, `setenv serverip` после `dhcp`, `UBOOT_NET_PASS` |
+| Встроенный read-only TFTP (`blksize=1468`) → DDR → CRC32 | **PASS — один сеанс** | `2 083 878` B, `367.2 KiB/s` (~5,5 с, один повтор `* T`), `CRC32=F43B51FE` |
+| Полный цикл `TFTP → PCAP → NAND Linux boot` (GUI) | **PASS — один сеанс** | `DONE=1` (`0x50021004`), `nand read` OK, `bootm` без `nandboot` |
+| Фикс VT100 `resize` (`TerminalFilter` + автоответ `ESC [6n`) | **PASS** | Чистое приглашение `root@zedboard-zynq7:~#`, `0` байт `ESC` в журнале |
+| Linux Ethernet 100/Full + внешний ICMP + `LED6` (`1`/`2`/`3`/`0`/`3`) | **PASS — MMIO + оператор** | `ping -c 3 8.8.8.8` (3/3, `42.020–42.294 ms`); `devmem 0x41200000` подтверждён оператором |
+| Offline модульные тесты `KonSol v0.3.0` | **PASS** | 62/62 тестов (`tools/konsol-ebaz-loader/TEST_RESULTS.txt`) |
+| CLI `--transport tftp`, внешний TFTP, cold-start отказ `DONE=0` | **PENDING** | Проверены offline в `tests/test_tftp_and_resize.py`; физический прогон отдельно |
+
+[Публичный протокол EBAZ-28.3E](../evidence/public/EBAZ-28.3E_KONSOL_V030_TFTP_RESIZE_2026-12-23.md) · [Лаборатория воспроизведения](EBAZ-28.3E_KONSOL_TFTP_RESIZE_RU.md) · [KonSol v0.3.0](../tools/konsol-ebaz-loader/README_RU.md) · [Видео](https://youtu.be/bm7uBsmYzo0). Прежние открытые вопросы (`macb 25 MHz`, собственный DTB/драйвер `AXI GPIO`, SSH-процесс, независимый cold boot) не изменены.
+
 ## Что известно по схеме, но ещё не проверено как функция
 
 | Узел | Статус | Предел достоверности |

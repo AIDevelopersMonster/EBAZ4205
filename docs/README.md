@@ -17,6 +17,7 @@
 | Как получить STA и аппаратный PASS на штатных 125 MHz? | [EBAZ-28.2R — FACTORY_125](EBAZ-28.2R_FACTORY125_UART_PCAP_AXI_GPIO_RU.md) — 19.12.2026, RTL/STA/PCAP/AXI GPIO |
 | Как загрузить собственную PL без JTAG? | [EBAZ-28.2H — UART → DDR → PCAP → AXI GPIO](EBAZ-28.2H_UART_DDR_PCAP_AXI_GPIO_RU.md) — аппаратный PASS 18.12.2026; bitstream, Kermit, CRC, PCAP, GPIO, ограничения |
 | Как автоматически загрузить свою PL и сразу запустить Linux? | [EBAZ-28.3D — KonSol v0.2.4: `.bit → FPGA → Linux`](EBAZ-28.3D_KONSOL_AUTO_LINUX_BOOT_RU.md) — аппаратный PASS 23.12.2026; один клик в GUI/CLI без ручных команд U-Boot |
+| Как загружать `.bit` за секунды по TFTP (Ethernet) без мусора `resize`? | [EBAZ-28.3E — KonSol v0.3.0: TFTP + фикс VT100 `resize`](EBAZ-28.3E_KONSOL_TFTP_RESIZE_RU.md) — аппаратный PASS 23.12.2026 (~5,5 с, `367.2 KiB/s`, UART как резерв) |
 | Как развивать исходники и документацию? | [CONTRIBUTING](../CONTRIBUTING.md) |
 | Чем отличаются платы и прошивки других авторов? | [Атлас сторонних проектов](EBAZ-21_COMMUNITY_PROJECTS_REVIEW_RU.md) |
 

@@ -1,4 +1,4 @@
-# KonSol EBAZ Loader v0.2.5
+# KonSol EBAZ Loader v0.3.0
 
 [Русская документация и пошаговый практикум](README_RU.md) · [KonSol EBAZ Loader video demonstration](https://youtu.be/Vnt-NxRe01s) · [EBAZ4205 video index (RU/EN)](../../VIDEO_INDEX.md)
 
@@ -96,3 +96,28 @@ stock `nandboot` (which would reload the factory bitstream):
 - CLI bare filenames also resolve against `./bit/` if not found in cwd.
 - `.gitignore` already ignores `*.bit` and `EBAZ_*.txt`.
 - Offline test suite expanded to 48 tests (`TEST_RESULTS.txt`).
+
+## v0.3.0 — Fast TFTP (Ethernet) DDR transport & VT100 `resize` fix
+
+- Added a two-tab left panel in GUI (**Загрузка** + **Сеть / TFTP**) and a
+  DDR transport selector (`TFTP` fast path vs `UART Kermit` reserve/diagnostic).
+- Built-in zero-dependency read-only single-file TFTP server (`ebaz_tftp.py`,
+  RFC 1350 + `blksize`/1468 + `tsize`), plus external TFTP server support.
+- Checks `PCFG_DONE=1` before Ethernet operations, sets `serverip` after
+  `dhcp` (RAM-only, no `saveenv`), verifies `Bytes transferred`, `echo $?`,
+  and independent DDR `crc32`.
+- Added `TerminalFilter` and automatic VT100 `ESC[6n` (`resize`) response
+  with live terminal dimensions so Linux login has no escape-code artifacts
+  or pause, and `root@zedboard-zynq7:~#` is detected immediately.
+- CLI `upload` supports `--transport tftp`, `--serverip`, `--external-tftp`,
+  `--no-dhcp`, and `--ipaddr`.
+- Offline test suite expanded to 62 tests (`TEST_RESULTS.txt`).
+- **Hardware verified on Dec 23, 2026 (BOARD PASS, GUI, one board / one session):**
+  auto-break into U-Boot, `UBOOT_NET_PASS` (`dhcp` 1842 ms, `serverip` set after `dhcp`),
+  built-in read-only TFTP upload of `ETH125` `.bit` (2,083,878 B, `blksize=1468`,
+  `367.2 KiB/s`, ~5.5 s, CRC32 `F43B51FE`), PCAP (`exit 0`, `PCFG_DONE=1`), automated
+  NAND Linux boot skipping factory PL, clean `root` login with VT100 `resize` auto-reply,
+  `ping -c 3 8.8.8.8` (3/3, 0% loss), and `AXI GPIO 0x41200000` LED6 (`1`, `2`, `3`, `0`, `3`).
+  CLI `--transport tftp` remains offline-tested / HW `PENDING`. See
+  [EBAZ-28.3E evidence](../../evidence/public/EBAZ-28.3E_KONSOL_V030_TFTP_RESIZE_2026-12-23.md)
+  and [reproducibility guide (RU)](../../docs/EBAZ-28.3E_KONSOL_TFTP_RESIZE_RU.md).

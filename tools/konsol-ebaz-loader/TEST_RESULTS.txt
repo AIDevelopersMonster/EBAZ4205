@@ -40,6 +40,20 @@ test_refuse_changed_mode (test_reboot.RebootTests) ... ok
 test_refuse_login (test_reboot.RebootTests) ... ok
 test_refuse_unknown (test_reboot.RebootTests) ... ok
 test_uboot_restart_and_auto (test_reboot.RebootTests) ... ok
+test_check_network_happy_and_ping_fail (test_tftp_and_resize.BoardAndSessionTftpTests) ... ok
+test_cli_tftp_upload_program_boot_linux (test_tftp_and_resize.BoardAndSessionTftpTests) ... ok
+test_session_deploy_over_tftp_with_mocked_builtin_server (test_tftp_and_resize.BoardAndSessionTftpTests) ... ok
+test_tftp_aborts_on_size_mismatch_or_crc_mismatch (test_tftp_and_resize.BoardAndSessionTftpTests) ... ok
+test_tftp_refuses_when_pl_not_configured (test_tftp_and_resize.BoardAndSessionTftpTests) ... ok
+test_tftp_sets_serverip_after_dhcp_and_verifies_crc (test_tftp_and_resize.BoardAndSessionTftpTests) ... ok
+test_classic_512b_exact_multiple_and_progress (test_tftp_and_resize.MiniTftpServerTests) ... ok
+test_helpers_validation (test_tftp_and_resize.MiniTftpServerTests) ... ok
+test_oack_blksize_1468_tsize_and_retransmit_on_drop (test_tftp_and_resize.MiniTftpServerTests) ... ok
+test_rejects_wrq_and_unknown_or_traversal_filenames (test_tftp_and_resize.MiniTftpServerTests) ... ok
+test_session_auto_resize_disabled_sends_nothing (test_tftp_and_resize.Vt100ResizeTests) ... ok
+test_session_auto_resize_replies_and_detects_root_prompt (test_tftp_and_resize.Vt100ResizeTests) ... ok
+test_terminal_filter_at_every_fragment_offset (test_tftp_and_resize.Vt100ResizeTests) ... ok
+test_terminal_filter_strips_restore_cursor_and_colors (test_tftp_and_resize.Vt100ResizeTests) ... ok
 test_cancel_before_packet (test_v02.Version2) ... ok
 test_program_no_retransmit (test_v02.Version2) ... ok
 test_program_rechecks_crc (test_v02.Version2) ... ok
@@ -48,6 +62,6 @@ test_session_full_workflow (test_v02.Version2) ... ok
 test_stale_prompt_and_crc (test_v02.Version2) ... ok
 
 ----------------------------------------------------------------------
-Ran 48 tests in 1.265s
+Ran 62 tests in 2.349s
 
 OK

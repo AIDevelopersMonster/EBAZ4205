@@ -15,3 +15,5 @@
 - [EBAZ-28.3C, 20.12.2026 — ETH125, Ethernet, Linux, AXI GPIO LED6](EBAZ-28.3C_ETH125_LINUX_AXI_GPIO_2026-12-20.md): выдержки UART, результаты ICMP и MMIO, наблюдение оператора.
 
 - [EBAZ-28.3D, 23.12.2026 — KonSol v0.2.4: автоматическая загрузка `.bit → FPGA → Linux`](EBAZ-28.3D_KONSOL_V024_AUTO_LINUX_2026-12-23.md): полный автоматический цикл без ручных команд U-Boot, подтверждение сети ICMP и AXI GPIO LED6 под Linux; [лаборатория воспроизведения](../../docs/EBAZ-28.3D_KONSOL_AUTO_LINUX_BOOT_RU.md).
+
+- [EBAZ-28.3E, 23.12.2026 — KonSol v0.3.0: быстрая TFTP-загрузка `.bit → FPGA → Linux` и фикс VT100 `resize`](EBAZ-28.3E_KONSOL_V030_TFTP_RESIZE_2026-12-23.md): встроенный read-only TFTP-сервер (~5,5 с, `367.2 KiB/s`), чистый вход `root` без `ESC [6n`, внешний ICMP и `AXI GPIO LED6` (`1`/`2`/`3`/`0`/`3`); [лаборатория воспроизведения](../../docs/EBAZ-28.3E_KONSOL_TFTP_RESIZE_RU.md).

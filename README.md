@@ -56,6 +56,8 @@
 
 **23.12.2026 — KonSol EBAZ Loader v0.2.4 (EBAZ-28.3D):** автоматизирован полный цикл `.bit → DDR → PCAP → запуск штатной Linux` без ручных команд U-Boot и без перезаписи заводской NAND; подтверждены сеть (`8.8.8.8`, 3/3) и `AXI GPIO LED6`. [Протокол](evidence/public/EBAZ-28.3D_KONSOL_V024_AUTO_LINUX_2026-12-23.md) · [Пошаговая лаборатория](docs/EBAZ-28.3D_KONSOL_AUTO_LINUX_BOOT_RU.md) · [KonSol v0.2.4](tools/konsol-ebaz-loader/README_RU.md).
 
+**23.12.2026 — KonSol EBAZ Loader v0.3.0 (EBAZ-28.3E):** встроенный read-only TFTP-сервер (`367.2 KiB/s`, ~5,5 с на `.bit`), резервный канал UART Kermit, фикс VT100 `resize` (чистый вход `root`), подтверждены `ping 8.8.8.8` (3/3) и `AXI GPIO LED6` (`1`/`2`/`3`/`0`/`3`). [Протокол](evidence/public/EBAZ-28.3E_KONSOL_V030_TFTP_RESIZE_2026-12-23.md) · [Лаборатория](docs/EBAZ-28.3E_KONSOL_TFTP_RESIZE_RU.md) · [KonSol v0.3.0](tools/konsol-ebaz-loader/README_RU.md) · [Видео](https://youtu.be/bm7uBsmYzo0).
+
 ## Практическая лаборатория № 1 — SD-карта и две кнопки
 
 На нашей подготовленной Linux карта автоматически смонтирована в `/run/media/mmcblk0p1`. Копируем на неё содержимое [sdcard](sdcard/README.md), затем запускаем:

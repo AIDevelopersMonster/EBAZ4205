@@ -1,4 +1,4 @@
-# KonSol EBAZ Loader v0.2.5 — GUI + CLI
+# KonSol EBAZ Loader v0.3.0 — GUI + CLI
 
 [Видео демонстрации KonSol EBAZ Loader](https://youtu.be/Vnt-NxRe01s) · [Видеолетопись EBAZ4205](../../VIDEO_INDEX.md)
 
@@ -211,3 +211,23 @@ Linux 4.6.0-xilinx без заводской PL, внешний ICMP (`ping -c 3
 - **CLI:** при передаче короткого имени файла (например, `eth125.bit`) сначала проверяется текущий каталог, затем подпапка `bit/`.
 - **Безопасность Git:** маска `*.bit` и `EBAZ_*.txt` уже добавлены в `.gitignore`, поэтому готовые `.bit`-файлы и журналы можно хранить прямо в рабочей папке лоадера без риска случайно закоммитить их в GitHub.
 - Проверено offline: 48 модульных тестов (включая `tests/test_local_bits.py`). Аппаратная проверка GUI v0.2.5 выполняется отдельно (базовый маршрут загрузки `v0.2.4` подтверждён 23.12.2026).
+
+## Дополнение v0.3.0 — быстрая загрузка по TFTP (Ethernet) и фикс VT100 `resize`
+
+- **Две вкладки левой панели GUI:**
+  - **«Загрузка»** — выбор локального `.bit`, переключатель канала передачи в DDR (`TFTP (быстрый)` / `UART Kermit (резерв)`), кнопки загрузки, проверки CRC32, PCAP и запуска Linux из NAND (`Загрузить .bit → FPGA → Linux`).
+  - **«Сеть / TFTP»** — выбор встроенного read-only TFTP-сервера KonSol или внешнего сервера (`Tftpd32`/`Tftpd64`), выбор локального IPv4 ПК (`serverip`), DHCP или статического `ipaddr` платы, а также кнопка диагностики **«Проверить сеть в U-Boot (DHCP + ping ПК)»**.
+- **Встроенный read-only TFTP-сервер (`ebaz_tftp.py`):** без сторонних зависимостей (Python stdlib), RFC 1350 + опции RFC 2347/2348/2349 (`blksize` до 1468 байт, `tsize`), отдаёт в память только один выбранный файл, отклоняет `WRQ` и попытки обхода каталогов, отображает прогресс в GUI.
+- **Безопасность TFTP на EBAZ4205:**
+  - Перед сетевыми командами проверяется `PCFG_DONE` (`0xf800700c` бит 2 = `1`): поскольку Ethernet на EBAZ4205 проходит через FPGA (EMIO), при холодном старте (`DONE=0`) загрузчик сразу останавливается с подсказкой использовать резервный канал `UART Kermit`.
+  - Команда `setenv serverip <IP>` всегда выполняется **после** `dhcp`, чтобы роутер не подменял `serverip`; настройки живут только в RAM U-Boot (`saveenv` и записи NAND не вызываются).
+  - После `tftpboot 0x00100000 <файл>` проверяются `echo $? == 0`, точный `Bytes transferred` и независимый `crc32` в DDR.
+- **Фикс VT100 `resize` (`TerminalFilter`):**
+  - При входе в Linux (`root`) BusyBox `resize` отправляет `ESC 7 ESC [r ESC [999;999H ESC [6n`.
+  - Включённый по умолчанию флажок **«Авто-ответ resize (VT100)»** очищает escape-последовательности перед выводом в терминал и мгновенно отвечает `ESC [<rows>;<cols>R` по размеру окна — исчезает мусор в строке и пауза при логине, а `PromptDetector` сразу распознаёт `root@zedboard-zynq7:~#`.
+- **CLI TFTP:**
+  ```powershell
+  py -3 ebaz_loader.py upload --port COM4 --at-uboot --transport tftp --serverip <IP_ВАШЕГО_ПК> --program --boot-linux --wait-login ".\bit\ebaz28_eth125_mii_TEST.bit"
+  ```
+- Проверено offline: **62 модульных теста** (см. `TEST_RESULTS.txt`, включая реальный loopback UDP-тест встроенного TFTP-сервера, проверки протокола U-Boot и фрагментированный тест VT100 `resize`).
+- **Аппаратное испытание на физическом стенде EBAZ4205 — 23.12.2026 (BOARD PASS, GUI, один экземпляр / один сеанс):** автоперехват `autoboot` (`d`), `UBOOT_NET_PASS` (`dhcp` 1842 мс, `setenv serverip` после `dhcp`), встроенный TFTP (`ebaz28_eth125_mii_TEST.bit`, 2 083 878 байт, `blksize=1468`, `367.2 KiB/s`, ~5,5 с, CRC32 `F43B51FE`), PCAP (`exit 0`, `PCFG_DONE=1`), автозапуск штатной Linux 4.6.0-xilinx без заводской PL, чистый вход `root` без мусора VT100 `resize`, `ping -c 3 8.8.8.8` (3/3, 0% потерь) и `AXI GPIO 0x41200000` (`LED6`: `1`, `2`, `3`, `0`, `3`, подтверждено оператором). Режим CLI `--transport tftp` отдельно на железе пока `PENDING`. См. [протокол EBAZ-28.3E](../../evidence/public/EBAZ-28.3E_KONSOL_V030_TFTP_RESIZE_2026-12-23.md) и [лабораторию воспроизведения](../../docs/EBAZ-28.3E_KONSOL_TFTP_RESIZE_RU.md).
