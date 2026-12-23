@@ -4,13 +4,19 @@
 
 **[Видеолетопись проекта / Video index](VIDEO_INDEX.md)** — хронология опубликованных видеоматериалов с прямыми ссылками и привязкой к техническим документам. При новых публикациях обновлять этот индекс; видео не заменяют журналы испытаний.
 
-## Актуальная контрольная точка 23.12.2026 — EBAZ-28.3E KonSol v0.3.0 TFTP + VT100 `resize` PASS
+## Актуальная контрольная точка 23.12.2026 — EBAZ-28.3F аудит `U-Boot 2015.07` + SSH/SCP (`MobaXterm`) под `ETH125` PASS
+
+Выполнен полный read-only аудит `U-Boot 2015.07` (`bdinfo`, `coninfo`, `printenv`, `nand info/bad`, `mmc info`, `help`) и сверка карты разделов `mtd0–mtd8` (`128 MiB`, 5 bad blocks строго в `mtd8 nand-reserve`). Настроен повседневный вход по SSH (`MobaXterm v26.4`, существующий ключ `ecdsa-sha2-nistp256`, `Dropbear v2016.72` с `-s`): `Direct SSH` и `SSH-browser` работают, чтение и запись файлов подтверждены оператором (`md5sum` отдельно не фиксировался), `devmem 0x41200000 32` из SSH возвращает `0x00000003`. Статистика `ethtool -S` / `/proc/net/dev` / `softnet_stat` / `ptype` подтвердила 0 аппаратных ошибок MAC и `softnet dropped=0`. [Аппаратный протокол](evidence/public/EBAZ-28.3F_UBOOT_AUDIT_SSH_ETH125_2026-12-23.md) · [Справочник](docs/EBAZ-28.3F_UBOOT_AUDIT_SSH_RU.md).
+
+Следующие шаги: C-утилита `AXI GPIO` (`mmap`) с загрузкой через SSH/SCP, чистый Device Tree и минимальный Linux (Buildroot) с обкаткой по TFTP в RAM, [AXI GPIO — набортные LED / внешние устройства](docs/AXI_GPIO/LED/README.md), доводка MII timing (`ETH125`) и собственный `BOOT.BIN` на microSD, разбор предупреждений штатного DTB (`macb 25 MHz`, `rtc-pcf8563`, `42c00000.serial`).
+
+## Предыдущая контрольная точка 23.12.2026 — EBAZ-28.3E KonSol v0.3.0 TFTP + VT100 `resize` PASS
 
 `KonSol EBAZ Loader v0.3.0` (GUI) аппаратно подтверждён на стенде: встроенный read-only TFTP-сервер (`ebaz_tftp.py`, `blksize=1468`) передаёт `ebaz28_eth125_mii_TEST.bit` (`2 083 878` B, CRC32 `F43B51FE`) за ~5,5 с (`367.2 KiB/s`, `~33×` быстрее UART 115200), проверяет `PCFG_DONE=1` до сетевых команд и ставит `serverip` строго после `dhcp`. Полный цикл `TFTP → CRC32 → PCAP (0x50021004) → NAND Linux boot` без `nandboot`, чистый вход `root` без мусора VT100 `resize` (`0` байт `ESC`), `ping -c 3 8.8.8.8` (3/3, `42.020–42.294 ms`) и все состояния `AXI GPIO 0x41200000` (`LED6`: `1`, `2`, `3`, `0`, `3`) подтверждены. 62/62 offline тестов пройдены. [Аппаратный протокол](evidence/public/EBAZ-28.3E_KONSOL_V030_TFTP_RESIZE_2026-12-23.md) · [Лаборатория воспроизведения](docs/EBAZ-28.3E_KONSOL_TFTP_RESIZE_RU.md) · [KonSol v0.3.0](tools/konsol-ebaz-loader/README_RU.md) · [Видео](https://youtu.be/bm7uBsmYzo0).
 
 Следующие шаги: работа через SSH (`MobaXterm`), изучение и очистка U-Boot, [AXI GPIO — набортные LED, C, Device Tree/драйвер](docs/AXI_GPIO/LED/README.md), [внешние устройства](docs/AXI_GPIO/EXTERNAL/README.md), разбор предупреждений штатного DTB/rootfs (`macb 25 MHz`, `rtc-pcf8563`, `42c00000.serial`) и независимый cold boot.
 
-## Предыдущая контрольная точка 23.12.2026 — EBAZ-28.3D KonSol v0.2.4 Auto Deploy (`.bit → PCAP → NAND Linux`) PASS
+## Историческая контрольная точка 23.12.2026 — EBAZ-28.3D KonSol v0.2.4 Auto Deploy (`.bit → PCAP → NAND Linux`) PASS
 
 `KonSol EBAZ Loader v0.2.4` (GUI) аппаратно подтверждён на стенде: автоматический перехват `autoboot` (`d`) → передача `.bit` (`ebaz28_eth125_mii_TEST.bit`, 2 083 878 B, CRC32 `F43B51FE`) в DDR → проверка CRC32 → PCAP (`exit 0`, `PCFG_DONE=1`) → автоматический запуск штатной Linux из NAND без `nandboot` (`run nandroot`, `nand read` ядра/DTB, `bootm`) до `zedboard-zynq7 login:` без ручных команд U-Boot. Под загруженной Linux подтверждены `ping -c 3 8.8.8.8` (3/3, 0% потерь) и управление `LED6` через `AXI GPIO 0x41200000` (`0x00000003`, запись `0` и `3`, наблюдение оператора). 42/42 offline модульных теста пройдены. [Аппаратный протокол](evidence/public/EBAZ-28.3D_KONSOL_V024_AUTO_LINUX_2026-12-23.md) · [Лаборатория воспроизведения](docs/EBAZ-28.3D_KONSOL_AUTO_LINUX_BOOT_RU.md) · [KonSol v0.2.4](tools/konsol-ebaz-loader/README_RU.md).
 

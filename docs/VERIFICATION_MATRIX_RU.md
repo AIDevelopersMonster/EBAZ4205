@@ -90,6 +90,20 @@
 
 [Публичный протокол EBAZ-28.3E](../evidence/public/EBAZ-28.3E_KONSOL_V030_TFTP_RESIZE_2026-12-23.md) · [Лаборатория воспроизведения](EBAZ-28.3E_KONSOL_TFTP_RESIZE_RU.md) · [KonSol v0.3.0](../tools/konsol-ebaz-loader/README_RU.md) · [Видео](https://youtu.be/bm7uBsmYzo0). Прежние открытые вопросы (`macb 25 MHz`, собственный DTB/драйвер `AXI GPIO`, SSH-процесс, независимый cold boot) не изменены.
 
+## Аудит `U-Boot 2015.07` и рабочий цикл SSH/SCP под `ETH125`: EBAZ-28.3F (23.12.2026)
+
+| Проверка | Статус | Доказательство и ограничение |
+|---|---|---|
+| Read-only аудит `U-Boot 2015.07` (`bdinfo`, `coninfo`, `printenv`, `nand`, `mmc`, `help`) | **PASS** | `5314/131068` B default env, `SC16G` (4-bit, 50 MHz), 5 bad blocks в `mtd8` |
+| Сверка `/proc/mtd` (9 разделов, `128 MiB`) со сценариями U-Boot | **PASS** | `0x300000`/`0x800000`/`0x2220000`/`mtdblock6` точно совпадают |
+| SSH-вход по ключу `ecdsa-sha2-nistp256` (`Dropbear v2016.72`, `MobaXterm v26.4`) | **PASS** | `Direct SSH: ✓`, `SSH-browser: ✓`; `-s` (password off), `xauth` отсутствует |
+| Файловый обмен (чтение и запись через SSH-browser / SCP) | **PASS — оператор** | Подтверждено оператором в обе стороны; `md5sum` и путь в лог не сохранялись |
+| Чтение `AXI GPIO 0x41200000` из SSH-сессии | **PASS** | `devmem 0x41200000 32` → `0x00000003` |
+| Диагностика `eth0` (`ethtool -S`, `/proc/net/dev`, `softnet_stat`, `ptype`) | **PASS** | 0 аппаратных ошибок MAC, `softnet dropped=0`, `time_squeeze=0`; EtherType broadcast-шума не снимался |
+| C-утилита `AXI GPIO` (`mmap`), чистый DTB / Buildroot по TFTP в RAM, свой `BOOT.BIN` на SD | **PENDING** | Следующие этапы проекта |
+
+[Публичный протокол EBAZ-28.3F](../evidence/public/EBAZ-28.3F_UBOOT_AUDIT_SSH_ETH125_2026-12-23.md) · [Справочник и воспроизведение](EBAZ-28.3F_UBOOT_AUDIT_SSH_RU.md). Не изменяет статус открытых вопросов (`macb 25 MHz`, собственный DTB/драйвер `AXI GPIO`, CLI `--transport tftp` на железе, независимый cold boot).
+
 ## Что известно по схеме, но ещё не проверено как функция
 
 | Узел | Статус | Предел достоверности |

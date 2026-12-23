@@ -17,3 +17,5 @@
 - [EBAZ-28.3D, 23.12.2026 — KonSol v0.2.4: автоматическая загрузка `.bit → FPGA → Linux`](EBAZ-28.3D_KONSOL_V024_AUTO_LINUX_2026-12-23.md): полный автоматический цикл без ручных команд U-Boot, подтверждение сети ICMP и AXI GPIO LED6 под Linux; [лаборатория воспроизведения](../../docs/EBAZ-28.3D_KONSOL_AUTO_LINUX_BOOT_RU.md).
 
 - [EBAZ-28.3E, 23.12.2026 — KonSol v0.3.0: быстрая TFTP-загрузка `.bit → FPGA → Linux` и фикс VT100 `resize`](EBAZ-28.3E_KONSOL_V030_TFTP_RESIZE_2026-12-23.md): встроенный read-only TFTP-сервер (~5,5 с, `367.2 KiB/s`), чистый вход `root` без `ESC [6n`, внешний ICMP и `AXI GPIO LED6` (`1`/`2`/`3`/`0`/`3`); [лаборатория воспроизведения](../../docs/EBAZ-28.3E_KONSOL_TFTP_RESIZE_RU.md).
+
+- [EBAZ-28.3F, 23.12.2026 — аудит `U-Boot 2015.07`, карта NAND (`mtd0–mtd8`), диагностика `eth0` и SSH/SCP под `ETH125`](EBAZ-28.3F_UBOOT_AUDIT_SSH_ETH125_2026-12-23.md): полный обезличенный дамп `bdinfo`/`printenv`/`nand`/`mmc`/`help`, подтверждённый вход `MobaXterm` (`Dropbear v2016.72`), чтение/запись SSH-browser/SCP и разбор `ethtool -S` / `softnet_stat` / `ptype`; [справочник](../../docs/EBAZ-28.3F_UBOOT_AUDIT_SSH_RU.md).

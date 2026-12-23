@@ -58,6 +58,8 @@
 
 **23.12.2026 — KonSol EBAZ Loader v0.3.0 (EBAZ-28.3E):** встроенный read-only TFTP-сервер (`367.2 KiB/s`, ~5,5 с на `.bit`), резервный канал UART Kermit, фикс VT100 `resize` (чистый вход `root`), подтверждены `ping 8.8.8.8` (3/3) и `AXI GPIO LED6` (`1`/`2`/`3`/`0`/`3`). [Протокол](evidence/public/EBAZ-28.3E_KONSOL_V030_TFTP_RESIZE_2026-12-23.md) · [Лаборатория](docs/EBAZ-28.3E_KONSOL_TFTP_RESIZE_RU.md) · [KonSol v0.3.0](tools/konsol-ebaz-loader/README_RU.md) · [Видео](https://youtu.be/bm7uBsmYzo0).
 
+**23.12.2026 — Аудит `U-Boot 2015.07`, карта NAND и SSH/SCP под `ETH125` (EBAZ-28.3F):** снят полный read-only срез U-Boot и `mtd0–mtd8`, подтверждён вход `MobaXterm` (`Dropbear v2016.72`, `ecdsa-sha2-nistp256`), чтение/запись файлов (оператор), `AXI GPIO` из SSH (`0x00000003`) и нулевые аппаратные ошибки `ethtool -S` / `softnet_stat`. [Протокол](evidence/public/EBAZ-28.3F_UBOOT_AUDIT_SSH_ETH125_2026-12-23.md) · [Справочник](docs/EBAZ-28.3F_UBOOT_AUDIT_SSH_RU.md).
+
 ## Практическая лаборатория № 1 — SD-карта и две кнопки
 
 На нашей подготовленной Linux карта автоматически смонтирована в `/run/media/mmcblk0p1`. Копируем на неё содержимое [sdcard](sdcard/README.md), затем запускаем:
