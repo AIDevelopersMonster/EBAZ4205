@@ -1,4 +1,4 @@
-"""KonSol EBAZ Loader v0.4.0: DDR upload (UART Kermit + TFTP), PCAP, and NAND Linux boot."""
+"""KonSol EBAZ Loader v0.4.1: DDR upload (UART Kermit + TFTP), PCAP, and NAND Linux boot."""
 import argparse
 import binascii
 import re

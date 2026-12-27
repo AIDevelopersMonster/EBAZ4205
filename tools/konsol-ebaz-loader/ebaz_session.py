@@ -364,6 +364,7 @@ class Session:
         self.port.write(command)
         self.port.flush()
         self._output("[REBOOT] sent " + command.decode().strip() + "; waiting for boot.")
+        self.emit("milestone", {"kind":"reboot"})
         self.emit("result", "Перезапуск отправлен — ждём приглашение")
 
     def _close(self):
@@ -501,6 +502,7 @@ class Session:
             crc = self._transfer_to_ddr(board, path, data, tftp_cfg)
             self._output(f"DDR_CRC_PASS address=0x{ADDRESS:08x} size={len(data)} CRC32={crc:08x}")
             via = "TFTP" if (tftp_cfg and tftp_cfg.get("transport") == "tftp") else "UART"
+            self.emit("milestone", {"kind":"ddr_loaded","transport":via,"file":Path(path).name,"size":len(data),"crc32":f"{crc:08X}"})
             self.emit("result", f"DDR CRC PASS ({via}) — PL не изменена")
             return False
         elif action == "verify":
@@ -511,24 +513,30 @@ class Session:
         elif action == "program":
             self.emit("phase", "program")
             board.program(data)
+            self.emit("milestone", {"kind":"pcap_done","file":Path(path).name,"size":len(data),"crc32":f"{binascii.crc32(data)&0xffffffff:08X}"})
             self.emit("result", "PCAP PASS — DONE=1; функциональный тест отдельно")
             return False
         elif action == "boot_linux":
             self.emit("phase", "boot_linux")
             board.boot_linux()
+            self.emit("milestone", {"kind":"linux_boot_started"})
             self.emit("result", "Linux запускается с текущей PL — ждём login:")
             return True
         elif action == "deploy":
             crc = self._transfer_to_ddr(board, path, data, tftp_cfg)
             self._output(f"DDR_CRC_PASS address=0x{ADDRESS:08x} size={len(data)} CRC32={crc:08x}")
+            via = "TFTP" if (tftp_cfg and tftp_cfg.get("transport") == "tftp") else "UART"
+            self.emit("milestone", {"kind":"ddr_loaded","transport":via,"file":Path(path).name,"size":len(data),"crc32":f"{crc:08X}"})
             if self.cancel.is_set():
                 raise LoaderError("Cancelled after DDR upload; PL not changed")
             self.emit("phase", "program")
             board.program(data)
+            self.emit("milestone", {"kind":"pcap_done","file":Path(path).name,"size":len(data),"crc32":f"{binascii.crc32(data)&0xffffffff:08X}"})
             if self.cancel.is_set():
                 raise LoaderError("Cancelled after PCAP; Linux boot not started")
             self.emit("phase", "boot_linux")
             board.boot_linux()
+            self.emit("milestone", {"kind":"linux_boot_started"})
             self.emit("result", "FPGA прошита, Linux запускается — ждём login:")
             return True
         return False

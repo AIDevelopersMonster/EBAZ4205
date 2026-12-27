@@ -6,19 +6,23 @@ from tkinter import ttk, filedialog, messagebox
 from tkinter.scrolledtext import ScrolledText
 
 from ebaz_clock import (HERE, clocks, register_details, reference_hz, parse_text,
-                        load_snapshot, compare, report)
+                        load_snapshot, report)
+from ebaz_experiment import register_comparison, comparison_report, unique_text
 
 
 class ClockWindow:
     def __init__(self, app):
         self.app=app
         self.win=tk.Toplevel(app.root)
-        self.win.title("KonSol v0.4.0 | Clock Inspector")
+        self.win.title("KonSol v0.4.1 | Clock Inspector")
         self.win.geometry("1160x760")
         self.win.minsize(820,580)
         self.win.protocol("WM_DELETE_WINDOW",self.close)
         self.snap=None
         self.baseline=None
+        self.auto_base=tk.BooleanVar(value=True)
+        self.show_equal=tk.BooleanVar(value=True)
+        self.diff_rows={}
         self.regs={}
         self.hz=tk.StringVar(value="100000000/3")
         self.status=tk.StringVar(value="Откройте эталонный снимок или прочитайте плату.")
@@ -41,10 +45,19 @@ class ClockWindow:
         savebar=ttk.Frame(header);savebar.pack(fill="x",pady=(0,4))
         self.recalc_btn=ttk.Button(savebar,text="Пересчитать PS_CLK",command=self.recalc)
         self.recalc_btn.pack(side="left",padx=4)
-        self.save_btn=ttk.Button(savebar,text="Сохранить JSON",command=self.save)
+        self.save_btn=ttk.Button(savebar,text="Копия JSON",command=self.save)
         self.save_btn.pack(side="left",padx=4)
-        self.report_btn=ttk.Button(savebar,text="Отчёт TXT",command=self.export_report)
+        self.report_btn=ttk.Button(savebar,text="Копия отчёта TXT",command=self.export_report)
         self.report_btn.pack(side="left",padx=4)
+        folderbar=ttk.Frame(header);folderbar.pack(fill="x",pady=(0,5))
+        self.folder_btn=ttk.Button(folderbar,text="Папка эксперимента",command=app.open_experiment)
+        self.folder_btn.pack(side="left",padx=4)
+        self.new_btn=ttk.Button(folderbar,text="Новый эксперимент",command=app.new_experiment)
+        self.new_btn.pack(side="left",padx=4)
+        ttk.Button(folderbar,text="Копия UART",command=app.save).pack(side="left",padx=4)
+        self.final_btn=ttk.Button(folderbar,text="Итоговый отчёт",command=self.final_report)
+        self.final_btn.pack(side="left",padx=4)
+        ttk.Label(header,textvariable=app.experiment_label,wraplength=1050).pack(anchor="w")
         ttk.Label(header,textvariable=self.meta,wraplength=1050).pack(anchor="w",pady=(4,0))
         self.status_label=ttk.Label(header,textvariable=self.status,wraplength=1050,foreground="#17669a")
         self.status_label.pack(anchor="w",pady=(2,0))
@@ -67,12 +80,18 @@ class ClockWindow:
         self.baseline_btn.pack(side="left")
         self.pin_btn=ttk.Button(comparebar,text="Текущий снимок → база",command=self.pin)
         self.pin_btn.pack(side="left",padx=6)
+        ttk.Checkbutton(comparebar,text="Авто: предыдущий снимок",variable=self.auto_base,command=self.auto_baseline).pack(side="left",padx=6)
+        ttk.Checkbutton(comparebar,text="Показать совпадающие",variable=self.show_equal,command=self.update_diff).pack(side="left",padx=6)
         self.diff_caption=tk.StringVar(value="База не выбрана")
         ttk.Label(diff,textvariable=self.diff_caption,wraplength=1050).pack(anchor="w",pady=(0,6))
-        self.diff_tree=self.tree(diff,("address","reg","before","after","xor"),("Адрес","Регистр","База","Текущий","XOR"),(145,245,140,140,140),height=11)
+        self.diff_tree=self.tree(diff,("address","reg","before","after","xor","state"),("Адрес","Регистр","База","Текущий","XOR","Статус"),(130,205,120,120,120,100),height=11)
+        self.diff_tree.bind("<<TreeviewSelect>>",self.select_diff)
         self.diff_detail=ScrolledText(diff,height=10,wrap="word",font=("Consolas",10),state="disabled")
         self.diff_detail.pack(fill="both",expand=True,pady=(7,0))
         self.sync()
+        if self.app.experiment.last_snapshot is not None:
+            self.baseline=self.app.experiment.previous_snapshot or self.app.experiment.last_snapshot
+            self.show_snapshot(self.app.experiment.last_snapshot)
 
     def tree(self,parent,columns,labels,widths,height=18):
         frame=ttk.Frame(parent);frame.pack(fill="both",expand=True)
@@ -97,7 +116,7 @@ class ClockWindow:
         idle=self.app.busy is None
         ready=idle and self.app.connected and self.app.mode in ("uboot","linux-root")
         self.read_btn.configure(state="normal" if ready else "disabled")
-        for btn in (self.ref_btn,self.open_btn,self.baseline_btn):
+        for btn in (self.ref_btn,self.open_btn,self.baseline_btn,self.new_btn,self.final_btn):
             btn.configure(state="normal" if idle else "disabled")
         self.entry.configure(state="normal" if idle else "disabled")
         for btn in (self.save_btn,self.report_btn,self.pin_btn,self.recalc_btn):
@@ -125,13 +144,32 @@ class ClockWindow:
         except (OSError,ValueError) as e:messagebox.showerror("Clock Inspector",str(e),parent=self.win)
 
     def open_file(self):
-        path=filedialog.askopenfilename(parent=self.win,filetypes=[("JSON / текст","*.json *.txt *.log *.md"),("Все файлы","*.*")])
+        path=filedialog.askopenfilename(parent=self.win,initialdir=str(self.app.experiment.snapshots),filetypes=[("JSON / текст","*.json *.txt *.log *.md"),("Все файлы","*.*")])
         if not path:return
         try:
             p=Path(path)
             s=load_snapshot(p) if p.suffix.lower()==".json" else parse_text(p.read_text(encoding="utf-8-sig"),reference_hz(self.hz.get()))
             self.show_snapshot(s)
         except (OSError,ValueError) as e:messagebox.showerror("Clock Inspector",str(e),parent=self.win)
+
+    def live_snapshot(self,snap):
+        previous=self.app.experiment.last_snapshot
+        try:
+            path,_=self.app.experiment.capture(snap)
+            notice="Автосохранено: "+path.name
+        except (OSError,ValueError) as exc:
+            self.app.storage_error(exc)
+            notice="ОШИБКА автосохранения — не все файлы записаны; сохраните копию."
+        if self.auto_base.get():
+            self.baseline=previous or snap
+        self.show_snapshot(snap)
+        self.status.set(self.status.get()+" | "+notice)
+        self.tabs.select(2)
+
+    def auto_baseline(self):
+        if self.auto_base.get():
+            self.baseline=self.app.experiment.previous_snapshot or self.app.experiment.last_snapshot
+            self.update_diff()
 
     def show_snapshot(self,snap):
         # Build validated data before replacing the earlier complete snapshot.
@@ -163,35 +201,56 @@ class ClockWindow:
         self.replace_text(self.details,"\n".join(lines))
 
     def load_baseline(self):
-        p=filedialog.askopenfilename(parent=self.win,filetypes=[("JSON","*.json")])
+        p=filedialog.askopenfilename(parent=self.win,initialdir=str(self.app.experiment.snapshots),filetypes=[("JSON","*.json")])
         if p:
-            try:self.baseline=load_snapshot(p);self.update_diff()
+            try:self.baseline=load_snapshot(p);self.auto_base.set(False);self.update_diff()
             except (OSError,ValueError) as e:messagebox.showerror("Clock Inspector",str(e),parent=self.win)
 
     def pin(self):
         self.baseline=self.snap
+        self.auto_base.set(False)
         self.update_diff()
         self.tabs.select(2)
 
     def update_diff(self):
         self.diff_tree.delete(*self.diff_tree.get_children())
+        self.diff_rows={}
         if self.baseline is None or self.snap is None:
-            self.diff_caption.set("Выберите базу и текущий снимок")
+            self.diff_caption.set("Первый живой снимок станет базой автоматически.")
             self.replace_text(self.diff_detail,"")
             return
-        changed=compare(self.baseline,self.snap)
-        self.diff_caption.set(f'База: {self.baseline["source"]} · {self.baseline["captured_at"]} | Изменено {len(changed)}/44')
-        for name,a,b,c in changed:self.diff_tree.insert("","end",values=(a,name,f"0x{b:08X}",f"0x{c:08X}",f"0x{b^c:08X}"))
-        old={c.name:c for c in clocks(self.baseline)}
-        lines=[]
-        if reference_hz(self.baseline["ps_clk_hz"])!=reference_hz(self.snap["ps_clk_hz"]):
-            lines.append("Внимание: номинальный PS_CLK отличается, сравнение частот не изолирует изменение регистров.\n")
-        for c in clocks(self.snap):
-            prev=old[c.name]
-            if (prev.mhz,prev.state,prev.source)!=(c.mhz,c.state,c.source):
-                f=lambda v:"—" if v is None else f"{v:.3f} MHz"
-                lines.append(f"{c.name}: {f(prev.mhz)} / {prev.state} / {prev.source} → {f(c.mhz)} / {c.state} / {c.source}")
-        self.replace_text(self.diff_detail,"\n".join(lines) or "Расчётные частоты, источники и состояния совпадают.")
+        rows=register_comparison(self.baseline,self.snap)
+        count=sum(bool(r["xor"]) for r in rows)
+        self.diff_caption.set(f'База: {self.baseline["source"]} · {self.baseline["captured_at"]} | Изменено {count}/44 · Совпадает {44-count}/44')
+        for r in rows:
+            changed=bool(r["xor"])
+            if not changed and not self.show_equal.get():continue
+            a=r["address"];self.diff_rows[a]=r
+            self.diff_tree.insert("","end",iid=a,values=(a,r["name"],f'0x{r["before"]:08X}',f'0x{r["after"]:08X}',f'0x{r["xor"]:08X}',"Изменён" if changed else "Совпадает"),tags=("warn" if changed else "ok",))
+        self.replace_text(self.diff_detail,comparison_report(self.baseline,self.snap))
+        if count:
+            first=next(r["address"] for r in rows if r["xor"])
+            self.diff_tree.selection_set(first)
+            self.diff_tree.see(first)
+        elif self.diff_rows:
+            first=next(iter(self.diff_rows))
+            self.diff_tree.selection_set(first)
+
+    def select_diff(self,_event=None):
+        selected=self.diff_tree.selection()
+        if not selected or selected[0] not in self.diff_rows:return
+        r=self.diff_rows[selected[0]]
+        lines=[r["name"]+" @ "+r["address"],f'0x{r["before"]:08X} → 0x{r["after"]:08X}']
+        lines.extend(f'{f["field"]}: {f["before"]} → {f["after"]}' for f in r["fields"])
+        if not r["fields"]:lines.append("Изменений полей нет.")
+        lines+=["","Все изменения:",comparison_report(self.baseline,self.snap)]
+        self.replace_text(self.diff_detail,"\n".join(lines))
+
+    def final_report(self):
+        try:
+            self.app.experiment.refresh_report()
+            self.app.open_experiment()
+        except (OSError,ValueError) as exc:self.app.storage_error(exc)
 
     def save(self):
         self.save_to("json",json.dumps(self.snap,indent=2,ensure_ascii=False)+"\n")
@@ -200,15 +259,16 @@ class ClockWindow:
         value=report(self.snap)
         if self.baseline is not None:
             value+="\nCOMPARISON BASE: "+self.baseline["source"]+" | "+self.baseline["captured_at"]+"\n"
-            value+="\n".join(f"{a} {name}: 0x{b:08X} → 0x{c:08X}" for name,a,b,c in compare(self.baseline,self.snap))
-            value+="\n"+self.diff_detail.get("1.0","end")
+            value+=comparison_report(self.baseline,self.snap)
         self.save_to("txt",value)
 
     def save_to(self,ext,value):
-        p=filedialog.asksaveasfilename(parent=self.win,defaultextension="."+ext,initialfile="clock-snapshot."+ext,filetypes=[(ext.upper(),"*."+ext)])
-        if p:
-            try:Path(p).write_text(value,encoding="utf-8")
-            except OSError as e:messagebox.showerror("Clock Inspector",str(e),parent=self.win)
+        try:
+            directory=self.app.experiment.snapshots if ext=="json" else self.app.experiment.reports
+            p=unique_text(directory,"manual-copy","."+ext,value)
+            self.status.set("Копия сохранена: "+p.name)
+        except OSError as e:
+            messagebox.showerror("Clock Inspector",str(e),parent=self.win)
 
     def close(self):
         if self.app.busy=="clock_capture":

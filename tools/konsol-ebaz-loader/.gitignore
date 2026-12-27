@@ -3,3 +3,6 @@ __pycache__/
 *.bit
 *.log
 EBAZ_*.txt
+
+/experiments/
+/bit/

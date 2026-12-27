@@ -77,3 +77,13 @@ GEM0 external EMIO, no inferred rate.
 Simulated UART: both modes PASS, incomplete/unknown prompt refused.
 Actual physical UART, Windows GUI, timing measurements: NOT TESTED.
 No register or nonvolatile writes by Clock Inspector.
+
+=== v0.4.1 automatic experiment archive (2026-12-27) ===
+v0.4.0 hardware: Windows GUI, 44/44 U-Boot, 44/44 Linux, comparisons PASS.
+Original JSON from all three captures verified: U-Boot initial -> post-PCAP:
+1/44 changed; post-PCAP -> Linux: 12/44 changed; no fabricated snapshots.
+v0.4.1 local test: 92 automated tests PASS (79 existing, 13 new).
+Four-stage archive, append-only UART, stage labels, SHA256, report and
+field-level diffs, duplicate-free names, error handling, original-capture
+integrity, GUI handler (mocked) and offline exclusion verified.
+Revised Windows GUI/automatic archive not yet hardware-tested.

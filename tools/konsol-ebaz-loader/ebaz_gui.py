@@ -1,4 +1,4 @@
-"""Tk desktop front end for KonSol EBAZ Loader v0.4.0."""
+"""Tk desktop front end for KonSol EBAZ Loader v0.4.1."""
 from pathlib import Path
 from queue import Empty
 import binascii
@@ -8,6 +8,7 @@ from tkinter.scrolledtext import ScrolledText
 import time
 
 from ebaz_loader import inspect_bit, MAX_FILE
+from ebaz_experiment import Experiment, open_folder, unique_text
 from ebaz_session import (
     Session,
     read_image,
@@ -39,7 +40,10 @@ PHASE_LABELS={
 class App:
     def __init__(self, root):
         self.root=root
-        self.launch_dir=Path.cwd().resolve()
+        self.launch_dir=Path(__file__).resolve().parent
+        self.experiment=Experiment(self.launch_dir)
+        self.experiment_label=tk.StringVar(value="Эксперимент: "+self.experiment.id)
+        self.storage_failed=False
         self.session=Session()
         self.auto_boot=tk.BooleanVar(value=True)
         self.session.auto_break.set()
@@ -72,7 +76,7 @@ class App:
         self.progress=tk.DoubleVar(value=0)
         self.progress_text=tk.StringVar(value="Ожидание")
         self.cmd=tk.StringVar()
-        root.title("KonSol EBAZ Loader v0.4.0")
+        root.title("KonSol EBAZ Loader v0.4.1")
         root.geometry("1200x820")
         root.minsize(950,690)
         root.configure(bg=BG)
@@ -105,7 +109,7 @@ class App:
         header=tk.Frame(r,bg=DARK,padx=22,pady=14)
         header.pack(fill="x")
         tk.Label(header,text="KonSol EBAZ Loader",font=("Segoe UI",22,"bold"),bg=DARK,fg="white").pack(side="left")
-        tk.Label(header,text="v0.4.0  /  XC7Z010  /  TFTP + UART",font=("Segoe UI",11),bg=DARK,fg="#adc9df",padx=16).pack(side="left")
+        tk.Label(header,text="v0.4.1  /  XC7Z010  /  TFTP + UART",font=("Segoe UI",11),bg=DARK,fg="#adc9df",padx=16).pack(side="left")
         tk.Label(header,textvariable=self.state,font=("Segoe UI",10,"bold"),bg=DARK,fg="#8de0d0",wraplength=520,justify="right").pack(side="right")
         bar=ttk.Frame(r,padding=(18,10))
         bar.pack(fill="x")
@@ -237,8 +241,9 @@ class App:
         tools.pack(fill="x",pady=(0,6))
         ttk.Label(tools,text="UART / U-Boot / Linux",style="Panel.TLabel",font=("Segoe UI",13,"bold")).pack(side="left")
         ttk.Button(tools,text="Clock Inspector",command=self.open_clock).pack(side="left",padx=8)
-        ttk.Button(tools,text="Сохранить журнал",command=self.save).pack(side="right",padx=(6,0))
+        ttk.Button(tools,text="Папка эксперимента",command=self.open_experiment).pack(side="right",padx=(6,0))
         ttk.Button(tools,text="Очистить",command=self.clear).pack(side="right")
+        ttk.Label(right,textvariable=self.experiment_label,style="PanelMuted.TLabel",wraplength=750).pack(anchor="w",pady=(0,2))
         ttk.Label(right,textvariable=self.mode_label,style="PanelMuted.TLabel").pack(anchor="w",pady=(0,5))
         self.term=ScrolledText(right,wrap="char",bg="#101d2c",fg="#e0eaf4",insertbackground="white",font=("Consolas",11),relief="flat",padx=12,pady=10,state="disabled")
         self.term.pack(fill="both",expand=True)
@@ -307,6 +312,8 @@ class App:
         self.local_bits={label:p for label,p in items}
         labels=[label for label,_ in items]
         self.local_bits_box["values"]=labels
+        if self.path is None and len(items)==1:
+            self.select_file(items[0][1]);return
         current_label=""
         if self.path is not None:
             try:
@@ -329,7 +336,7 @@ class App:
     def copy_to_local(self):
         if self.busy or not self.valid_bit or self.path is None:
             return
-        target_dir=default_bit_storage_dir(self.launch_dir)
+        target_dir=self.experiment.bit_dir
         try:
             dst,status,crc=copy_bit_to_dir(self.path,target_dir,overwrite=False)
         except FileExistsError:
@@ -400,6 +407,7 @@ class App:
             return
         self.busy=action
         self.phase=None
+        self.record_event("action", action=action)
         if action in ("upload","deploy","net_check"):
             self.session.cancel.clear()
         self.sync()
@@ -454,7 +462,7 @@ class App:
             self.action(action,self.path)
 
     def choose(self):
-        initial=resolve_initial_dir(self.path,self.launch_dir)
+        initial=self.experiment.bit_dir
         p=filedialog.askopenfilename(initialdir=str(initial),
                                      filetypes=[("Xilinx / binary","*.bit *.bin"),("Все файлы","*.*")])
         if p:
@@ -566,8 +574,44 @@ class App:
         if self.clock_window is not None and self.clock_window.win.winfo_exists():
             self.clock_window.sync()
 
+    def storage_error(self,exc):
+        self.experiment_label.set("ОШИБКА ХРАНЕНИЯ: "+str(exc)+" | "+self.experiment.id)
+        if not self.storage_failed:
+            self.storage_failed=True
+            messagebox.showerror("KonSol: автосохранение",f"Не все данные сохранены. Проверьте диск и права доступа.\n{exc}\nДанные UART остаются в памяти до закрытия; сохраните копию.")
+    def record_event(self,kind,**details):
+        try:self.experiment.event(kind,**details)
+        except OSError as exc:self.storage_error(exc)
+    def open_experiment(self):
+        try:open_folder(self.experiment.path)
+        except OSError as exc:messagebox.showerror("Папка эксперимента",str(exc))
+    def new_experiment(self):
+        if self.busy:return
+        if not messagebox.askyesno("Новый эксперимент","Создать отдельную папку? Старые файлы останутся без изменений."):
+            return
+        if self.storage_failed:
+            messagebox.showwarning("Автосохранение","Сначала сохраните копию текущего журнала в Clock Inspector.")
+            return
+        try:
+            self.experiment.refresh_report()
+            exp=Experiment(self.launch_dir)
+        except (OSError,ValueError) as exc:
+            messagebox.showerror("Новый эксперимент",str(exc));return
+        self.experiment=exp
+        self.experiment_label.set("Эксперимент: "+exp.id)
+        self.storage_failed=False
+        self.log=[]
+        self.term.configure(state="normal");self.term.delete("1.0","end");self.term.configure(state="disabled")
+        self.record_event("new_experiment", mode=self.mode)
+        if self.clock_window is not None and self.clock_window.win.winfo_exists():
+            self.clock_window.win.destroy()
+            self.clock_window=None
+            self.open_clock()
+
     def append(self,s):
         self.log.append(s)
+        try:self.experiment.append_uart(s)
+        except OSError as exc:self.storage_error(exc)
         self.term.configure(state="normal")
         self.term.insert("end",s.replace("\r\n","\n").replace("\r",""))
         self.term.see("end")
@@ -583,12 +627,17 @@ class App:
                     self.append(value.decode("ascii","replace"))
                 elif kind=="connection":
                     self.connected=value
+                    self.record_event("connect" if value else "disconnect")
                     self.state.set("COM подключён" if value else "COM отключён")
                 elif kind=="mode":
                     self.mode=value
+                    self.record_event("mode", mode=value)
                     self.mode_label.set("Режим: "+{"uboot":"U-Boot","linux-root":"Linux / root","linux-login":"Linux / вход","unknown":"неизвестен / переход"}[value])
                     if self.state.get().startswith(("Перезапуск отправлен","Linux запускается","FPGA прошита, Linux запускается")) and value!="unknown":
                         self.state.set("Приглашение получено: "+self.mode_label.get().removeprefix("Режим: "))
+                elif kind=="milestone":
+                    details=dict(value);name=details.pop("kind")
+                    self.record_event(name,**details)
                 elif kind=="phase":
                     self.phase=value
                     label=PHASE_LABELS.get(value,value)
@@ -600,8 +649,12 @@ class App:
                         self.clock_window.status.set(f"Чтение SLCR: {n}/{total}")
                 elif kind=="clock_snapshot":
                     if self.clock_window is not None and self.clock_window.win.winfo_exists():
-                        self.clock_window.show_snapshot(value)
+                        self.clock_window.live_snapshot(value)
+                    else:
+                        try:self.experiment.capture(value)
+                        except (OSError,ValueError) as exc:self.storage_error(exc)
                 elif kind=="error":
+                    self.record_event("error", action=self.busy, message=value)
                     if self.busy=="clock_capture" and self.clock_window is not None and self.clock_window.win.winfo_exists():
                         self.clock_window.status.set("STOP: "+value+"; предыдущий снимок сохранён")
 
@@ -613,9 +666,11 @@ class App:
                     self.progress.set(100*n/max(total,1))
                     self.progress_text.set(f"{n:,} / {total:,} байт · {100*n/max(total,1):.1f}%\n{t:.1f} с · {n/max(t,.001)/1024:.1f} КиБ/с")
                 elif kind=="result":
+                    self.record_event("result", action=self.busy, message=value)
                     self.state.set(value)
                     self.progress_text.set(value)
                 elif kind=="done":
+                    self.record_event("done", action=value)
                     self.busy=None
                     self.phase=None
                 self.sync()
@@ -624,20 +679,19 @@ class App:
         self.root.after(40,self.poll)
 
     def save(self):
-        p=filedialog.asksaveasfilename(
-            initialdir=str(self.launch_dir),
-            defaultextension=".txt",
-            initialfile=time.strftime("EBAZ_%Y%m%d_%H%M%S.txt"),
-            filetypes=[("Текст","*.txt")],
-        )
-        if p:
-            try:
-                Path(p).write_text("".join(self.log),encoding="utf-8")
-            except OSError as exc:
-                messagebox.showerror("Журнал",str(exc))
+        # Optional recovery copy; never overwrites the automatically appended raw log.
+        try:
+            p=unique_text(self.experiment.logs,"uart-copy",".txt","".join(self.log))
+            messagebox.showinfo("Журнал",str(p))
+        except OSError as exc:
+            p=filedialog.asksaveasfilename(initialdir=str(self.experiment.logs),defaultextension=".txt",initialfile="uart-recovery.txt",filetypes=[("Текст","*.txt")])
+            if p:
+                try:Path(p).write_text("".join(self.log),encoding="utf-8")
+                except OSError as e:messagebox.showerror("Журнал",str(e))
+            else:messagebox.showerror("Журнал",str(exc))
 
     def clear(self):
-        self.log.clear()
+        # Clear only display, never destroy evidence or the recovery buffer.
         self.term.configure(state="normal")
         self.term.delete("1.0","end")
         self.term.configure(state="disabled")
@@ -646,11 +700,21 @@ class App:
         if self.busy:
             messagebox.showinfo("Операция","Дождитесь окончания операции; загрузку можно остановить.")
             return
+        if self.storage_failed and not messagebox.askyesno("Автосохранение","Есть ошибка хранения. Закрыть программу? Несохранённый журнал в памяти будет потерян."):
+            return
+        try:self.experiment.refresh_report()
+        except (OSError,ValueError) as exc:
+            self.storage_error(exc)
+            if not messagebox.askyesno("KonSol","Итоговый отчёт не обновлён. Закрыть программу?"):
+                return
         self.session.submit("shutdown")
         self.session.thread.join(timeout=1)
         self.root.destroy()
 
 if __name__=="__main__":
     root=tk.Tk()
-    App(root)
-    root.mainloop()
+    try:App(root)
+    except OSError as exc:
+        messagebox.showerror("KonSol",f"Не удалось создать каталог эксперимента рядом с программой. Выберите доступную для записи папку.\n{exc}")
+        root.destroy()
+    else:root.mainloop()

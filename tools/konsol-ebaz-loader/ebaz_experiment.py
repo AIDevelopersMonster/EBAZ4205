@@ -1,0 +1,218 @@
+"""Local, append-only hardware evidence and automatically regenerated reports."""
+from datetime import datetime, timezone
+from pathlib import Path
+from hashlib import sha256
+from uuid import uuid4
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+from ebaz_clock import raw_values, register_details, clocks, reference_hz, report
+
+VERSION = "0.4.1"
+
+
+def utc_now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def json_text(value):
+    return json.dumps(value, indent=2, ensure_ascii=False) + "\n"
+
+
+def atomic_text(path, text):
+    """Keep prior completed manifest/report if writing a replacement fails."""
+    path = Path(path)
+    fd, tmp = tempfile.mkstemp(prefix="."+path.name+".", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(text)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+
+
+def unique_text(directory, stem, suffix, text):
+    """Create a new immutable-named export, without asking for a path."""
+    directory = Path(directory)
+    path = directory / (stem + "-" + uuid4().hex[:8] + suffix)
+    if path.exists():
+        raise FileExistsError(path)
+    atomic_text(path, text)
+    return path
+
+
+def register_comparison(before, after):
+    """All 44 words, all changed named/special fields and the reserved residue."""
+    old, new = register_details(before), register_details(after)
+    rows = []
+    for a,b in zip(old,new):
+        fields = []
+        for f,g in zip(a["fields"],b["fields"]):
+            if f["value"] != g["value"]:
+                bits = str(f["hi"]) if f["hi"] == f["lo"] else f'{f["hi"]}:{f["lo"]}'
+                fields.append({"field":f'{f["name"]}[{bits}]',
+                               "before":f["value"],"after":g["value"]})
+        if a["reserved_value"] != b["reserved_value"]:
+            fields.append({"field":"other reserved (mask "+a["reserved_mask"]+")",
+                           "before":a["reserved_value"],"after":b["reserved_value"]})
+        rows.append({"address":a["address"],"name":a["name"],"before":a["value"],
+                     "after":b["value"],"xor":a["value"]^b["value"],"fields":fields})
+    return rows
+
+
+def clock_changes(before, after):
+    old = {x.name:x for x in clocks(before)}
+    result = []
+    if reference_hz(before["ps_clk_hz"]) != reference_hz(after["ps_clk_hz"]):
+        result.append("PS_CLK nominal differs; rate changes are not exclusively register changes.")
+    def fmt(c):
+        return ("—" if c.mhz is None else f"{c.mhz:.3f} MHz") + f" / {c.state} / {c.source}"
+    for c in clocks(after):
+        prev=old[c.name]
+        if (prev.mhz,prev.state,prev.source) != (c.mhz,c.state,c.source):
+            result.append(f"{c.name}: {fmt(prev)} → {fmt(c)}")
+    return result
+
+
+def comparison_report(before, after):
+    rows=register_comparison(before,after)
+    changed=[r for r in rows if r["xor"]]
+    lines=[f"Изменено {len(changed)}/44; совпадает {44-len(changed)}/44."]
+    for r in changed:
+        lines.append(f'{r["address"]} {r["name"]}: 0x{r["before"]:08X} → 0x{r["after"]:08X}; XOR 0x{r["xor"]:08X}')
+        lines.extend(f'  {f["field"]}: {f["before"]} → {f["after"]}' for f in r["fields"])
+    lines.append("Расчётные частоты / источники / состояния:")
+    lines.extend(clock_changes(before, after) or ["Совпадают."])
+    return "\n".join(lines)+"\n"
+
+
+def open_folder(path):
+    path = str(Path(path).resolve())
+    if sys.platform == "win32":
+        os.startfile(path)
+    elif sys.platform == "darwin":
+        subprocess.Popen(["open", path])
+    else:
+        subprocess.Popen(["xdg-open", path])
+
+
+class Experiment:
+    """One local directory per run. A failed report never destroys captured JSON."""
+    def __init__(self, app_dir):
+        self.root=Path(app_dir).resolve()
+        self.bit_dir=self.root/"bit"
+        self.bit_dir.mkdir(parents=True, exist_ok=True)
+        self.id=datetime.now(timezone.utc).strftime("clock-%Y%m%dT%H%M%SZ-")+uuid4().hex[:8]
+        self.path=self.root/"experiments"/self.id
+        self.path.mkdir(parents=True,exist_ok=False)
+        self.snapshots=self.path/"snapshots"
+        self.reports=self.path/"reports"
+        self.logs=self.path/"logs"
+        for directory in (self.snapshots,self.reports,self.logs):
+            directory.mkdir()
+        self.log_path=self.logs/"uart.txt"
+        self.log_path.touch(exist_ok=False)
+        self.events_path=self.logs/"actions.jsonl"
+        self.events_path.touch(exist_ok=False)
+        self.started=utc_now()
+        self.stage="initial"
+        self.entries=[]
+        self.last_snapshot=None
+        self.previous_snapshot=None
+        self.events=[]
+        self._summaries()
+
+    def append_uart(self, text):
+        with self.log_path.open("a",encoding="utf-8",newline="") as handle:
+            handle.write(text)
+
+    def event(self, kind, **details):
+        obj={"time":utc_now(),"kind":kind,**details}
+        with self.events_path.open("a",encoding="utf-8",newline="\n") as handle:
+            handle.write(json.dumps(obj,ensure_ascii=False)+"\n")
+        self.events.append(obj)
+        if kind in ("connect","disconnect","reboot"):
+            self.stage="initial"
+        elif kind in ("ddr_loaded","pcap_done","linux_boot_started"):
+            self.stage=kind
+
+    def label(self,mode):
+        # Label only refers to last managed operation, not a proven boot origin.
+        if mode=="Live U-Boot":
+            return {"ddr_loaded":"uboot-after-ddr","pcap_done":"uboot-after-pcap",
+                    "linux_boot_started":"uboot","initial":"uboot-initial"}[self.stage]
+        if mode=="Live Linux root":
+            return "linux-after-boot" if self.stage=="linux_boot_started" else "linux-root"
+        raise ValueError("Only live hardware captures enter the experiment sequence")
+
+    def capture(self,snap):
+        raw_values(snap)
+        label=self.label(snap["source"])
+        index=len(self.entries)+1
+        name=f"{index:02d}-{label}"
+        path=self.snapshots/(name+".json")
+        text=json_text(snap)
+        if path.exists():
+            raise FileExistsError(path)
+        atomic_text(path,text)
+        entry={"index":index,"label":label,"source":snap["source"],
+               "captured_at":snap["captured_at"],"ps_clk_hz":snap["ps_clk_hz"],
+               "snapshot":path.relative_to(self.path).as_posix(),
+               "sha256":sha256(path.read_bytes()).hexdigest(),
+               "report":f"reports/{name}.txt","last_managed_stage":self.stage}
+        previous=self.last_snapshot
+        self.entries.append(entry)
+        self.previous_snapshot=previous
+        self.last_snapshot=snap
+        # Keep the raw file even if disk fills during secondary report generation.
+        self._summaries()
+        return path,previous
+
+    def refresh_report(self):
+        self._summaries()
+
+    def _summaries(self):
+        from ebaz_clock import load_snapshot
+        sections=["KonSol EBAZ Loader "+VERSION+" — Clock Inspector",
+                  "Эксперимент: "+self.id,"Начало UTC: "+self.started,
+                  "Снимки последовательно прочитаны, не атомарно. Частоты расчётные.",
+                  "Имена этапов отражают последнюю успешную штатную операцию в GUI, не гарантируют состав PL.",
+                  "Только чтение SLCR. Функциональные испытания отдельно, UART: logs/uart.txt.",
+                  "Лог операций: logs/actions.jsonl. Он может содержать локальные сетевые сведения.",
+                  "Снимков: "+str(len(self.entries)),""]
+        previous=None
+        for entry in self.entries:
+            raw_path=self.path/entry["snapshot"]
+            if sha256(raw_path.read_bytes()).hexdigest()!=entry["sha256"]:
+                raise ValueError("Captured JSON no longer matches recorded SHA256: "+entry["snapshot"])
+            snap=load_snapshot(raw_path)
+            title=f'{entry["index"]:02d} {entry["label"]} | {entry["captured_at"]}'
+            sections.extend([title,entry["snapshot"],"SHA256 "+entry["sha256"]])
+            value=report(snap)
+            if previous is not None:
+                delta=comparison_report(previous,snap)
+                sections.append(delta)
+                value+="\nСРАВНЕНИЕ С ПРЕДЫДУЩИМ ЖИВЫМ СНИМКОМ\n"+delta
+            else:
+                sections.append("Первый живой снимок — база.")
+            atomic_text(self.path/entry["report"],value)
+            previous=snap
+        sections.extend(["", "Штатные операции (зафиксированные результаты):"])
+        for event in self.events:
+            kind=event["kind"]
+            if kind in ("ddr_loaded","pcap_done","linux_boot_started","reboot","error"):
+                meta="; ".join(f"{k}={v}" for k,v in event.items() if k not in ("kind","time"))
+                sections.append(f'{event["time"]} | {kind} | {meta}')
+        sections.append("После последнего чтения UART/операции продолжают записываться отдельно. Функциональный PASS автоматически не присваивается.")
+        atomic_text(self.reports/"experiment-report.txt","\n".join(sections)+"\n")
+        atomic_text(self.path/"manifest.json",json_text({
+            "schema":"konsol-experiment-v1","version":VERSION,"experiment_id":self.id,
+            "started_at":self.started,"captures":self.entries,
+            "uart_log":"logs/uart.txt","operation_log":"logs/actions.jsonl",
+            "report":"reports/experiment-report.txt"}))
