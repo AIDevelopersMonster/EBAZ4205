@@ -1,4 +1,6 @@
-# KonSol EBAZ Loader v0.4.1 — GUI + CLI (кандидат аппаратной проверки)
+# KonSol EBAZ Loader v0.5.0 — GUI + CLI, аппаратный PASS
+
+20 регистров UG585, 56 полей, только чтение. Clock Inspector сохранён. 103 автоматических теста PASS; 7 живых снимков Reset Inspector, каждый 20/20. [Пошаговый эксперимент](RESET_INSPECTOR_RU.md) · [Аппаратный протокол](../../evidence/public/KonSol-Inspectors-2026-12-27/README.md) · [Видео](https://youtu.be/QgwNsqObRXw).
 
 [Видео демонстрации KonSol EBAZ Loader](https://youtu.be/Vnt-NxRe01s) · [Видеолетопись EBAZ4205](../../VIDEO_INDEX.md)
 
@@ -23,7 +25,7 @@ v0.1 прошла реальную передачу 4096 байт (CRC32 A291208
 
 В v0.4.0 реальный Windows GUI, чтение из U-Boot/Linux и сравнение аппаратных
 снимков прошли проверку 27.12.2026. v0.4.1: 92 автоматических теста PASS,
-повторная проверка нового GUI и сохранения на физическом стенде предстоит.
+новый GUI и сохранение аппаратно подтверждены: 4 снимка, каждый 44/44.
 
 ## Clock Inspector
 

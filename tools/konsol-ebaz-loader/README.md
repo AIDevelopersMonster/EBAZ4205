@@ -1,4 +1,6 @@
-# KonSol EBAZ Loader v0.4.1 — hardware-test candidate
+# KonSol EBAZ Loader v0.5.0 — hardware verified
+
+20 UG585 SLCR reset registers, read-only, 56 named fields. Clock Inspector retained. 103 automated tests passed; 7 live reset snapshots (20/20 each). [Reset guide](RESET_INSPECTOR_RU.md) · [Hardware evidence](../../evidence/public/KonSol-Inspectors-2026-12-27/README.md) · [Video](https://youtu.be/QgwNsqObRXw).
 
 [Русская документация и пошаговый практикум](README_RU.md) · [KonSol EBAZ Loader video demonstration](https://youtu.be/Vnt-NxRe01s) · [EBAZ4205 video index (RU/EN)](../../VIDEO_INDEX.md)
 
@@ -35,7 +37,7 @@ for the test procedure and supported scope.
 
 Status: v0.4.0 Windows GUI and live U-Boot/Linux captures verified on EBAZ4205
 on 27 December 2026. v0.4.1: 92 automated tests passed; the revised GUI and
-automatic evidence workflow still require hardware/Windows acceptance.
+automatic evidence workflow passed hardware/Windows acceptance (4 snapshots, 44/44 each).
 Do not treat a decoded frequency as an oscilloscope measurement.
 
 ## Quick start

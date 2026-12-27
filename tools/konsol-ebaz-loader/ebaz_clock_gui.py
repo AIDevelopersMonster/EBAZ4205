@@ -14,7 +14,7 @@ class ClockWindow:
     def __init__(self, app):
         self.app=app
         self.win=tk.Toplevel(app.root)
-        self.win.title("KonSol v0.4.1 | Clock Inspector")
+        self.win.title("KonSol v0.5.0 | Clock Inspector")
         self.win.geometry("1160x760")
         self.win.minsize(820,580)
         self.win.protocol("WM_DELETE_WINDOW",self.close)

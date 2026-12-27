@@ -1,0 +1,158 @@
+{
+  "schema": "konsol-public-evidence-v1",
+  "date": "2026-12-27",
+  "experiments": [
+    {
+      "version": "0.4.1",
+      "id": "clock-20261227T063645Z-e43bf634",
+      "original_archive_sha256": "81c33e10c2631774280eddcabc799ddbcaac5e091964cbe2e00cc9735afcbbc6",
+      "captures": [
+        {
+          "index": 1,
+          "label": "uboot-initial",
+          "source": "Live U-Boot",
+          "captured_at": "2026-12-27T06:38:16+00:00",
+          "sha256": "d70990ea85849b99f21ed9fd5346d852d8f98d563a295c187e3b3c62160efa9d",
+          "last_managed_stage": "initial",
+          "path": "0.4.1/01-uboot-initial.json"
+        },
+        {
+          "index": 2,
+          "label": "uboot-after-ddr",
+          "source": "Live U-Boot",
+          "captured_at": "2026-12-27T06:40:48+00:00",
+          "sha256": "5f82f626271c1aca84ea6ee2f18b4936a14526c5fd71dc375b2a2262fdd8c4a5",
+          "last_managed_stage": "ddr_loaded",
+          "path": "0.4.1/02-uboot-after-ddr.json"
+        },
+        {
+          "index": 3,
+          "label": "uboot-after-pcap",
+          "source": "Live U-Boot",
+          "captured_at": "2026-12-27T06:41:28+00:00",
+          "sha256": "683791ac0c1b7ba1a09b9681b0b66c360a0ca096295d27662c26795bb273a938",
+          "last_managed_stage": "pcap_done",
+          "path": "0.4.1/03-uboot-after-pcap.json"
+        },
+        {
+          "index": 4,
+          "label": "linux-after-boot",
+          "source": "Live Linux root",
+          "captured_at": "2026-12-27T06:42:26+00:00",
+          "sha256": "afcfe7c702a4d1a4786c01ad481d29a245f7b5340aa7f44f10805968593aabdc",
+          "last_managed_stage": "linux_boot_started",
+          "path": "0.4.1/04-linux-after-boot.json"
+        }
+      ]
+    },
+    {
+      "version": "0.5.0",
+      "id": "clock-20261227T174312Z-7c08e047",
+      "original_archive_sha256": "9a0221105b32f5ad4e02fdd49c6e80a760e8fc576c56e3107f28cb0f023fc0dd",
+      "captures": [
+        {
+          "index": 1,
+          "label": "uboot-initial",
+          "source": "Live U-Boot",
+          "captured_at": "2026-12-27T17:44:17+00:00",
+          "sha256": "f62666a63e015f62df5e5687d6d31effb2f1cf92d7e8bd4f224e6810e4f901c6",
+          "last_managed_stage": "initial",
+          "path": "0.5.0/reset-01-uboot-initial.json"
+        },
+        {
+          "index": 2,
+          "label": "uboot-after-ddr",
+          "source": "Live U-Boot",
+          "captured_at": "2026-12-27T17:45:52+00:00",
+          "sha256": "8ce3d125b9b008665856b0ab4eb959e9c0e242cccb370ad93f015cbfbd6f0152",
+          "last_managed_stage": "ddr_loaded",
+          "path": "0.5.0/reset-02-uboot-after-ddr.json"
+        },
+        {
+          "index": 3,
+          "label": "uboot-after-pcap",
+          "source": "Live U-Boot",
+          "captured_at": "2026-12-27T17:46:25+00:00",
+          "sha256": "e723c7e4698affcc9c0e91389f576513a9c26376296175c798a5447411763455",
+          "last_managed_stage": "pcap_done",
+          "path": "0.5.0/reset-03-uboot-after-pcap.json"
+        },
+        {
+          "index": 4,
+          "label": "uboot-after-pcap",
+          "source": "Live U-Boot",
+          "captured_at": "2026-12-27T17:48:14+00:00",
+          "sha256": "021bb88453e8e96519ade3338f58edff4b95adeb8d79458d07ae60a1a7055881",
+          "last_managed_stage": "pcap_done",
+          "path": "0.5.0/reset-04-uboot-after-pcap.json"
+        },
+        {
+          "index": 5,
+          "label": "uboot-after-ddr",
+          "source": "Live U-Boot",
+          "captured_at": "2026-12-27T17:48:58+00:00",
+          "sha256": "0d09fffd013cec1153d9dd7036f013343803cc970d0f30c334b6fc305b3fa0a9",
+          "last_managed_stage": "ddr_loaded",
+          "path": "0.5.0/reset-05-uboot-after-ddr.json"
+        },
+        {
+          "index": 6,
+          "label": "uboot-after-pcap",
+          "source": "Live U-Boot",
+          "captured_at": "2026-12-27T17:49:27+00:00",
+          "sha256": "285be6f3ca881d895e40e338931e2beabe7ea35948f513925b2495faf3e7067b",
+          "last_managed_stage": "pcap_done",
+          "path": "0.5.0/reset-06-uboot-after-pcap.json"
+        },
+        {
+          "index": 7,
+          "label": "linux-after-boot",
+          "source": "Live Linux root",
+          "captured_at": "2026-12-27T17:50:18+00:00",
+          "sha256": "841f7b967db13af8ea27539984c059504d1330de0369db05601c63ab0c43a240",
+          "last_managed_stage": "linux_boot_started",
+          "path": "0.5.0/reset-07-linux-after-boot.json"
+        }
+      ]
+    }
+  ],
+  "bitstream": {
+    "name": "ebaz28_eth125_mii_TEST.bit",
+    "size": 2083878,
+    "crc32": "F43B51FE",
+    "sha256": "1719f592387f7a1867dac3a34e2408827a682af0379ae016895bd466d79c7e5d",
+    "published": false
+  },
+  "observations": {
+    "clock_changed_registers": [
+      1,
+      0,
+      12
+    ],
+    "reset_changed_registers": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "reset_operator_restart_between_captures": [
+      3,
+      4
+    ],
+    "pcap_transformed_crc32": "B866785D",
+    "linux_network": {
+      "0.4.1": {
+        "local_ping_avg_ms": 0.504,
+        "external_ping_avg_ms": 36.75,
+        "packet_loss_pct": 0
+      },
+      "0.5.0": {
+        "local_ping_avg_ms": 0.554,
+        "external_ping_avg_ms": 46.786,
+        "packet_loss_pct": 0
+      }
+    }
+  }
+}

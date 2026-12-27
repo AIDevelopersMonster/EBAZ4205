@@ -1,0 +1,65 @@
+Selected exact lines from original UART; other lines omitted; not a continuous transcript.
+RESET_CAPTURE_PASS: 20/20 documented registers; read-only
+f800700c: 5802100f                               ...X
+Bytes transferred = 2083878 (1fcc26 hex)
+crc32 for 00100000 ... 002fcc25 ==> f43b51fe
+DDR_CRC_PASS address=0x00100000 size=2083878 CRC32=f43b51fe
+RESET_CAPTURE_PASS: 20/20 documented registers; read-only
+crc32 for 00100000 ... 002fcc25 ==> f43b51fe
+  design filename = "ps7_reference_bd_wrapper;UserID=0XFFFFFFFF;Version=2025.2.1;SW_CRC=164b14a7"
+  part number = "7z010clg400"
+  bytes in bitstream = 2083740
+zynq_align_dma_buffer: Align buffer at 10008a to 100020(swap 1)
+f800700c: 50021004                               ...P
+FPGA_LOAD_COMMAND_PASS; DONE bit set. Functional tests remain required.
+RESET_CAPTURE_PASS: 20/20 documented registers; read-only
+crc32 for 00100000 ... 002fcc25 ==> b866785d
+[Ошибка] CRC mismatch; expected f43b51fe. NO PROGRAMMING.
+[STOP] CRC mismatch; expected f43b51fe. NO PROGRAMMING.
+crc32 for 00100000 ... 002fcc25 ==> b866785d
+[Ошибка] CRC mismatch; expected f43b51fe. NO PROGRAMMING.
+[STOP] CRC mismatch; expected f43b51fe. NO PROGRAMMING.
+f800700c: 50021004                               ...P
+Bytes transferred = 2083878 (1fcc26 hex)
+crc32 for 00100000 ... 002fcc25 ==> f43b51fe
+DDR_CRC_PASS address=0x00100000 size=2083878 CRC32=f43b51fe
+crc32 for 00100000 ... 002fcc25 ==> f43b51fe
+DDR_CRC_PASS address=0x00100000 size=2083878 CRC32=f43b51fe
+crc32 for 00100000 ... 002fcc25 ==> f43b51fe
+  design filename = "ps7_reference_bd_wrapper;UserID=0XFFFFFFFF;Version=2025.2.1;SW_CRC=164b14a7"
+  part number = "7z010clg400"
+  bytes in bitstream = 2083740
+zynq_align_dma_buffer: Align buffer at 10008a to 100020(swap 1)
+f800700c: 50021004                               ...P
+FPGA_LOAD_COMMAND_PASS; DONE bit set. Functional tests remain required.
+RESET_CAPTURE_PASS: 20/20 documented registers; read-only
+f800700c: 5802100f                               ...X
+Bytes transferred = 2083878 (1fcc26 hex)
+crc32 for 00100000 ... 002fcc25 ==> f43b51fe
+DDR_CRC_PASS address=0x00100000 size=2083878 CRC32=f43b51fe
+crc32 for 00100000 ... 002fcc25 ==> f43b51fe
+DDR_CRC_PASS address=0x00100000 size=2083878 CRC32=f43b51fe
+RESET_CAPTURE_PASS: 20/20 documented registers; read-only
+crc32 for 00100000 ... 002fcc25 ==> f43b51fe
+DDR_CRC_PASS address=0x00100000 size=2083878 CRC32=f43b51fe
+crc32 for 00100000 ... 002fcc25 ==> f43b51fe
+  design filename = "ps7_reference_bd_wrapper;UserID=0XFFFFFFFF;Version=2025.2.1;SW_CRC=164b14a7"
+  part number = "7z010clg400"
+  bytes in bitstream = 2083740
+zynq_align_dma_buffer: Align buffer at 10008a to 100020(swap 1)
+f800700c: 50021004                               ...P
+FPGA_LOAD_COMMAND_PASS; DONE bit set. Functional tests remain required.
+RESET_CAPTURE_PASS: 20/20 documented registers; read-only
+f800700c: 50021004                               ...P
+NAND read: device 0 offset 0x300000, size 0x500000
+NAND read: device 0 offset 0x800000, size 0x20000
+LINUX_BOOT_STARTED; NAND Linux booting with current PL (factory bitstream skipped).
+rtc-pcf8563: probe of 0-0051 failed with error -5
+RESET_CAPTURE_PASS: 20/20 documented registers; read-only
+	Speed: 100Mb/s
+	Duplex: Full
+	Link detected: yes
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.493/0.554/0.676 ms
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 43.387/46.786/50.726 ms

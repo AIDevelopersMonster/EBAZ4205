@@ -11,7 +11,7 @@ import tempfile
 
 from ebaz_clock import raw_values, register_details, clocks, reference_hz, report
 
-VERSION = "0.4.1"
+VERSION = "0.5.0"
 
 
 def utc_now():
@@ -123,6 +123,9 @@ class Experiment:
         self.started=utc_now()
         self.stage="initial"
         self.entries=[]
+        self.reset_entries=[]
+        self.reset_last=None
+        self.reset_previous=None
         self.last_snapshot=None
         self.previous_snapshot=None
         self.events=[]
@@ -174,6 +177,47 @@ class Experiment:
         self._summaries()
         return path,previous
 
+    def capture_reset(self,snap):
+        from ebaz_reset import raw_values
+        raw_values(snap)
+        label=self.label(snap["source"])
+        index=len(self.reset_entries)+1
+        name=f"reset-{index:02d}-{label}"
+        path=self.snapshots/(name+".json")
+        if path.exists(): raise FileExistsError(path)
+        atomic_text(path,json_text(snap))
+        self.reset_entries.append({"index":index,"label":label,"source":snap["source"],
+            "captured_at":snap["captured_at"],"snapshot":path.relative_to(self.path).as_posix(),
+            "sha256":sha256(path.read_bytes()).hexdigest(),"report":f"reports/{name}.txt",
+            "last_managed_stage":self.stage})
+        self.reset_previous=self.reset_last
+        self.reset_last=snap
+        self._summaries()
+        return path,self.reset_previous
+
+    def _reset_summaries(self):
+        import ebaz_reset as reset
+        sections=["KonSol v"+VERSION+" — Reset Inspector","Эксперимент: "+self.id,
+                  "Только чтение. Снимки неатомарны; снятый сброс не доказывает работоспособность.",
+                  "REBOOT_STATUS изменяем программно. Причины не гарантированно полны.",
+                  "Снимков: "+str(len(self.reset_entries))]
+        previous=None
+        for entry in self.reset_entries:
+            path=self.path/entry["snapshot"]
+            if sha256(path.read_bytes()).hexdigest()!=entry["sha256"]:
+                raise ValueError("Reset JSON SHA256 mismatch: "+entry["snapshot"])
+            snap=reset.load_snapshot(path)
+            sections.extend(["",entry["snapshot"],"SHA256 "+entry["sha256"]])
+            value=reset.report(snap)
+            if previous is not None:
+                delta=reset.comparison_report(previous,snap)
+                sections.append(delta)
+                value+="\nСРАВНЕНИЕ\n"+delta
+            else: sections.append("Первый живой снимок — база.")
+            atomic_text(self.path/entry["report"],value)
+            previous=snap
+        atomic_text(self.reports/"reset-experiment-report.txt","\n".join(sections)+"\n")
+
     def refresh_report(self):
         self._summaries()
 
@@ -211,8 +255,10 @@ class Experiment:
                 sections.append(f'{event["time"]} | {kind} | {meta}')
         sections.append("После последнего чтения UART/операции продолжают записываться отдельно. Функциональный PASS автоматически не присваивается.")
         atomic_text(self.reports/"experiment-report.txt","\n".join(sections)+"\n")
+        self._reset_summaries()
         atomic_text(self.path/"manifest.json",json_text({
             "schema":"konsol-experiment-v1","version":VERSION,"experiment_id":self.id,
             "started_at":self.started,"captures":self.entries,
+            "reset_captures":self.reset_entries,"reset_report":"reports/reset-experiment-report.txt",
             "uart_log":"logs/uart.txt","operation_log":"logs/actions.jsonl",
             "report":"reports/experiment-report.txt"}))

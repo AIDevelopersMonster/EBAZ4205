@@ -2,7 +2,7 @@
 
 [Главная / Home](README.md) · [Документация / Documentation](docs/README.md) · [Roadmap](ROADMAP.md) · [Матрица верификации / Verification matrix](docs/VERIFICATION_MATRIX_RU.md)
 
-**По состоянию на 23.12.2026 / As of 2026-12-23:** 15 опубликованных видео непосредственно о проекте EBAZ4205, расположенных в хронологическом порядке. / 15 published videos directly related to the EBAZ4205 project, in chronological order.
+**Обновлено 27.12.2026 / Updated 2026-12-27:** 17 учтённых видеоматериалов EBAZ4205. Новые ссылки добавлены по материалам проекта и сообщению автора; длительность новых видео не сверена. / 17 indexed videos; recently added links use project/author references, duration unverified.
 
 - **Общий плейлист / General playlist:** [FPGA — KONTAKT'S](https://www.youtube.com/playlist?list=PLVoFIRfTAAI7-d_Yk6bNVnj4atUdMxvT5).
 - **Канал / Channel:** [KONTAKT'S](https://www.youtube.com/@KONTAKTS).
@@ -30,10 +30,12 @@ The FPGA playlist covers other platforms as well; this index isolates EBAZ4205. 
 | 13 | 2026-12-19 | [FPGA на штатных 125 МГц без JTAG](https://youtu.be/9zHrmJCLbyM) / FPGA at the standard 125 MHz without JTAG | 29:50 | [EBAZ-28.2R](docs/EBAZ-28.2R_FACTORY125_UART_PCAP_AXI_GPIO_RU.md) · [Evidence](evidence/public/EBAZ-28.2R_FACTORY125_2026-12-19.md) |
 | 14 | 2026-12-20 | [KonSol EBAZ Loader — собственная инженерная среда](https://youtu.be/Vnt-NxRe01s) / KonSol EBAZ Loader — a custom engineering environment | 21:17 | [KonSol EBAZ Loader](tools/konsol-ebaz-loader/README.md) · [RU](tools/konsol-ebaz-loader/README_RU.md) |
 | 15 | 2026-12-20 | [ПОБЕДА! Собственная FPGA, Ethernet и Linux работают!](https://youtu.be/LwtELwOnFxE) / VICTORY! Custom FPGA, Ethernet and Linux are working | 29:52 | [EBAZ-28.3C ETH125](evidence/public/EBAZ-28.3C_ETH125_LINUX_AXI_GPIO_2026-12-20.md) · [AXI GPIO](docs/AXI_GPIO/README.md) |
+| 16 | 2026-12-23 (дата протокола) | [KonSol v0.3.0 — TFTP + VT100](https://youtu.be/bm7uBsmYzo0) / TFTP and VT100 | — | [EBAZ-28.3E](docs/EBAZ-28.3E_KONSOL_TFTP_RESIZE_RU.md) |
+| 17 | 2026-12-27 (добавлено) | [EBAZ4205 — Reset Inspector, KonSol v0.5.0](https://youtu.be/QgwNsqObRXw) / Reset Inspector | — | [Протокол](evidence/public/KonSol-Inspectors-2026-12-27/README.md) · [Лаборатория](tools/konsol-ebaz-loader/RESET_INSPECTOR_RU.md) |
 
 ## Дополнительный теоретический материал / Related theory
 
-- [JTAG — IEEE 1149.1: TAP, Boundary Scan, FPGA, MCU и SoC](https://youtu.be/Ntm_oZ-TvkU) — 04.12.2026; общий материал, не входит в число 15 видео EBAZ4205. / General background, not counted among the 15 EBAZ4205 videos.
+- [JTAG — IEEE 1149.1: TAP, Boundary Scan, FPGA, MCU и SoC](https://youtu.be/Ntm_oZ-TvkU) — 04.12.2026; общий материал, не входит в число 17 учтённых видео EBAZ4205. / General background, not counted among the 17 indexed EBAZ4205 videos.
 
 ## Ведение индекса / Maintenance
 

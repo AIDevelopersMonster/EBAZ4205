@@ -1,4 +1,4 @@
-"""Tk desktop front end for KonSol EBAZ Loader v0.4.1."""
+"""Tk desktop front end for KonSol EBAZ Loader v0.5.0."""
 from pathlib import Path
 from queue import Empty
 import binascii
@@ -33,6 +33,7 @@ PHASE_LABELS={
     "upload_tftp":"Загрузка в DDR (TFTP / Ethernet)…",
     "program":"Программирование FPGA (PCAP)…",
     "boot_linux":"Запуск Linux из NAND (без заводской PL)…",
+    "reset_capture":"Reset Inspector: чтение SLCR…",
     "clock_capture":"Clock Inspector: чтение SLCR…",
     "net_check":"Проверка сети в U-Boot (DHCP + ping)…",
 }
@@ -62,6 +63,7 @@ class App:
         self.busy=None
         self.phase=None
         self.clock_window=None
+        self.reset_window=None
         self.path=None
         self.valid_bit=False
         self.local_bits={}
@@ -76,7 +78,7 @@ class App:
         self.progress=tk.DoubleVar(value=0)
         self.progress_text=tk.StringVar(value="Ожидание")
         self.cmd=tk.StringVar()
-        root.title("KonSol EBAZ Loader v0.4.1")
+        root.title("KonSol EBAZ Loader v0.5.0")
         root.geometry("1200x820")
         root.minsize(950,690)
         root.configure(bg=BG)
@@ -109,7 +111,7 @@ class App:
         header=tk.Frame(r,bg=DARK,padx=22,pady=14)
         header.pack(fill="x")
         tk.Label(header,text="KonSol EBAZ Loader",font=("Segoe UI",22,"bold"),bg=DARK,fg="white").pack(side="left")
-        tk.Label(header,text="v0.4.1  /  XC7Z010  /  TFTP + UART",font=("Segoe UI",11),bg=DARK,fg="#adc9df",padx=16).pack(side="left")
+        tk.Label(header,text="v0.5.0  /  XC7Z010  /  TFTP + UART",font=("Segoe UI",11),bg=DARK,fg="#adc9df",padx=16).pack(side="left")
         tk.Label(header,textvariable=self.state,font=("Segoe UI",10,"bold"),bg=DARK,fg="#8de0d0",wraplength=520,justify="right").pack(side="right")
         bar=ttk.Frame(r,padding=(18,10))
         bar.pack(fill="x")
@@ -241,6 +243,7 @@ class App:
         tools.pack(fill="x",pady=(0,6))
         ttk.Label(tools,text="UART / U-Boot / Linux",style="Panel.TLabel",font=("Segoe UI",13,"bold")).pack(side="left")
         ttk.Button(tools,text="Clock Inspector",command=self.open_clock).pack(side="left",padx=8)
+        ttk.Button(tools,text="Reset Inspector",command=self.open_reset).pack(side="left",padx=4)
         ttk.Button(tools,text="Папка эксперимента",command=self.open_experiment).pack(side="right",padx=(6,0))
         ttk.Button(tools,text="Очистить",command=self.clear).pack(side="right")
         ttk.Label(right,textvariable=self.experiment_label,style="PanelMuted.TLabel",wraplength=750).pack(anchor="w",pady=(0,2))
@@ -540,6 +543,13 @@ class App:
             self.clock_window.win.lift()
         self.clock_window.sync()
 
+    def open_reset(self):
+        from ebaz_reset_gui import ResetWindow
+        if self.reset_window is None or not self.reset_window.win.winfo_exists():
+            self.reset_window=ResetWindow(self)
+        else:self.reset_window.win.lift()
+        self.reset_window.sync()
+
     def sync(self):
         idle=self.busy is None
         def enable(w,ok):
@@ -573,6 +583,8 @@ class App:
         enable(self.cancel_btn,can_cancel and not self.session.cancel.is_set())
         if self.clock_window is not None and self.clock_window.win.winfo_exists():
             self.clock_window.sync()
+        if self.reset_window is not None and self.reset_window.win.winfo_exists():
+            self.reset_window.sync()
 
     def storage_error(self,exc):
         self.experiment_label.set("ОШИБКА ХРАНЕНИЯ: "+str(exc)+" | "+self.experiment.id)
@@ -607,6 +619,10 @@ class App:
             self.clock_window.win.destroy()
             self.clock_window=None
             self.open_clock()
+        if self.reset_window is not None and self.reset_window.win.winfo_exists():
+            self.reset_window.win.destroy()
+            self.reset_window=None
+            self.open_reset()
 
     def append(self,s):
         self.log.append(s)
@@ -643,6 +659,16 @@ class App:
                     label=PHASE_LABELS.get(value,value)
                     self.state.set(label)
                     self.progress_text.set(label)
+                elif kind=="reset_progress":
+                    if self.reset_window is not None and self.reset_window.win.winfo_exists():
+                        n,total=value
+                        self.reset_window.status.set(f"Чтение SLCR: {n}/{total}")
+                elif kind=="reset_snapshot":
+                    if self.reset_window is not None and self.reset_window.win.winfo_exists():
+                        self.reset_window.live_snapshot(value)
+                    else:
+                        try:self.experiment.capture_reset(value)
+                        except (OSError,ValueError) as exc:self.storage_error(exc)
                 elif kind=="clock_progress":
                     if self.clock_window is not None and self.clock_window.win.winfo_exists():
                         n,total=value
@@ -655,6 +681,8 @@ class App:
                         except (OSError,ValueError) as exc:self.storage_error(exc)
                 elif kind=="error":
                     self.record_event("error", action=self.busy, message=value)
+                    if self.busy=="reset_capture" and self.reset_window is not None and self.reset_window.win.winfo_exists():
+                        self.reset_window.status.set("STOP: "+value+"; предыдущий снимок сохранён")
                     if self.busy=="clock_capture" and self.clock_window is not None and self.clock_window.win.winfo_exists():
                         self.clock_window.status.set("STOP: "+value+"; предыдущий снимок сохранён")
 
