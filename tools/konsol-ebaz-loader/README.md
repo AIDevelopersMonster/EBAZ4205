@@ -1,10 +1,29 @@
-# KonSol EBAZ Loader v0.3.0
+# KonSol EBAZ Loader v0.4.0 — hardware-test candidate
 
 [Русская документация и пошаговый практикум](README_RU.md) · [KonSol EBAZ Loader video demonstration](https://youtu.be/Vnt-NxRe01s) · [EBAZ4205 video index (RU/EN)](../../VIDEO_INDEX.md)
 
 A standalone Python/Tkinter desktop tool and CLI for EBAZ4205 (Zynq-7010).
 Developed within the KonSol project through collaborative engineering by
 the human experimenter and ChatGPT.
+
+## New in 0.4.0: Clock Inspector
+
+Read-only SLCR diagnostics for Zynq-7000. Open **Clock Inspector** beside the UART
+terminal. It can read a confirmed U-Boot or supported Linux root prompt,
+decode 44 documented registers (162 named/special fields plus reserved masks),
+display calculated PLL/CPU/DDR/PCAP/FCLK/peripheral clocks and independent gates,
+and compare captures with an archived baseline. No hardware write command or
+debugfs mount is required. External MII/EMIO/MIO rates are not inferred.
+
+Use **Reference** to see the archived 24 December 2026 Linux dump without UART;
+this is an historical sample, not a fresh hardware measurement. The nominal
+PS_CLK is editable. Capture, import, compare and export JSON/TXT. No host-specific
+paths or port defaults are imposed. See [CLOCK_INSPECTOR_RU.md](CLOCK_INSPECTOR_RU.md)
+for the test procedure and supported scope.
+
+Status: 79 automated tests passed in the development environment (62 previous,
+17 new). Actual Tk window and EBAZ hardware capture have not yet been verified.
+Do not treat a decoded frequency as an oscilloscope measurement.
 
 ## Quick start
 

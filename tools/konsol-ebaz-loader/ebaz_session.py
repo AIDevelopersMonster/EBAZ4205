@@ -324,6 +324,29 @@ class Session:
                     self.port.write(reply)
                 self.port.flush()
 
+    def _clock_capture(self, expected, hz):
+        from ebaz_clock import read_uboot, read_linux, snapshot, reference_hz
+        hz = reference_hz(hz)
+        # Inspect pending output before trusting the last detected prompt.
+        for _ in range(64):
+            if not self.port.in_waiting:
+                break
+            self._idle_read()
+        if self.port.in_waiting or self.mode != expected or expected not in ("uboot", "linux-root"):
+            raise LoaderError("Clock Inspector: требуется подтверждённое приглашение U-Boot или Linux root")
+        self._invalidate_prompt()
+        self.emit("phase", "clock_capture")
+        board = Board(self.port, self._output)
+        if expected == "uboot":
+            raw = read_uboot(board, lambda n,t:self.emit("clock_progress",(n,t)))
+        else:
+            raw = read_linux(board)
+        snap = snapshot(raw, hz, "Live U-Boot" if expected == "uboot" else "Live Linux root")
+        self._set_mode(expected)
+        self._output("CLOCK_CAPTURE_PASS: 44/44 documented registers; read-only, nominal rates")
+        self.emit("clock_snapshot", snap)
+        self.emit("result", "Clock Inspector: 44/44 регистров прочитаны")
+
     def _restart(self, expected):
         # Consume bytes already waiting before trusting the last prompt.
         for _ in range(64):
@@ -383,6 +406,8 @@ class Session:
                     self._close()
                 elif self.port is None:
                     raise LoaderError("COM not connected")
+                elif action == "clock_capture":
+                    self._clock_capture(*args)
                 elif action == "reboot":
                     self._restart(*args)
                 elif action == "send":

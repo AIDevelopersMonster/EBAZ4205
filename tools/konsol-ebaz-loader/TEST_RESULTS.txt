@@ -65,3 +65,15 @@ test_stale_prompt_and_crc (test_v02.Version2) ... ok
 Ran 62 tests in 2.349s
 
 OK
+
+=== v0.4.0 Clock Inspector (development candidate, 2026-12-27) ===
+Base: main 21315b5f7af2bb6b2a3ae74813e31f9b9ee987eb
+python -m unittest discover -s tests -q: 79 tests PASS
+62 preceding + 17 new tests (test_clock.py).
+44 documented register masks / 162 fields cover every 32-bit word.
+Archived 2026-12-24 Linux reference decoded; FCLK0 125 MHz continuous,
+FCLK1 25 MHz continuous, FCLK2/3 stopped (configured 41.667 MHz);
+GEM0 external EMIO, no inferred rate.
+Simulated UART: both modes PASS, incomplete/unknown prompt refused.
+Actual physical UART, Windows GUI, timing measurements: NOT TESTED.
+No register or nonvolatile writes by Clock Inspector.
