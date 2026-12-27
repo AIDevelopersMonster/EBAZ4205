@@ -1,4 +1,9 @@
-# KonSol EBAZ Loader v0.5.0 — GUI + CLI, аппаратный PASS
+# KonSol EBAZ Loader v0.6.0 — аппаратный PASS
+
+Новый [MIO / EMIO Inspector](MIO_INSPECTOR_RU.md): 58 SLCR + 8 GPIO условно, 54 MIO, 64 логических EMIO, сравнение и автоматический архив. Только чтение. Аппаратная приёмка: два снимка 66/66 и один 58/58 (GPIO gate OFF в Linux); 114 автоматических тестов PASS. [Протокол](../../evidence/public/KonSol-MIO-EMIO-2026-12-28/README.md) · [Видео](https://youtu.be/S4StRxHhmmc).
+
+## Предыдущий подтверждённый релиз v0.5.0
+
 
 20 регистров UG585, 56 полей, только чтение. Clock Inspector сохранён. 103 автоматических теста PASS; 7 живых снимков Reset Inspector, каждый 20/20. [Пошаговый эксперимент](RESET_INSPECTOR_RU.md) · [Аппаратный протокол](../../evidence/public/KonSol-Inspectors-2026-12-27/README.md) · [Видео](https://youtu.be/QgwNsqObRXw).
 

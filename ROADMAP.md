@@ -1,10 +1,14 @@
 # EBAZ4205 — дорожная карта и точка продолжения
 
-## Актуальная контрольная точка 27.12.2026 — KonSol v0.5.0 (BOARD PASS)
+## Актуальная контрольная точка 28.12.2026 — KonSol v0.6.0 (BOARD PASS)
+
+MIO / EMIO Inspector: 3 снимка 66/66, 66/66, 58/58; 0/66 после PCAP, 1/58 после Linux (APER_CLK_CTRL, GPIO gate OFF); 114/114 тестов. TFTP/PCAP, DHCP/ping в U-Boot и Linux root подтверждены. Отдельное повторное чтение и IP/AXI GPIO в Linux в этом опыте не зафиксированы. [Протокол](evidence/public/KonSol-MIO-EMIO-2026-12-28/README.md) · [Инструкция](tools/konsol-ebaz-loader/MIO_INSPECTOR_RU.md) · [Видео](https://youtu.be/S4StRxHhmmc).
+
+## Предыдущая контрольная точка 27.12.2026 — KonSol v0.5.0 (BOARD PASS)
 
 Clock Inspector v0.4.1: 4×44, переходы 1/44, 0/44, 12/44. Reset Inspector v0.5.0: 7×20, все 6 сравнений 0/20; 103/103 offline tests. PCAP преобразует исходный DDR-буфер (F43B51FE → B866785D, модель совпадает), повторная загрузка обязательна. Linux с текущей PL, DHCP и ICMP проверены; визуальное подтверждение LED не входит в этот журнал. [Проверяемый протокол](evidence/public/KonSol-Inspectors-2026-12-27/README.md) · [KonSol](tools/konsol-ebaz-loader/README_RU.md) · [Видео](https://youtu.be/QgwNsqObRXw).
 
-Следующий этап v0.6.0: MIO/EMIO Inspector, только чтение; сопоставление SLCR, документации, pinmaps и PL design. Сохранять воспроизводимые снимки, источники и тесты. Собственный Linux/DTB, драйверы, независимый cold boot и RTC остаются открыты.
+Следующий этап v0.7.0: AXI / Address Map Inspector; сопоставить адреса PS/PL, Vivado и Device Tree. Только безопасные документированные чтения, не слепое MMIO-сканирование. Сохранять воспроизводимые снимки, источники и тесты. Собственный Linux/DTB, драйверы, независимый cold boot и RTC остаются открыты.
 
 
 **Восстановлена 11.12.2026 из ранее сохранённых журналов.** Это навигационный индекс прежней программы, а не новый план и не новый аппаратный результат. Исходная контрольная точка: [коммит 716e04a от 09.11.2026](https://github.com/AIDevelopersMonster/EBAZ4205/commit/716e04aba028ea7a4959ca28645093ff8585d21b).

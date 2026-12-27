@@ -1,0 +1,50 @@
+{
+  "version": "0.6.0",
+  "experiment_id": "clock-20261227T211136Z-b0dca2f6",
+  "source_archive_sha256": "4f6e9037e8ccc9280076830a9464eca15daaf9659d7bed91fcb0e42355c7e0a3",
+  "capture_time_basis": "UTC; local Europe/Moscow 2026-12-28",
+  "video": "https://youtu.be/S4StRxHhmmc",
+  "captures": [
+    {
+      "path": "mio-01-uboot-initial.json",
+      "sha256": "35cb47e256eac6c5b238537c78ea93a462ab8bbf257e66a9cf75b4980ffbb395",
+      "source": "Live U-Boot",
+      "captured_at": "2026-12-27T21:13:41+00:00",
+      "register_count": 66,
+      "slcr_count": 58,
+      "gpio_count": 8
+    },
+    {
+      "path": "mio-02-uboot-after-pcap.json",
+      "sha256": "ffd460809ae249aee8c820b41bcf3da5dd7ba23f843c44a59c00029283bb262b",
+      "source": "Live U-Boot",
+      "captured_at": "2026-12-27T21:17:24+00:00",
+      "register_count": 66,
+      "slcr_count": 58,
+      "gpio_count": 8
+    },
+    {
+      "path": "mio-03-linux-after-boot.json",
+      "sha256": "f4ece65beed48b1e6bfd749781bfe0f657ac985a32d1dc59b596e1bd26b14667",
+      "source": "Live Linux root",
+      "captured_at": "2026-12-27T21:20:09+00:00",
+      "register_count": 58,
+      "slcr_count": 58,
+      "gpio_count": 0
+    }
+  ],
+  "observations": {
+    "changes": [
+      0,
+      1
+    ],
+    "common_counts": [
+      66,
+      58
+    ],
+    "unavailable_gpio_in_linux": 8,
+    "bitstream_crc32": "F43B51FE",
+    "bitstream_size": 2083878,
+    "host_tests": 114
+  }
+}

@@ -1,0 +1,1406 @@
+{
+  "0": {
+    "0": {
+      "0": "NEXT",
+      "1": "Quad SPI 1 chip select, OUT"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Chip Select 0, OUT",
+      "2": "NAND Flash Chip Select, OUT",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 0 (bank 0), I/O",
+      "1": "RESERVED",
+      "2": "RESERVED",
+      "3": "RESERVED",
+      "4": "RESERVED",
+      "5": "RESERVED",
+      "6": "RESERVED",
+      "7": "RESERVED"
+    }
+  },
+  "1": {
+    "0": {
+      "0": "NEXT",
+      "1": "Quad SPI 0 Chip Select, OUT"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM Address Bit 25, OUT",
+      "2": "SRAM/NOR Chip Select 1, OUT",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 1 (bank 0), I/O",
+      "1": "RESERVED",
+      "2": "RESERVED",
+      "3": "RESERVED",
+      "4": "RESERVED",
+      "5": "RESERVED",
+      "6": "RESERVED",
+      "7": "RESERVED"
+    }
+  },
+  "2": {
+    "0": {
+      "0": "NEXT",
+      "1": "Quad SPI 0 IO Bit 0, I/O"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Data Bit 8, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "RESERVED",
+      "2": "NAND Flash ALEn, OUT",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 2 (bank 0), I/O",
+      "1": "RESERVED",
+      "2": "RESERVED",
+      "3": "RESERVED",
+      "4": "RESERVED",
+      "5": "RESERVED",
+      "6": "RESERVED",
+      "7": "RESERVED"
+    }
+  },
+  "3": {
+    "0": {
+      "0": "NEXT",
+      "1": "Quad SPI 0 IO Bit 1, I/O"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Data Bit 9, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Data bit 0, I/O",
+      "2": "NAND WE_B, OUT",
+      "3": "SDIO 1 Card Power, OUT"
+    },
+    "3": {
+      "0": "GPIO 3 (bank 0), I/O",
+      "1": "RESERVED",
+      "2": "RESERVED",
+      "3": "RESERVED",
+      "4": "RESERVED",
+      "5": "RESERVED",
+      "6": "RESERVED",
+      "7": "RESERVED"
+    }
+  },
+  "4": {
+    "0": {
+      "0": "NEXT",
+      "1": "Quad SPI 0 IO Bit 2, I/O"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Data Bit 10, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Data Bit 1, I/O",
+      "2": "NAND Flash IO Bit 2, I/O",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 4 (bank 0), I/O",
+      "1": "RESERVED",
+      "2": "RESERVED",
+      "3": "RESERVED",
+      "4": "RESERVED",
+      "5": "RESERVED",
+      "6": "RESERVED",
+      "7": "RESERVED"
+    }
+  },
+  "5": {
+    "0": {
+      "0": "NEXT",
+      "1": "Quad SPI 0 IO Bit 3, I/O"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Data Bit 11, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Data Bit 2, I/O",
+      "2": "NAND Flash IO Bit 0, I/O",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 5 (bank 0), I/O",
+      "1": "RESERVED",
+      "2": "RESERVED",
+      "3": "RESERVED",
+      "4": "RESERVED",
+      "5": "RESERVED",
+      "6": "RESERVED",
+      "7": "RESERVED"
+    }
+  },
+  "6": {
+    "0": {
+      "0": "NEXT",
+      "1": "Quad SPI 0 Clock, OUT"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Data Bit 12, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Data Bit 3, I/O",
+      "2": "NAND Flash IO Bit 1, I/O",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 6 (bank 0), I/O",
+      "1": "RESERVED",
+      "2": "RESERVED",
+      "3": "RESERVED",
+      "4": "RESERVED",
+      "5": "RESERVED",
+      "6": "RESERVED",
+      "7": "RESERVED"
+    }
+  },
+  "7": {
+    "0": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Data Bit 13, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR OE_B, OUT",
+      "2": "NAND Flash CLE_B, OUT",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 7 (bank 0), OUT only",
+      "1": "RESERVED",
+      "2": "RESERVED",
+      "3": "RESERVED",
+      "4": "RESERVED",
+      "5": "RESERVED",
+      "6": "RESERVED",
+      "7": "RESERVED"
+    }
+  },
+  "8": {
+    "0": {
+      "0": "NEXT",
+      "1": "Quad SPI Feedback Clock, OUT"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Data Bit 14, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "RESERVED",
+      "2": "NAND Flash RD_B, OUT",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 8 (bank 0), OUT only",
+      "1": "CAN 1 Tx, OUT",
+      "2": "SRAM/NOR BLS_B, OUT",
+      "3": "RESERVED",
+      "4": "RESERVED",
+      "5": "RESERVED",
+      "6": "RESERVED",
+      "7": "UART 1 TxD, OUT"
+    }
+  },
+  "9": {
+    "0": {
+      "0": "NEXT",
+      "1": "Quad SPI 1 Flash Memory Clock, OUT"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Data Bit 15, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Data Bit 6, I/O",
+      "2": "NAND Flash IO Bit 4, I/O",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 9 (bank 0), I/O",
+      "1": "CAN 1 Rx, IN",
+      "2": "RESERVED",
+      "3": "RESERVED",
+      "4": "RESERVED",
+      "5": "RESERVED",
+      "6": "RESERVED",
+      "7": "UART 1 RxD, IN"
+    }
+  },
+  "10": {
+    "0": {
+      "0": "NEXT",
+      "1": "Quad SPI 1 IO Bit 0, I/O"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Data Bit 2, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Data Bit 7, I/O",
+      "2": "NAND Flash IO Bit 5, I/O",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 10 (bank 0), I/O",
+      "1": "CAN 0 Rx, IN",
+      "2": "I2C 0 Serial Clock, I/O",
+      "3": "PJTAG TDI, IN",
+      "4": "SDIO 1 IO Bit 0, I/O",
+      "5": "SPI 1 MOSI, I/O",
+      "6": "RESERVED",
+      "7": "UART 0 RxD, IN"
+    }
+  },
+  "11": {
+    "0": {
+      "0": "NEXT",
+      "1": "Quad SPI 1 IO Bit 1, I/O"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Data Bit 3, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Data Bit 4, I/O",
+      "2": "NAND Flash IO Bit 6, I/O",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 11 (bank 0), I/O",
+      "1": "CAN 0 Tx, OUT",
+      "2": "I2C 0 Serial Data, I/O",
+      "3": "PJTAG TDO, OUT",
+      "4": "SDIO 1 Command, I/O",
+      "5": "SPI 1 MISO, I/O",
+      "6": "RESERVED",
+      "7": "UART 0 TxD, OUT"
+    }
+  },
+  "12": {
+    "0": {
+      "0": "NEXT",
+      "1": "Quad SPI 1 IO Bit 2, I/O"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Clock, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "RESERVED",
+      "2": "NAND Flash IO Bit 7, I/O",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 12 (bank 0), I/O",
+      "1": "CAN 1 Tx, OUT",
+      "2": "I2C 1 Serial Clock, I/O",
+      "3": "PJTAG TCK, IN",
+      "4": "SDIO 1 Clock, I/O",
+      "5": "SPI 1 Serial Clock, I/O",
+      "6": "RESERVED",
+      "7": "UART 1 TxD, OUT"
+    }
+  },
+  "13": {
+    "0": {
+      "0": "NEXT",
+      "1": "Quad SPI 1 IO Bit 3, I/O"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Control Signal, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Data Bit 5, I/O",
+      "2": "NAND Flash IO Bit 3, I/O",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 13 (bank 0), I/O",
+      "1": "CAN 1 Rx, IN",
+      "2": "I2C 1 Serial Data, I/O",
+      "3": "PJTAG TMS, IN",
+      "4": "SDIO 1 IO Bit 1, I/O",
+      "5": "SPI 1 Slave Select 0, I/O",
+      "6": "RESERVED",
+      "7": "UART 1 RxD, IN"
+    }
+  },
+  "14": {
+    "0": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Data Bit 0, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "RESERVED",
+      "2": "NAND Flash Busy, IN",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 14 (bank 0), I/O",
+      "1": "CAN 0 Rx, IN",
+      "2": "I2C 0 Serial Clock, I/O",
+      "3": "SWDT Clock, IN",
+      "4": "SDIO 1 IO Bit 2, I/O",
+      "5": "SPI 1 slave select 1, OUT",
+      "6": "RESERVED",
+      "7": "UART 0 RxD, IN"
+    }
+  },
+  "15": {
+    "0": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Data Bit 1, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 0, OUT",
+      "2": "RESERVED",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 15 (bank 0), I/O",
+      "1": "CAN 0 Tx, OUT",
+      "2": "I2C 0 Serial Data, I/O",
+      "3": "SWDT Reset, OUT",
+      "4": "SDIO 1 IO Bit 3, I/O",
+      "5": "SPI 1 Slave Select 2, OUT",
+      "6": "RESERVED",
+      "7": "UART 0 TxD, OUT"
+    }
+  },
+  "16": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 0 RGMII Tx Clock, OUT"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Data Bit 4, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 1, OUT",
+      "2": "NAND Flash IO Bit 8, I/O",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 16 (bank 0), I/O",
+      "1": "CAN 1 Tx, OUT",
+      "2": "I2C 1 Serial Clock, I/O",
+      "3": "RESERVED",
+      "4": "SDIO 0 Clock, I/O",
+      "5": "SPI 0 Serial Clock, I/O",
+      "6": "TTC 1 Wave, OUT",
+      "7": "UART 1 TxD, OUT"
+    }
+  },
+  "17": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 0 RGMII TxD Bit 0, OUT"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Data Bit 5, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 2, OUT",
+      "2": "NAND Flash IO Bit 9, I/O",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 17 (bank 0), I/O",
+      "1": "CAN 1 Rx, IN",
+      "2": "I2C 1 Serial Data, I/O",
+      "3": "RESERVED",
+      "4": "SDIO 0 Command, I/O",
+      "5": "SPI 0 MISO, I/O",
+      "6": "TTC 1 Clock, IN",
+      "7": "UART 1 RxD, IN"
+    }
+  },
+  "18": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 0 RGMII TxD Bit 1, OUT"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Data Bit 6, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 3, OUT",
+      "2": "NAND Flash IO Bit 10, I/O",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 18 (bank 0), I/O",
+      "1": "CAN 0 Rx, IN",
+      "2": "I2C 0 Serial Clock, I/O",
+      "3": "RESERVED",
+      "4": "SDIO 0 IO Bit 0, I/O",
+      "5": "SPI 0 Slave Select 0, I/O",
+      "6": "TTC 0 Wave, OUT",
+      "7": "UART 0 RxD, IN"
+    }
+  },
+  "19": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 0 RGMII TxD Bit 2, OUT"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Data Bit 7, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 4, OUT",
+      "2": "NAND Flash IO Bit 11, I/O",
+      "3": "UNCERTAIN (UG585 typo: 111 in 2-bit field; SDIO1 power?)"
+    },
+    "3": {
+      "0": "GPIO 19 (bank 0), I/O",
+      "1": "CAN 0 Tx, OUT",
+      "2": "I2C 0 Serial Data, I/O",
+      "3": "RESERVED",
+      "4": "SDIO 0 IO Bit 1, I/O",
+      "5": "SPI 0 Slave Select 1, OUT",
+      "6": "TTC 0 Clock, IN",
+      "7": "UART 0 TxD, OUT"
+    }
+  },
+  "20": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 0 RGMII TxD Bit 3, OUT"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 5, OUT",
+      "2": "NAND Flash IO Bit 12, I/O",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 20 (bank 0), I/O",
+      "1": "CAN 1 Tx, OUT",
+      "2": "I2C 1 Serial Clock, I/O",
+      "3": "RESERVED",
+      "4": "SDIO 0 IO Bit 2, I/O",
+      "5": "SPI 0 Slave Select 2, OUT",
+      "6": "RESERVED",
+      "7": "UART 1 TxD, OUT"
+    }
+  },
+  "21": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 0 RGMII Tx Control, OUT"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 6, OUT",
+      "2": "NAND Flash IO Bit 13, I/O",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 21 (bank 0), I/O",
+      "1": "CAN 1 Rx, IN",
+      "2": "I2C 1 Serial Data, I/O",
+      "3": "RESERVED",
+      "4": "SDIO 0 IO Bit 3, I/O",
+      "5": "SPI 0 MOSI, I/O",
+      "6": "RESERVED",
+      "7": "UART 1 RxD, IN"
+    }
+  },
+  "22": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 0 RGMII Rx Clock, IN"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Data Bit 2, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 7, OUT",
+      "2": "NAND Flash IO Bit 14, I/O",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 22 (bank 0), I/O",
+      "1": "CAN 0 Rx, IN",
+      "2": "I2C 0 Serial Clock, I/O",
+      "3": "PJTAG TDI, IN",
+      "4": "SDIO 1 IO Bit 0, I/O",
+      "5": "SPI 1 MOSI, I/O",
+      "6": "RESERVED",
+      "7": "UART 0 RxD, IN"
+    }
+  },
+  "23": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 0 RGMII RxD 0, IN"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Data Bit 3, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 8, OUT",
+      "2": "NAND Flash IO Bit 15, I/O",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 23 (bank 0), I/O",
+      "1": "CAN 0 Tx, OUT",
+      "2": "I2C 0 Serial Data, I/O",
+      "3": "PJTAG TDO, OUT",
+      "4": "SDIO 1 Command, I/O",
+      "5": "SPI 1 MISO, I/O",
+      "6": "RESERVED",
+      "7": "UART 0 TxD, OUT"
+    }
+  },
+  "24": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 0 RGMII RxD Bit 1, IN"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Clock output, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 9, OUT",
+      "2": "RESERVED",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 24 (bank 0), I/O",
+      "1": "CAN 1 Tx, OUT",
+      "2": "I2C 1 Serial Clock, I/O",
+      "3": "PJTAG TCK, IN",
+      "4": "SDIO 1 Clock, I/O",
+      "5": "SPI 1 Serial Clock, I/O",
+      "6": "RESERVED",
+      "7": "UART 1 TxD, OUT"
+    }
+  },
+  "25": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 0 RGMII RxD Bit2, IN"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Control Signal, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 10, OUT",
+      "2": "RESERVED",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 25 (bank 0), I/O",
+      "1": "CAN 1 Rx, IN",
+      "2": "I2C 1 Serial Data, I/O",
+      "3": "PJTAG TMS, IN",
+      "4": "SDIO 1 IO Bit 1, I/O",
+      "5": "SPI 1 Slave Select 0, I/O",
+      "6": "RESERVED",
+      "7": "UART 1 RxD, IN"
+    }
+  },
+  "26": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 0 RGMII RxD Bit 3, IN"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Data Bit 0, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 11, OUT",
+      "2": "RESERVED",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 26 (bank 0), I/O",
+      "1": "CAN 0 Rx, IN",
+      "2": "I2C 0 Serial Clock, I/O",
+      "3": "SWDT Clock, IN",
+      "4": "SDIO 1 IO Bit 2, I/O",
+      "5": "SPI 1 Slave Select 1, OUT",
+      "6": "RESERVED",
+      "7": "UART 0 RxD, IN"
+    }
+  },
+  "27": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 0 RGMII Rx Control, IN"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "Trace Port Data Bit 1, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 12, OUT",
+      "2": "RESERVED",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 27 (bank 0), I/O",
+      "1": "CAN 0 Tx, OUT",
+      "2": "I2C 0 Serial Data, I/O",
+      "3": "SWDT Reset, OUT",
+      "4": "SDIO 1 IO Bit 3, I/O",
+      "5": "SPI 1 Slave Select 2, OUT",
+      "6": "RESERVED",
+      "7": "UART 0 TxD, OUT"
+    }
+  },
+  "28": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 1 RGMII Tx Clock, OUT"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 0 ULPI Data Bit 4, I/O"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 13, OUT",
+      "2": "RESERVED",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 28 (bank 0), I/O",
+      "1": "CAN 1 Tx, OUT",
+      "2": "I2C 1 Serial Clock, I/O",
+      "3": "RESERVED",
+      "4": "SDIO 0 Clock, I/O",
+      "5": "SPI 0 Serial Clock, I/O",
+      "6": "TTC 1 Wave, OUT",
+      "7": "UART 1 TxD, OUT"
+    }
+  },
+  "29": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 1 RGMII TxD Bit 0, OUT"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 0 ULPI Direction, IN"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 14, OUT",
+      "2": "RESERVED",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 29 (bank 0), I/O",
+      "1": "CAN 1 Rx, IN",
+      "2": "I2C 1 Serial Data, I/O",
+      "3": "RESERVED",
+      "4": "SDIO 0 Command, I/O",
+      "5": "SPI 0 MISO, I/O",
+      "6": "TTC 1 Clock, IN",
+      "7": "UART 1 RxD, IN"
+    }
+  },
+  "30": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 1 RGMII TxD Bit 1, OUT"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 0 ULPI Stop, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 15, OUT",
+      "2": "RESERVED",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 30 (bank 0), I/O",
+      "1": "CAN 0 Rx, IN",
+      "2": "I2C 0 Serial Clock, I/O",
+      "3": "RESERVED",
+      "4": "SDIO 0 IO Bit 0, I/O",
+      "5": "SPI 0 Slave Select 0, I/O",
+      "6": "TTC 0 Wave, OUT",
+      "7": "UART 0 RxD, IN"
+    }
+  },
+  "31": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 1 RGMII TxD Bit 2, OUT"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 0 ULPI Next, IN"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 16, OUT",
+      "2": "RESERVED",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 31 (bank 0), I/O",
+      "1": "CAN 0 Tx, OUT",
+      "2": "I2C 0 Serial Data, I/O",
+      "3": "RESERVED",
+      "4": "SDIO 0 IO Bit 1, I/O",
+      "5": "SPI 0 Slave Select 1, OUT",
+      "6": "TTC 0 Clock, IN",
+      "7": "UART 0 TxD, OUT"
+    }
+  },
+  "32": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 1 RGMII TxD Bit 3, OUT"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 0 ULPI Data Bit 0, I/O"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 17, OUT",
+      "2": "RESERVED",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 32 (bank 1), I/O",
+      "1": "CAN 1 Tx, OUT",
+      "2": "I2C 1 Serial Clock, I/O",
+      "3": "RESERVED",
+      "4": "SDIO 0 IO Bit 2, I/O",
+      "5": "SPI 0 Slave Select 2, OUT",
+      "6": "RESERVED",
+      "7": "UART 1 TxD, OUT"
+    }
+  },
+  "33": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 1 RGMII Tx Control, OUT"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 0 ULPI Data Bit 1, I/O"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 18, OUT",
+      "2": "RESERVED",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 33 (Bank 1), I/O",
+      "1": "CAN 1 Rx, IN",
+      "2": "I2C 1 Serial Data, I/O",
+      "3": "RESERVED",
+      "4": "SDIO 0 IO Bit 3, I/O",
+      "5": "SPI 0 MOSI, I/O",
+      "6": "RESERVED",
+      "7": "UART 1 RxD, IN"
+    }
+  },
+  "34": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 1 RGMII Rx Clock, IN"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 0 ULPI Data Bit 2, I/O"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 19, OUT",
+      "2": "RESERVED",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 34 (bank 1), I/O",
+      "1": "CAN 0 Rx, IN",
+      "2": "I2C 0 Serial Clock, I/O",
+      "3": "PJTAG TDI, IN",
+      "4": "SDIO 1 IO Bit 0, I/O",
+      "5": "SPI 1 MOSI, I/O",
+      "6": "RESERVED",
+      "7": "UART 0 RxD, IN"
+    }
+  },
+  "35": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 1 RGMII RxD data Bit 0, IN"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 0 ULPI Data Bit 3, I/O"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 20, OUT",
+      "2": "RESERVED",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 35 (bank 1), I/O",
+      "1": "CAN 0 Tx, OUT",
+      "2": "I2C 0 Serial Data, I/O",
+      "3": "PJTAG TDO, OUT",
+      "4": "SDIO 1 Command, I/O",
+      "5": "SPI 1 MISO, I/O",
+      "6": "RESERVED",
+      "7": "UART 0 TxD, OUT"
+    }
+  },
+  "36": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 1 RGMII Data Bit 1"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 0 ULPI Clock, I/O"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 21, OUT",
+      "2": "RESERVED",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 36 (bank 1), I/O",
+      "1": "CAN 1 Tx, OUT",
+      "2": "I2C 1 Serial Clock, I/O",
+      "3": "PJTAG TCK, IN",
+      "4": "SDIO 1 Clock, I/O",
+      "5": "SPI 1 Clock, I/O",
+      "6": "RESERVED",
+      "7": "UART 1 TxD, OUT"
+    }
+  },
+  "37": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 1 RGMII RxD Data Bit 2, IN"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 0 ULPI Data Bit 5, I/O"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 22, OUT",
+      "2": "RESERVED",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 37 (bank 1), I/O",
+      "1": "CAN 1 Rx, IN",
+      "2": "I2C 1 Serial Data, I/O",
+      "3": "PJTAG TMS, IN",
+      "4": "SDIO 1 IO Bit 1, I/O",
+      "5": "SPI 1 Slave Select 0, I/O",
+      "6": "RESERVED",
+      "7": "UART 1 RxD, IN"
+    }
+  },
+  "38": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 1 RGMII RxD Data Bit 3, IN"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 0 ULPI Data Bit 6, I/O"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 23, OUT",
+      "2": "RESERVED",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 38 (bank 1), I/O",
+      "1": "CAN 0 Rx, IN",
+      "2": "I2C 0 Serial Clock, I/O",
+      "3": "SWDT Clock, IN",
+      "4": "SDIO 1 IO Bit 2, I/O",
+      "5": "SPI 1 Slave Select 1, OUT",
+      "6": "RESERVED",
+      "7": "UART 0 RxD, IN"
+    }
+  },
+  "39": {
+    "0": {
+      "0": "NEXT",
+      "1": "Ethernet 1 RGMII Rx Control, IN"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 0 ULPI Data Bit 7, I/O"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "SRAM/NOR Address Bit 24, OUT",
+      "2": "RESERVED",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 39 (bank 1), I/O",
+      "1": "CAN 0 Tx, OUT",
+      "2": "I2C 0 Serial Data, I/O",
+      "3": "SWDT Reset, OUT",
+      "4": "SDIO 1 IO Bit 3, I/O",
+      "5": "SPI 1 Slave Select 2, OUT",
+      "6": "RESERVED",
+      "7": "UART 0 TxD, OUT"
+    }
+  },
+  "40": {
+    "0": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 1 ULPI Data Bit 4, I/O"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "RESERVED",
+      "2": "RESERVED",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 40 (bank 1), I/O",
+      "1": "CAN 1 Tx, OUT",
+      "2": "I2C 1 Serial Clock, I/O",
+      "3": "RESERVED",
+      "4": "SDIO 0 Clock, I/O",
+      "5": "SPI 0 Serial Clock, I/O",
+      "6": "TTC 1 Wave, OUT",
+      "7": "UART 1 TxD, OUT"
+    }
+  },
+  "41": {
+    "0": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 1 ULPI Direction, IN"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "RESERVED",
+      "2": "RESERVED",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 41 (bank 1), I/O",
+      "1": "CAN 1 Rx, IN",
+      "2": "I2C 1 Serial Data, I/O",
+      "3": "RESERVED",
+      "4": "SDIO 0 Command, I/O",
+      "5": "SPI 0 MISO, I/O",
+      "6": "TTC 1 Clock, IN",
+      "7": "UART 1 RxD, IN"
+    }
+  },
+  "42": {
+    "0": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 1 ULPI Stop, OUT"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "RESERVED",
+      "2": "RESERVED",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 42 (bank 1), I/O",
+      "1": "CAN 0 Rx, IN",
+      "2": "I2C 0 Serial Clock, I/O",
+      "3": "RESERVED",
+      "4": "SDIO 0 IO Bit 0, I/O",
+      "5": "SPI 0 Slave Select 0, I/O",
+      "6": "TTC 0 Wave, OUT",
+      "7": "UART 0 RxD, IN"
+    }
+  },
+  "43": {
+    "0": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 1 ULPI Next, IN"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "RESERVED",
+      "2": "RESERVED",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 43 (bank 1), I/O",
+      "1": "CAN 0 Tx, OUT",
+      "2": "I2C 0 Serial Data, I/O",
+      "3": "RESERVED",
+      "4": "SDIO 0 IO Bit 1, I/O",
+      "5": "SPI 0 Slave Select 1, OUT",
+      "6": "TTC 0 Clock, IN",
+      "7": "UART 0 TxD, OUT"
+    }
+  },
+  "44": {
+    "0": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 1 ULPI Data Bit 0, I/O"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "RESERVED",
+      "2": "RESERVED",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 44 (bank 1), I/O",
+      "1": "CAN 1 Tx, OUT",
+      "2": "I2C 1 Serial Clock, I/O",
+      "3": "RESERVED",
+      "4": "SDIO 0 IO Bit 2, I/O",
+      "5": "SPI 0 Slave Select 2, OUT",
+      "6": "RESERVED",
+      "7": "UART 1 TxD, OUT"
+    }
+  },
+  "45": {
+    "0": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 1 ULPI Data Bit 1, I/O"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "RESERVED",
+      "2": "RESERVED",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 45 (bank 1), I/O",
+      "1": "CAN 1 Rx, IN",
+      "2": "I2C 1 Serial Data, I/O",
+      "3": "RESERVED",
+      "4": "SDIO 0 IO Bit 3, I/O",
+      "5": "SPI 0 MOSI, I/O",
+      "6": "RESERVED",
+      "7": "UART 1 RxD, IN"
+    }
+  },
+  "46": {
+    "0": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 1 ULPI Data Bit 2, I/O"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "RESERVED",
+      "2": "RESERVED",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 46 (bank 1), I/O",
+      "1": "CAN 0 Rx, IN",
+      "2": "I2C 0 Serial Clock, I/O",
+      "3": "PJTAG TDI, IN",
+      "4": "SDIO 1 IO Bit 0, I/O",
+      "5": "SPI 1 MOSI, I/O",
+      "6": "RESERVED",
+      "7": "UART 0 RxD, IN"
+    }
+  },
+  "47": {
+    "0": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 1 ULPI Data Bit 3, I/O"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "RESERVED",
+      "2": "RESERVED",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 47 (bank 1), I/O",
+      "1": "CAN 0 Tx, OUT",
+      "2": "I2C 0 Serial Data, I/O",
+      "3": "PJTAG TDO, OUT",
+      "4": "SDIO 1 Command, I/O",
+      "5": "SPI 1 MISO, I/O",
+      "6": "RESERVED",
+      "7": "UART 0 TxD, OUT"
+    }
+  },
+  "48": {
+    "0": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 1 ULPI Clock, I/O"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "RESERVED",
+      "2": "RESERVED",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 48 (bank 1), I/O",
+      "1": "CAN 1 Tx, OUT",
+      "2": "I2C 1 Serial Clock, I/O",
+      "3": "PJTAG TCK, IN",
+      "4": "SDIO 1 Clock, I/O",
+      "5": "SPI 1 Serial Clock, I/O",
+      "6": "RESERVED",
+      "7": "UART 1 TxD, OUT"
+    }
+  },
+  "49": {
+    "0": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 1 ULPI Data Bit 5, I/O"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "RESERVED",
+      "2": "RESERVED",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 49 (bank 1), I/O",
+      "1": "CAN 1 Rx, IN",
+      "2": "I2C 1 Serial Data, I/O",
+      "3": "PJTAG TMS, IN",
+      "4": "SDIO 1 IO Bit 1, I/O",
+      "5": "SPI 1 Select 0, I/O",
+      "6": "RESERVED",
+      "7": "UART 1 RxD, IN"
+    }
+  },
+  "50": {
+    "0": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 1 ULPI Data Bit 6, I/O"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "RESERVED",
+      "2": "RESERVED",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 50 (bank 1), I/O",
+      "1": "CAN 0 Rx, IN",
+      "2": "I2C 0 Serial Clock, I/O",
+      "3": "SWDT Clock, IN",
+      "4": "SDIO 1 IO Bit 2, I/O",
+      "5": "SPI 1 Slave Select 1, OUT",
+      "6": "RESERVED",
+      "7": "UART 0 RxD, IN"
+    }
+  },
+  "51": {
+    "0": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "USB 1 ULPI Data Bit 7, I/O"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "RESERVED",
+      "2": "RESERVED",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 51 (bank 1), I/O",
+      "1": "CAN 0 Tx, OUT",
+      "2": "I2C 0 Serial Data, I/O",
+      "3": "SWDT Reset, OUT",
+      "4": "SDIO 1 IO Bit 3, I/O",
+      "5": "SPI 1 Slave Select 2, OUT",
+      "6": "RESERVED",
+      "7": "UART 0 TxD, OUT"
+    }
+  },
+  "52": {
+    "0": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "RESERVED",
+      "2": "RESERVED",
+      "3": "SDIO 0 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 52 (bank 1), I/O",
+      "1": "CAN 1 Tx, OUT",
+      "2": "I2C 1 Serial Clock, I/O",
+      "3": "SWDT Clock, IN",
+      "4": "MDIO 0 Clock, OUT",
+      "5": "MDIO 1 Clock, OUT",
+      "6": "RESERVED",
+      "7": "UART 1 TxD, OUT"
+    }
+  },
+  "53": {
+    "0": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "1": {
+      "0": "NEXT",
+      "1": "RESERVED"
+    },
+    "2": {
+      "0": "NEXT",
+      "1": "RESERVED",
+      "2": "RESERVED",
+      "3": "SDIO 1 Power Control, OUT"
+    },
+    "3": {
+      "0": "GPIO 53 (bank 1), I/O",
+      "1": "CAN 1 Rx, IN",
+      "2": "I2C 1 Serial Data, I/O",
+      "3": "SWDT Reset, OUT",
+      "4": "MDIO 0 Data, I/O",
+      "5": "MDIO 1 Data, I/O",
+      "6": "RESERVED",
+      "7": "UART 1 RxD, IN"
+    }
+  }
+}

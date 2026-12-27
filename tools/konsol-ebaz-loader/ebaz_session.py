@@ -369,6 +369,28 @@ class Session:
         self.emit("reset_snapshot", snap)
         self.emit("result", f"Reset Inspector: {N}/{N} регистров прочитаны")
 
+    def _mio_capture(self, expected):
+        from ebaz_mio import read_uboot, read_linux, snapshot, N
+        # Inspect pending output before trusting the last detected prompt.
+        for _ in range(64):
+            if not self.port.in_waiting:
+                break
+            self._idle_read()
+        if self.port.in_waiting or self.mode != expected or expected not in ("uboot", "linux-root"):
+            raise LoaderError("MIO / EMIO Inspector: требуется подтверждённое приглашение U-Boot или Linux root")
+        self._invalidate_prompt()
+        self.emit("phase", "mio_capture")
+        board = Board(self.port, self._output)
+        if expected == "uboot":
+            raw = read_uboot(board, lambda n,t:self.emit("mio_progress",(n,t)))
+        else:
+            raw = read_linux(board)
+        snap = snapshot(raw, "Live U-Boot" if expected == "uboot" else "Live Linux root")
+        self._set_mode(expected)
+        self._output(f"MIO_CAPTURE_PASS: {len(raw)} registers (58 SLCR + optional GPIO); read-only")
+        self.emit("mio_snapshot", snap)
+        self.emit("result", f"MIO / EMIO Inspector: {len(raw)} регистров прочитаны")
+
     def _restart(self, expected):
         # Consume bytes already waiting before trusting the last prompt.
         for _ in range(64):
@@ -429,6 +451,8 @@ class Session:
                     self._close()
                 elif self.port is None:
                     raise LoaderError("COM not connected")
+                elif action == "mio_capture":
+                    self._mio_capture(*args)
                 elif action == "reset_capture":
                     self._reset_capture(*args)
                 elif action == "clock_capture":

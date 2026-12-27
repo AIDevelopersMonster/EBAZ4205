@@ -10,6 +10,8 @@
 
 [Clock Inspector](../tools/konsol-ebaz-loader/CLOCK_INSPECTOR_RU.md) · [Reset Inspector](../tools/konsol-ebaz-loader/RESET_INSPECTOR_RU.md) · [Воспроизводимый протокол 27.12.2026](../evidence/public/KonSol-Inspectors-2026-12-27/README.md) · [Видео](https://youtu.be/QgwNsqObRXw).
 
+[MIO / EMIO Inspector v0.6.0](../tools/konsol-ebaz-loader/MIO_INSPECTOR_RU.md) · [Аппаратный протокол](../evidence/public/KonSol-MIO-EMIO-2026-12-28/README.md) · [Видео](https://youtu.be/S4StRxHhmmc).
+
 ## Учебный маршрут
 
 [Лабораторные работы LAB-01…07](../tutorials/README.md) — организованы по принципу «цель → исходники → сборка/запуск → доказательство → ограничения». Нумерация LAB отделена от исторических EBAZ-XX. Первые четыре урока отражают реально пройденные испытания; FPGA LED/KEY, HDMI и собственный AXI пока PENDING.

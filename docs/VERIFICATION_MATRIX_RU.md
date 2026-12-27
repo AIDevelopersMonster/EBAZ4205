@@ -141,3 +141,18 @@
 | Причина перезапуска / RTC | PENDING | Контролируемый тест причин сброса и RTC не выполнен |
 
 [Протокол и проверяемые JSON](../evidence/public/KonSol-Inspectors-2026-12-27/README.md) · [Reset Inspector](../tools/konsol-ebaz-loader/RESET_INSPECTOR_RU.md) · [Видео](https://youtu.be/QgwNsqObRXw).
+
+## KonSol v0.6.0 — 28.12.2026 (МСК)
+
+| Функция | Статус | Доказательство / границы |
+|---|---|---|
+| MIO Inspector | PASS | 54 MIO, 58 SLCR во всех трёх снимках; декодирование без замечаний |
+| EMIO GPIO (U-Boot) | PASS | 8/8 до/после PCAP; все значения нулевые, не вывод о маршрутизации |
+| EMIO GPIO (Linux) | GUARD PASS / NOT READ | GPIO gate OFF, 8 регистров намеренно не прочитаны |
+| Сравнение и архивирование | PASS | 0/66 затем 1/58 общих; SHA256 и значения UART совпадают |
+| TFTP, CRC, PCAP, U-Boot DHCP/ICMP | PASS | F43B51FE; DONE; ping шлюза |
+| Linux с текущей PL | PASS | root prompt и чтение 58 SLCR |
+| Linux IP и AXI GPIO в данном сеансе | NOT TESTED | Link up не доказывает IP; прошлые PASS неизменны |
+| Автоматические тесты | PASS | 114/114 |
+
+[Протокол](../evidence/public/KonSol-MIO-EMIO-2026-12-28/README.md) · [Инструкция](../tools/konsol-ebaz-loader/MIO_INSPECTOR_RU.md) · [Видео](https://youtu.be/S4StRxHhmmc).

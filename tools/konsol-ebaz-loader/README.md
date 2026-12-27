@@ -1,4 +1,9 @@
-# KonSol EBAZ Loader v0.5.0 — hardware verified
+# KonSol EBAZ Loader v0.6.0 — hardware verified
+
+[MIO / EMIO Inspector guide (RU)](MIO_INSPECTOR_RU.md): 58 mandatory SLCR + 8 conditional GPIO registers, all 54 MIO multiplexers, 64 logical EMIO channels, comparisons and automatic evidence archive. Read-only. Hardware acceptance: 66/66, 66/66, 58/58 (GPIO gated under Linux); 114 automated tests PASS. [Evidence](../../evidence/public/KonSol-MIO-EMIO-2026-12-28/README.md) · [Video](https://youtu.be/S4StRxHhmmc).
+
+## Previous hardware validated release v0.5.0
+
 
 20 UG585 SLCR reset registers, read-only, 56 named fields. Clock Inspector retained. 103 automated tests passed; 7 live reset snapshots (20/20 each). [Reset guide](RESET_INSPECTOR_RU.md) · [Hardware evidence](../../evidence/public/KonSol-Inspectors-2026-12-27/README.md) · [Video](https://youtu.be/QgwNsqObRXw).
 

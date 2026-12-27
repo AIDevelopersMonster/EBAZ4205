@@ -1,0 +1,16 @@
+MIO_CAPTURE_PASS: 66 registers (58 SLCR + optional GPIO); read-only
+DHCP client bound to address 192.168.1.67 (3844 ms)
+Bytes transferred = 2083878 (1fcc26 hex)
+DDR_CRC_PASS address=0x00100000 size=2083878 CRC32=f43b51fe
+DDR_CRC_PASS address=0x00100000 size=2083878 CRC32=f43b51fe
+FPGA_LOAD_COMMAND_PASS; DONE bit set. Functional tests remain required.
+MIO_CAPTURE_PASS: 66 registers (58 SLCR + optional GPIO); read-only
+DHCP client bound to address 192.168.1.67 (1870 ms)
+host 192.168.1.254 is alive
+LINUX_BOOT_STARTED; NAND Linux booting with current PL (factory bitstream skipped).
+macb e000b000.ethernet eth0: unable to generate target frequency: 25000000 Hz
+macb e000b000.ethernet eth0: link up (100/Full)
+No lease, forking to background
+macb e000b000.ethernet eth0: unable to generate target frequency: 25000000 Hz
+macb e000b000.ethernet eth0: link up (100/Full)
+MIO_CAPTURE_PASS: 58 registers (58 SLCR + optional GPIO); read-only

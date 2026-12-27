@@ -11,7 +11,7 @@ import tempfile
 
 from ebaz_clock import raw_values, register_details, clocks, reference_hz, report
 
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 
 
 def utc_now():
@@ -123,6 +123,9 @@ class Experiment:
         self.started=utc_now()
         self.stage="initial"
         self.entries=[]
+        self.mio_entries=[]
+        self.mio_last=None
+        self.mio_previous=None
         self.reset_entries=[]
         self.reset_last=None
         self.reset_previous=None
@@ -218,6 +221,47 @@ class Experiment:
             previous=snap
         atomic_text(self.reports/"reset-experiment-report.txt","\n".join(sections)+"\n")
 
+    def capture_mio(self,snap):
+        from ebaz_mio import raw_values
+        raw_values(snap)
+        label=self.label(snap["source"])
+        index=len(self.mio_entries)+1
+        name=f"mio-{index:02d}-{label}"
+        path=self.snapshots/(name+".json")
+        if path.exists(): raise FileExistsError(path)
+        atomic_text(path,json_text(snap))
+        self.mio_entries.append({"index":index,"label":label,"source":snap["source"],
+            "captured_at":snap["captured_at"],"snapshot":path.relative_to(self.path).as_posix(),
+            "sha256":sha256(path.read_bytes()).hexdigest(),"report":f"reports/{name}.txt",
+            "last_managed_stage":self.stage})
+        self.mio_previous=self.mio_last
+        self.mio_last=snap
+        self._summaries()
+        return path,self.mio_previous
+
+    def _mio_summaries(self):
+        import ebaz_mio as mio
+        sections=["KonSol v"+VERSION+" — MIO / EMIO Inspector","Эксперимент: "+self.id,
+                  "Только чтение. Снимки неатомарны; mux не доказывает физическое подключение.",
+                  "EMIO GPIO — только состояние PS; PL routing unknown.",
+                  "Снимков: "+str(len(self.mio_entries))]
+        previous=None
+        for entry in self.mio_entries:
+            path=self.path/entry["snapshot"]
+            if sha256(path.read_bytes()).hexdigest()!=entry["sha256"]:
+                raise ValueError("MIO JSON SHA256 mismatch: "+entry["snapshot"])
+            snap=mio.load_snapshot(path)
+            sections.extend(["",entry["snapshot"],"SHA256 "+entry["sha256"]])
+            value=mio.report(snap)
+            if previous is not None:
+                delta=mio.comparison_report(previous,snap)
+                sections.append(delta)
+                value+="\nСРАВНЕНИЕ\n"+delta
+            else: sections.append("Первый живой снимок — база.")
+            atomic_text(self.path/entry["report"],value)
+            previous=snap
+        atomic_text(self.reports/"mio-experiment-report.txt","\n".join(sections)+"\n")
+
     def refresh_report(self):
         self._summaries()
 
@@ -256,9 +300,11 @@ class Experiment:
         sections.append("После последнего чтения UART/операции продолжают записываться отдельно. Функциональный PASS автоматически не присваивается.")
         atomic_text(self.reports/"experiment-report.txt","\n".join(sections)+"\n")
         self._reset_summaries()
+        self._mio_summaries()
         atomic_text(self.path/"manifest.json",json_text({
             "schema":"konsol-experiment-v1","version":VERSION,"experiment_id":self.id,
             "started_at":self.started,"captures":self.entries,
+            "mio_captures":self.mio_entries,"mio_report":"reports/mio-experiment-report.txt",
             "reset_captures":self.reset_entries,"reset_report":"reports/reset-experiment-report.txt",
             "uart_log":"logs/uart.txt","operation_log":"logs/actions.jsonl",
             "report":"reports/experiment-report.txt"}))
