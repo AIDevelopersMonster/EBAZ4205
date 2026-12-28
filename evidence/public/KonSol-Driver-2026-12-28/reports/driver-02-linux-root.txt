@@ -1,0 +1,592 @@
+Public evidence: see manifest redaction/provenance.
+KonSol Driver Inspector
+Live Linux root
+2026-12-28T18:06:51+00:00
+Read-only Linux metadata; non-atomic; no MMIO or binding changes.
+Structural SHA256: e3d46e2ddbea424872465903f1f912bf3d726e0e0e316d731a4ec35a5da65282
+Counts: {"devices": 41, "bound": 25, "unbound": 16, "registered": 124, "class_devices": 96, "of_node": 35, "modules": 0}
+Bus/class availability: {"buses": {"platform": "AVAILABLE", "amba": "AVAILABLE", "i2c": "AVAILABLE", "spi": "AVAILABLE", "mdio_bus": "AVAILABLE", "usb": "AVAILABLE", "mmc": "AVAILABLE", "sdio": "AVAILABLE", "pci": "AVAILABLE"}, "classes": {"net": "AVAILABLE", "tty": "AVAILABLE", "mtd": "AVAILABLE", "mmc_host": "AVAILABLE", "gpio": "AVAILABLE", "spi_master": "AVAILABLE", "i2c-adapter": "AVAILABLE", "rtc": "AVAILABLE", "watchdog": "AVAILABLE"}}
+Device / driver / module / of_node / sysfs:
+amba | f8003000.dmac | dma-pl330 | - | /sys/firmware/devicetree/base/amba/dmac@f8003000 | /sys/devices/soc0/amba/f8003000.dmac
+i2c | 0-0051 | UNBOUND | - | /sys/firmware/devicetree/base/amba/i2c@e0004000/rtc@51 | /sys/devices/soc0/amba/e0004000.i2c/i2c-0/0-0051
+i2c | i2c-0 | UNBOUND | - | /sys/firmware/devicetree/base/amba/i2c@e0004000 | /sys/devices/soc0/amba/e0004000.i2c/i2c-0
+mdio_bus | e000b000.etherne:00 | ICPlus IP101A!G | - | /sys/firmware/devicetree/base/amba/ethernet@e000b000/ethernet-phy@0 | /sys/devices/soc0/amba/e000b000.ethernet/net/eth0/e000b000.etherne/e000b000.etherne:00
+mmc | mmc0:aaaa | mmcblk | - | - | /sys/devices/soc0/amba/e0100000.sdhci/mmc_host/mmc0/mmc0:aaaa
+platform | 100.clkc | UNBOUND | - | /sys/firmware/devicetree/base/amba/slcr@f8000000/clkc@100 | /sys/devices/soc0/amba/f8000000.slcr/100.clkc
+platform | 200.rstc | reset_zynq | - | /sys/firmware/devicetree/base/amba/slcr@f8000000/rstc@200 | /sys/devices/soc0/amba/f8000000.slcr/200.rstc
+platform | 40000000.axi_bram_ctrl | UNBOUND | - | /sys/firmware/devicetree/base/amba_pl/axi_bram_ctrl@40000000 | /sys/devices/soc0/amba_pl/40000000.axi_bram_ctrl
+platform | 42c00000.serial | uartlite | - | /sys/firmware/devicetree/base/amba_pl/serial@42c00000 | /sys/devices/soc0/amba_pl/42c00000.serial
+platform | 700.pinctrl | zynq-pinctrl | - | /sys/firmware/devicetree/base/amba/slcr@f8000000/pinctrl@700 | /sys/devices/soc0/amba/f8000000.slcr/700.pinctrl
+platform | alarmtimer | alarmtimer | - | - | /sys/devices/platform/alarmtimer
+platform | amba | UNBOUND | - | /sys/firmware/devicetree/base/amba | /sys/devices/soc0/amba
+platform | amba_pl | UNBOUND | - | /sys/firmware/devicetree/base/amba_pl | /sys/devices/soc0/amba_pl
+platform | cpufreq-dt.0 | UNBOUND | - | - | /sys/devices/platform/cpufreq-dt.0
+platform | cpuidle-zynq.0 | cpuidle-zynq | - | - | /sys/devices/platform/cpuidle-zynq.0
+platform | e0000000.serial | xuartps | - | /sys/firmware/devicetree/base/amba/serial@e0000000 | /sys/devices/soc0/amba/e0000000.serial
+platform | e0001000.serial | xuartps | - | /sys/firmware/devicetree/base/amba/serial@e0001000 | /sys/devices/soc0/amba/e0001000.serial
+platform | e0004000.i2c | cdns-i2c | - | /sys/firmware/devicetree/base/amba/i2c@e0004000 | /sys/devices/soc0/amba/e0004000.i2c
+platform | e0007000.spi | cdns-spi | - | /sys/firmware/devicetree/base/amba/spi@e0007000 | /sys/devices/soc0/amba/e0007000.spi
+platform | e000a000.gpio | zynq-gpio | - | /sys/firmware/devicetree/base/amba/gpio@e000a000 | /sys/devices/soc0/amba/e000a000.gpio
+platform | e000b000.ethernet | macb | - | /sys/firmware/devicetree/base/amba/ethernet@e000b000 | /sys/devices/soc0/amba/e000b000.ethernet
+platform | e000e000.memory-controller | pl35x-smc | - | /sys/firmware/devicetree/base/amba/memory-controller@e000e000 | /sys/devices/soc0/amba/e000e000.memory-controller
+platform | e0100000.sdhci | sdhci-arasan | - | /sys/firmware/devicetree/base/amba/sdhci@e0100000 | /sys/devices/soc0/amba/e0100000.sdhci
+platform | e1000000.flash | pl35x-nand | - | /sys/firmware/devicetree/base/amba/memory-controller@e000e000/flash@e1000000 | /sys/devices/soc0/amba/e000e000.memory-controller/e1000000.flash
+platform | f8000000.slcr | UNBOUND | - | /sys/firmware/devicetree/base/amba/slcr@f8000000 | /sys/devices/soc0/amba/f8000000.slcr
+platform | f8001000.timer | UNBOUND | - | /sys/firmware/devicetree/base/amba/timer@f8001000 | /sys/devices/soc0/amba/f8001000.timer
+platform | f8002000.timer | UNBOUND | - | /sys/firmware/devicetree/base/amba/timer@f8002000 | /sys/devices/soc0/amba/f8002000.timer
+platform | f8005000.watchdog | cdns-wdt | - | /sys/firmware/devicetree/base/amba/watchdog@f8005000 | /sys/devices/soc0/amba/f8005000.watchdog
+platform | f8006000.memory-controller | UNBOUND | - | /sys/firmware/devicetree/base/amba/memory-controller@f8006000 | /sys/devices/soc0/amba/f8006000.memory-controller
+platform | f8007000.devcfg | xdevcfg | - | /sys/firmware/devicetree/base/amba/devcfg@f8007000 | /sys/devices/soc0/amba/f8007000.devcfg
+platform | f8007100.adc | xadc | - | /sys/firmware/devicetree/base/amba/adc@f8007100 | /sys/devices/soc0/amba/f8007100.adc
+platform | f800c000.ocmc | zynq-ocm | - | /sys/firmware/devicetree/base/amba/ocmc@f800c000 | /sys/devices/soc0/amba/f800c000.ocmc
+platform | f800d000.efuse | UNBOUND | - | /sys/firmware/devicetree/base/amba/efuse@f800d000 | /sys/devices/soc0/amba/f800d000.efuse
+platform | f8891000.pmu | armv7-pmu | - | /sys/firmware/devicetree/base/pmu | /sys/devices/soc0/f8891000.pmu
+platform | f8f00200.timer | UNBOUND | - | /sys/firmware/devicetree/base/amba/timer@f8f00200 | /sys/devices/soc0/amba/f8f00200.timer
+platform | f8f00600.timer | UNBOUND | - | /sys/firmware/devicetree/base/amba/timer@f8f00600 | /sys/devices/soc0/amba/f8f00600.timer
+platform | f8f01000.interrupt-controller | UNBOUND | - | /sys/firmware/devicetree/base/amba/interrupt-controller@f8f01000 | /sys/devices/soc0/amba/f8f01000.interrupt-controller
+platform | f8f02000.cache-controller | UNBOUND | - | /sys/firmware/devicetree/base/amba/cache-controller@f8f02000 | /sys/devices/soc0/amba/f8f02000.cache-controller
+platform | fixedregulator@0 | reg-fixed-voltage | - | /sys/firmware/devicetree/base/fixedregulator@0 | /sys/devices/soc0/fixedregulator@0
+platform | reg-dummy | reg-dummy | - | - | /sys/devices/platform/reg-dummy
+platform | snd-soc-dummy | snd-soc-dummy | - | - | /sys/devices/platform/snd-soc-dummy
+
+Registered drivers (module symlink '-' = not observed, not proof of built-in):
+amba | dma-pl330 | -
+i2c | adv7604 | -
+i2c | at24 | -
+i2c | dummy | -
+i2c | pca954x | -
+i2c | pmbus | -
+i2c | rtc-pcf8563 | -
+i2c | si570 | -
+i2c | ucd9000 | -
+i2c | ucd9200 | -
+mdio_bus | Generic 10G PHY | -
+mdio_bus | Generic PHY | -
+mdio_bus | ICPlus IP1001 | -
+mdio_bus | ICPlus IP101A!G | -
+mdio_bus | ICPlus IP175C | -
+mdio_bus | Marvell 88E1101 | -
+mdio_bus | Marvell 88E1111 | -
+mdio_bus | Marvell 88E1112 | -
+mdio_bus | Marvell 88E1116R | -
+mdio_bus | Marvell 88E1118 | -
+mdio_bus | Marvell 88E1121R | -
+mdio_bus | Marvell 88E1145 | -
+mdio_bus | Marvell 88E1149R | -
+mdio_bus | Marvell 88E1240 | -
+mdio_bus | Marvell 88E1318S | -
+mdio_bus | Marvell 88E1510 | -
+mdio_bus | Marvell 88E1540 | -
+mdio_bus | Marvell 88E3016 | -
+mdio_bus | RTL8201CP Ethernet | -
+mdio_bus | RTL8211B Gigabit Ethernet | -
+mdio_bus | RTL8211DN Gigabit Ethernet | -
+mdio_bus | RTL8211E Gigabit Ethernet | -
+mdio_bus | RTL8211F Gigabit Ethernet | -
+mdio_bus | Vitesse VSC8211 | -
+mdio_bus | Vitesse VSC8221 | -
+mdio_bus | Vitesse VSC8234 | -
+mdio_bus | Vitesse VSC8244 | -
+mdio_bus | Vitesse VSC8514 | -
+mdio_bus | Vitesse VSC8574 | -
+mdio_bus | Vitesse VSC8601 | -
+mdio_bus | Vitesse VSC8662 | -
+mmc | mmcblk | -
+pci | ci_hdrc_pci | ci_hdrc_pci
+pci | e1000e | e1000e
+pci | ehci-pci | -
+pci | r8169 | r8169
+platform | Xilinx Watchdog | -
+platform | alarmtimer | -
+platform | armv7-pmu | -
+platform | axi-i2s | -
+platform | axi-spdif | -
+platform | basic-mmio-gpio | -
+platform | cdns-i2c | -
+platform | cdns-spi | -
+platform | cdns-wdt | -
+platform | chipidea-usb2 | -
+platform | ci_hdrc | -
+platform | cpuidle-zynq | -
+platform | gpio-clk | -
+platform | gpio-keys | -
+platform | gpio-keys-polled | -
+platform | imx_usb | -
+platform | leds-gpio | -
+platform | macb | -
+platform | msm_hsusb | -
+platform | of-flash | -
+platform | physmap-flash | -
+platform | pl35x-nand | -
+platform | pl35x-smc | -
+platform | reg-dummy | -
+platform | reg-fixed-voltage | -
+platform | reset_zynq | -
+platform | sdhci-arasan | -
+platform | snd-soc-dummy | -
+platform | soc-audio | -
+platform | sram | -
+platform | synopsys-edac | -
+platform | syscon | -
+platform | uartlite | -
+platform | uio_pdrv_genirq | -
+platform | ulpi-phy | -
+platform | usb_phy_generic | -
+platform | usbmisc_imx | -
+platform | vexpress-osc | -
+platform | vexpress-reset | -
+platform | vexpress-syscfg | -
+platform | vexpress-sysreg | -
+platform | xadc | -
+platform | xdevcfg | -
+platform | xemacps | -
+platform | xilinx-axipmon | -
+platform | xilinx-cfa | -
+platform | xilinx-cresample | -
+platform | xilinx-drm | -
+platform | xilinx-drm-dp | -
+platform | xilinx-drm-dp-sub | -
+platform | xilinx-pcie | -
+platform | xilinx-remapper | -
+platform | xilinx-rgb2yuv | -
+platform | xilinx-scaler | -
+platform | xilinx-switch | -
+platform | xilinx-tpg | -
+platform | xilinx-trafgen | -
+platform | xilinx-udc | -
+platform | xilinx-vdma | -
+platform | xilinx-video | -
+platform | xilinx-vtc | -
+platform | xilinx_axienet | -
+platform | xilinx_can | -
+platform | xilinx_emaclite | -
+platform | xilinx_spi | -
+platform | xuartps | -
+platform | zevio_usb | -
+platform | zynq-gpio | -
+platform | zynq-ocm | -
+platform | zynq-pinctrl | -
+platform | zynq-qspi | -
+spi | at25 | -
+spi | m25p80 | -
+usb | hub | usbcore
+usb | usb | -
+usb | usb-storage | usb_storage
+usb | usbfs | usbcore
+usb | usbhid | usbhid
+
+Class devices:
+tty | console | /sys/devices/virtual/tty/console | -
+net | eth0 | /sys/devices/soc0/amba/e000b000.ethernet/net/eth0 | /sys/devices/soc0/amba/e000b000.ethernet
+gpio | gpiochip906 | /sys/devices/soc0/amba/e000a000.gpio/gpio/gpiochip906 | /sys/devices/soc0/amba/e000a000.gpio
+i2c-adapter | i2c-0 | /sys/devices/soc0/amba/e0004000.i2c/i2c-0 | /sys/devices/soc0/amba/e0004000.i2c
+net | lo | /sys/devices/virtual/net/lo | -
+mmc_host | mmc0 | /sys/devices/soc0/amba/e0100000.sdhci/mmc_host/mmc0 | /sys/devices/soc0/amba/e0100000.sdhci
+mtd | mtd0 | /sys/devices/virtual/mtd/mtd0 | -
+mtd | mtd0ro | /sys/devices/virtual/mtd/mtd0ro | -
+mtd | mtd1 | /sys/devices/virtual/mtd/mtd1 | -
+mtd | mtd1ro | /sys/devices/virtual/mtd/mtd1ro | -
+mtd | mtd2 | /sys/devices/virtual/mtd/mtd2 | -
+mtd | mtd2ro | /sys/devices/virtual/mtd/mtd2ro | -
+mtd | mtd3 | /sys/devices/virtual/mtd/mtd3 | -
+mtd | mtd3ro | /sys/devices/virtual/mtd/mtd3ro | -
+mtd | mtd4 | /sys/devices/virtual/mtd/mtd4 | -
+mtd | mtd4ro | /sys/devices/virtual/mtd/mtd4ro | -
+mtd | mtd5 | /sys/devices/virtual/mtd/mtd5 | -
+mtd | mtd5ro | /sys/devices/virtual/mtd/mtd5ro | -
+mtd | mtd6 | /sys/devices/virtual/mtd/mtd6 | -
+mtd | mtd6ro | /sys/devices/virtual/mtd/mtd6ro | -
+mtd | mtd7 | /sys/devices/virtual/mtd/mtd7 | -
+mtd | mtd7ro | /sys/devices/virtual/mtd/mtd7ro | -
+mtd | mtd8 | /sys/devices/virtual/mtd/mtd8 | -
+mtd | mtd8ro | /sys/devices/virtual/mtd/mtd8ro | -
+tty | ptmx | /sys/devices/virtual/tty/ptmx | -
+net | sit0 | /sys/devices/virtual/net/sit0 | -
+spi_master | spi0 | /sys/devices/soc0/amba/e0007000.spi/spi_master/spi0 | /sys/devices/soc0/amba/e0007000.spi
+tty | tty | /sys/devices/virtual/tty/tty | -
+tty | tty0 | /sys/devices/virtual/tty/tty0 | -
+tty | tty1 | /sys/devices/virtual/tty/tty1 | -
+tty | tty10 | /sys/devices/virtual/tty/tty10 | -
+tty | tty11 | /sys/devices/virtual/tty/tty11 | -
+tty | tty12 | /sys/devices/virtual/tty/tty12 | -
+tty | tty13 | /sys/devices/virtual/tty/tty13 | -
+tty | tty14 | /sys/devices/virtual/tty/tty14 | -
+tty | tty15 | /sys/devices/virtual/tty/tty15 | -
+tty | tty16 | /sys/devices/virtual/tty/tty16 | -
+tty | tty17 | /sys/devices/virtual/tty/tty17 | -
+tty | tty18 | /sys/devices/virtual/tty/tty18 | -
+tty | tty19 | /sys/devices/virtual/tty/tty19 | -
+tty | tty2 | /sys/devices/virtual/tty/tty2 | -
+tty | tty20 | /sys/devices/virtual/tty/tty20 | -
+tty | tty21 | /sys/devices/virtual/tty/tty21 | -
+tty | tty22 | /sys/devices/virtual/tty/tty22 | -
+tty | tty23 | /sys/devices/virtual/tty/tty23 | -
+tty | tty24 | /sys/devices/virtual/tty/tty24 | -
+tty | tty25 | /sys/devices/virtual/tty/tty25 | -
+tty | tty26 | /sys/devices/virtual/tty/tty26 | -
+tty | tty27 | /sys/devices/virtual/tty/tty27 | -
+tty | tty28 | /sys/devices/virtual/tty/tty28 | -
+tty | tty29 | /sys/devices/virtual/tty/tty29 | -
+tty | tty3 | /sys/devices/virtual/tty/tty3 | -
+tty | tty30 | /sys/devices/virtual/tty/tty30 | -
+tty | tty31 | /sys/devices/virtual/tty/tty31 | -
+tty | tty32 | /sys/devices/virtual/tty/tty32 | -
+tty | tty33 | /sys/devices/virtual/tty/tty33 | -
+tty | tty34 | /sys/devices/virtual/tty/tty34 | -
+tty | tty35 | /sys/devices/virtual/tty/tty35 | -
+tty | tty36 | /sys/devices/virtual/tty/tty36 | -
+tty | tty37 | /sys/devices/virtual/tty/tty37 | -
+tty | tty38 | /sys/devices/virtual/tty/tty38 | -
+tty | tty39 | /sys/devices/virtual/tty/tty39 | -
+tty | tty4 | /sys/devices/virtual/tty/tty4 | -
+tty | tty40 | /sys/devices/virtual/tty/tty40 | -
+tty | tty41 | /sys/devices/virtual/tty/tty41 | -
+tty | tty42 | /sys/devices/virtual/tty/tty42 | -
+tty | tty43 | /sys/devices/virtual/tty/tty43 | -
+tty | tty44 | /sys/devices/virtual/tty/tty44 | -
+tty | tty45 | /sys/devices/virtual/tty/tty45 | -
+tty | tty46 | /sys/devices/virtual/tty/tty46 | -
+tty | tty47 | /sys/devices/virtual/tty/tty47 | -
+tty | tty48 | /sys/devices/virtual/tty/tty48 | -
+tty | tty49 | /sys/devices/virtual/tty/tty49 | -
+tty | tty5 | /sys/devices/virtual/tty/tty5 | -
+tty | tty50 | /sys/devices/virtual/tty/tty50 | -
+tty | tty51 | /sys/devices/virtual/tty/tty51 | -
+tty | tty52 | /sys/devices/virtual/tty/tty52 | -
+tty | tty53 | /sys/devices/virtual/tty/tty53 | -
+tty | tty54 | /sys/devices/virtual/tty/tty54 | -
+tty | tty55 | /sys/devices/virtual/tty/tty55 | -
+tty | tty56 | /sys/devices/virtual/tty/tty56 | -
+tty | tty57 | /sys/devices/virtual/tty/tty57 | -
+tty | tty58 | /sys/devices/virtual/tty/tty58 | -
+tty | tty59 | /sys/devices/virtual/tty/tty59 | -
+tty | tty6 | /sys/devices/virtual/tty/tty6 | -
+tty | tty60 | /sys/devices/virtual/tty/tty60 | -
+tty | tty61 | /sys/devices/virtual/tty/tty61 | -
+tty | tty62 | /sys/devices/virtual/tty/tty62 | -
+tty | tty63 | /sys/devices/virtual/tty/tty63 | -
+tty | tty7 | /sys/devices/virtual/tty/tty7 | -
+tty | tty8 | /sys/devices/virtual/tty/tty8 | -
+tty | tty9 | /sys/devices/virtual/tty/tty9 | -
+tty | ttyPS0 | /sys/devices/soc0/amba/e0001000.serial/tty/ttyPS0 | /sys/devices/soc0/amba/e0001000.serial
+tty | ttyPS1 | /sys/devices/soc0/amba/e0000000.serial/tty/ttyPS1 | /sys/devices/soc0/amba/e0000000.serial
+tty | ttyUL2 | /sys/devices/soc0/amba_pl/42c00000.serial/tty/ttyUL2 | /sys/devices/soc0/amba_pl/42c00000.serial
+watchdog | watchdog0 | /sys/devices/soc0/amba/f8005000.watchdog/watchdog/watchdog0 | /sys/devices/soc0/amba/f8005000.watchdog
+
+kernel | AVAILABLE
+4.6.0-xilinx
+
+
+modules | AVAILABLE
+
+
+devices | AVAILABLE
+Character devices:
+  1 mem
+  4 /dev/vc/0
+  4 tty
+  5 /dev/tty
+  5 /dev/console
+  5 /dev/ptmx
+  7 vcs
+ 10 misc
+ 13 input
+ 21 sg
+ 29 fb
+ 81 video4linux
+ 89 i2c
+ 90 mtd
+116 alsa
+128 ptm
+136 pts
+180 usb
+189 usb_device
+204 ttyUL
+226 drm
+245 uio
+246 xdevcfg
+247 ttyPS
+248 watchdog
+249 iio
+250 ptp
+251 pps
+252 media
+253 rtc
+254 gpiochip
+
+Block devices:
+  1 ramdisk
+259 blkext
+  7 loop
+  8 sd
+ 31 mtdblock
+ 65 sd
+ 66 sd
+ 67 sd
+ 68 sd
+ 69 sd
+ 70 sd
+ 71 sd
+128 sd
+129 sd
+130 sd
+131 sd
+132 sd
+133 sd
+134 sd
+135 sd
+179 mmc
+
+
+iomem | AVAILABLE
+00000000-0fffffff : System RAM
+  00008000-007f784f : Kernel code
+  00900000-00972763 : Kernel data
+42c00000-42c0000f : uartlite
+e0000000-e0000fff : xuartps
+e0001000-e0001fff : xuartps
+e0004000-e0004fff : /amba/i2c@e0004000
+e0007000-e0007fff : /amba/spi@e0007000
+e000a000-e000afff : /amba/gpio@e000a000
+e000b000-e000bfff : /amba/ethernet@e000b000
+e000e000-e000efff : /amba/memory-controller@e000e000
+e0100000-e0100fff : mmc0
+e1000000-e1ffffff : /amba/memory-controller@e000e000/flash@e1000000
+f8003000-f8003fff : /amba/dmac@f8003000
+  f8003000-f8003fff : /amba/dmac@f8003000
+f8005000-f8005fff : /amba/watchdog@f8005000
+f8007000-f80070ff : /amba/devcfg@f8007000
+f8007100-f800711f : /amba/adc@f8007100
+f800c000-f800cfff : /amba/ocmc@f800c000
+fffc0000-ffffffff : f800c000.ocmc
+
+
+interrupts | AVAILABLE
+           CPU0       CPU1       
+ 16:          0          0     GIC-0  27 Edge      gt
+ 17:          0          0     GIC-0  43 Level     ttc_clockevent
+ 18:     133355      84515     GIC-0  29 Edge      twd
+ 21:         43          0     GIC-0  39 Level     f8007100.adc
+141:          1          0     GIC-0  57 Level     cdns-i2c
+143:          0          0     GIC-0  35 Level     f800c000.ocmc
+145:       1719          0     GIC-0  82 Level     xuartps
+146:          0          0     GIC-0  81 Level     e0007000.spi
+148:     110523          0     GIC-0  54 Level     eth0
+149:         69          0     GIC-0  56 Level     mmc0
+150:          0          0     GIC-0  45 Level     f8003000.dmac
+151:          0          0     GIC-0  46 Level     f8003000.dmac
+152:          0          0     GIC-0  47 Level     f8003000.dmac
+153:          0          0     GIC-0  48 Level     f8003000.dmac
+154:          0          0     GIC-0  49 Level     f8003000.dmac
+155:          0          0     GIC-0  72 Level     f8003000.dmac
+156:          0          0     GIC-0  73 Level     f8003000.dmac
+157:          0          0     GIC-0  74 Level     f8003000.dmac
+158:          0          0     GIC-0  75 Level     f8003000.dmac
+159:          0          0     GIC-0  40 Level     f8007000.devcfg
+IPI1:          0          0  Timer broadcast interrupts
+IPI2:      21964      29111  Rescheduling interrupts
+IPI3:         16         42  Function call interrupts
+IPI4:          0          0  CPU stop interrupts
+IPI5:          1          0  IRQ work interrupts
+IPI6:          0          0  completion interrupts
+Err:          0
+
+
+dmesg | AVAILABLE
+Booting Linux on physical CPU 0x0
+Linux version 4.6.0-xilinx (<build-host>) (gcc version 5.2.0 (GCC) ) #5 SMP PREEMPT Mon May 8 14:36:49 CST 2017
+CPU: ARMv7 Processor [413fc090] revision 0 (ARMv7), cr=18c5387d
+CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+Machine model: xlnx,zynq-7000
+cma: Reserved 16 MiB at 0x0e000000
+Memory policy: Data cache writealloc
+On node 0 totalpages: 65536
+free_area_init_node: node 0, pgdat c0939100, node_mem_map cfdf0000
+  Normal zone: 512 pages used for memmap
+  Normal zone: 0 pages reserved
+  Normal zone: 65536 pages, LIFO batch:15
+percpu: Embedded 12 pages/cpu @cfdce000 s19776 r8192 d21184 u49152
+pcpu-alloc: s19776 r8192 d21184 u49152 alloc=12*4096
+pcpu-alloc: [0] 0 [0] 1 
+Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 65024
+Kernel command line: console=ttyPS0,115200 root=/dev/mtdblock6 rootfstype=jffs2 noinitrd rw rootwait
+PID hash table entries: 1024 (order: 0, 4096 bytes)
+Dentry cache hash table entries: 32768 (order: 5, 131072 bytes)
+Inode-cache hash table entries: 16384 (order: 4, 65536 bytes)
+Memory: 234624K/262144K available (5286K kernel code, 231K rwdata, 1848K rodata, 1024K init, 226K bss, 11136K reserved, 16384K cma-reserved, 0K highmem)
+Virtual kernel memory layout:
+    vector  : 0xffff0000 - 0xffff1000   (   4 kB)
+    fixmap  : 0xffc00000 - 0xfff00000   (3072 kB)
+    vmalloc : 0xd0800000 - 0xff800000   ( 752 MB)
+    lowmem  : 0xc0000000 - 0xd0000000   ( 256 MB)
+    pkmap   : 0xbfe00000 - 0xc0000000   (   2 MB)
+    modules : 0xbf000000 - 0xbfe00000   (  14 MB)
+      .text : 0xc0008000 - 0xc07f7850   (8127 kB)
+      .init : 0xc0800000 - 0xc0900000   (1024 kB)
+      .data : 0xc0900000 - 0xc0939e60   ( 232 kB)
+       .bss : 0xc0939e60 - 0xc0972764   ( 227 kB)
+Preemptible hierarchical RCU implementation.
+	Build-time adjustment of leaf fanout to 32.
+	RCU restricting CPUs from NR_CPUS=4 to nr_cpu_ids=2.
+RCU: Adjusting geometry for rcu_fanout_leaf=32, nr_cpu_ids=2
+NR_IRQS:16 nr_irqs:16 16
+efuse mapped to d0800000
+slcr mapped to d0802000
+L2C: platform modifies aux control register: 0x72360000 -> 0x72760000
+L2C: DT/platform modifies aux control register: 0x72360000 -> 0x72760000
+L2C-310 erratum 769419 enabled
+L2C-310 enabling early BRESP for Cortex-A9
+L2C-310 full line of zeros enabled for Cortex-A9
+L2C-310 ID prefetch enabled, offset 1 lines
+L2C-310 dynamic clock gating enabled, standby mode enabled
+L2C-310 cache controller enabled, 8 ways, 512 kB
+L2C-310: CACHE_ID 0x410000c8, AUX_CTRL 0x76760001
+zynq_clock_init: clkc starts at d0802100
+Zynq clock init
+sched_clock: 64 bits at 333MHz, resolution 3ns, wraps every 4398046511103ns
+clocksource: arm_global_timer: mask: 0xffffffffffffffff max_cycles: 0x4ce076117e, max_idle_ns: 440795215954 ns
+Switching to timer-based delay loop, resolution 3ns
+clocksource: ttc_clocksource: mask: 0xffff max_cycles: 0xffff, max_idle_ns: 537538477 ns
+timer #0 at d080a000, irq=17
+Console: colour dummy device 80x30
+Calibrating delay loop (skipped), value calculated using timer frequency.. 666.66 BogoMIPS (lpj=3333330)
+pid_max: default: 32768 minimum: 301
+Mount-cache hash table entries: 1024 (order: 0, 4096 bytes)
+Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes)
+CPU: Testing write buffer coherency: ok
+CPU0: thread -1, cpu 0, socket 0, mpidr 80000000
+Setting up static identity map for 0x100000 - 0x100058
+CPU1: thread -1, cpu 1, socket 0, mpidr 80000001
+Brought up 2 CPUs
+SMP: Total of 2 processors activated (1333.33 BogoMIPS).
+CPU: All CPU(s) started in SVC mode.
+devtmpfs: initialized
+VFP support v0.3: implementor 41 architecture 3 part 30 variant 9 rev 4
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+pinctrl core: initialized pinctrl subsystem
+NET: Registered protocol family 16
+DMA: preallocated 256 KiB pool for atomic coherent allocations
+cpuidle: using governor menu
+hw-breakpoint: found 5 (+1 reserved) breakpoint and 1 watchpoint registers.
+hw-breakpoint: maximum watchpoint size is 4 bytes.
+zynq-ocm f800c000.ocmc: ZYNQ OCM pool: 256 KiB @ 0xd0880000
+zynq-pinctrl 700.pinctrl: zynq pinctrl initialized
+vgaarb: loaded
+SCSI subsystem initialized
+usbcore: registered new interface driver usbfs
+usbcore: registered new interface driver hub
+usbcore: registered new device driver usb
+media: Linux media interface: v0.10
+Linux video capture interface: v2.00
+pps_core: LinuxPPS API ver. 1 registered
+pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+PTP clock support registered
+EDAC MC: Ver: 3.0.0
+Advanced Linux Sound Architecture Driver Initialized.
+clocksource: Switched to clocksource arm_global_timer
+NET: Registered protocol family 2
+TCP established hash table entries: 2048 (order: 1, 8192 bytes)
+TCP bind hash table entries: 2048 (order: 2, 16384 bytes)
+TCP: Hash tables configured (established 2048 bind 2048)
+UDP hash table entries: 256 (order: 1, 8192 bytes)
+UDP-Lite hash table entries: 256 (order: 1, 8192 bytes)
+NET: Registered protocol family 1
+RPC: Registered named UNIX socket transport module.
+RPC: Registered udp transport module.
+RPC: Registered tcp transport module.
+RPC: Registered tcp NFSv4.1 backchannel transport module.
+PCI: CLS 0 bytes, default 64
+hw perfevents: enabled with armv7_cortex_a9 PMU driver, 7 counters available
+futex hash table entries: 512 (order: 3, 32768 bytes)
+workingset: timestamp_bits=28 max_order=16 bucket_order=0
+jffs2: version 2.2. (NAND) (SUMMARY)  © 2001-2006 Red Hat, Inc.
+io scheduler noop registered
+io scheduler deadline registered
+io scheduler cfq registered (default)
+dma-pl330 f8003000.dmac: Loaded driver for PL330 DMAC-241330
+dma-pl330 f8003000.dmac: 	DBUFF-128x8bytes Num_Chans-8 Num_Peri-4 Num_Events-16
+42c00000.serial: ttyUL2 at MMIO 0x42c00000 (irq = 166, base_baud = 0) is a uartlite
+e0000000.serial: ttyPS1 at MMIO 0xe0000000 (irq = 144, base_baud = 3124996) is a xuartps
+e0001000.serial: ttyPS0 at MMIO 0xe0001000 (irq = 145, base_baud = 3124996) is a xuartps
+console [ttyPS0] enabled
+xdevcfg f8007000.devcfg: ioremap 0xf8007000 to d0872000
+[drm] Initialized drm 1.1.0 20060810
+brd: module loaded
+loop: module loaded
+CAN device driver interface
+gpiod_set_value: invalid GPIO
+libphy: MACB_mii_bus: probed
+macb e000b000.ethernet eth0: Cadence GEM rev 0x00020118 at 0xe000b000 irq 148 (02:00:00:00:00:00)
+ICPlus IP101A/G e000b000.etherne:00: attached PHY driver [ICPlus IP101A/G] (mii_bus:phy_addr=e000b000.etherne:00, irq=-1)
+e1000e: Intel(R) PRO/1000 Network Driver - 3.2.6-k
+e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+ehci-pci: EHCI PCI platform driver
+usbcore: registered new interface driver usb-storage
+mousedev: PS/2 mouse device common for all mice
+i2c /dev entries driver
+rtc-pcf8563 0-0051: chip found, driver version 0.4.4
+rtc-pcf8563 0-0051: pcf8563_write_block_data: err=-11 addr=0e, data=03
+rtc-pcf8563 0-0051: pcf8563_probe: write error
+rtc-pcf8563: probe of 0-0051 failed with error -5
+cdns-i2c e0004000.i2c: 400 kHz mmio e0004000 irq 141
+EDAC MC: ECC not enabled
+Xilinx Zynq CpuIdle Driver started
+sdhci: Secure Digital Host Controller Interface driver
+sdhci: Copyright(c) Pierre Ossman
+sdhci-pltfm: SDHCI platform and OF driver helper
+mmc0: SDHCI controller on e0100000.sdhci [e0100000.sdhci] using DMA
+ledtrig-cpu: registered to indicate activity on CPUs
+usbcore: registered new interface driver usbhid
+usbhid: USB HID core driver
+nand: device found, Manufacturer ID: 0xef, Chip ID: 0xf1
+nand: Unknown W29N01HV
+nand: 128 MiB, SLC, erase size: 128 KiB, page size: 2048, OOB size: 64
+Bad block table found at page 65472, version 0x01
+Bad block table found at page 65408, version 0x01
+nand_read_bbt: bad block at 0x000007f60000
+nand_read_bbt: bad block at 0x000007f80000
+nand_read_bbt: bad block at 0x000007fa0000
+nand_read_bbt: bad block at 0x000007fc0000
+9 ofpart partitions found on MTD device pl35x-nand
+Creating 9 MTD partitions on "pl35x-nand":
+0x000000000000-0x000000300000 : "nand-fsbl-uboot"
+0x000000300000-0x000000800000 : "nand-linux"
+0x000000800000-0x000000820000 : "nand-device-tree"
+0x000000820000-0x000001220000 : "nand-rootfs"
+0x000001220000-0x000002220000 : "nand-jffs2"
+0x000002220000-0x000002a20000 : "nand-bitstream"
+0x000002a20000-0x000006a20000 : "nand-allrootfs"
+0x000006a20000-0x000007e00000 : "nand-release"
+0x000007e00000-0x000008000000 : "nand-reserve"
+NET: Registered protocol family 10
+sit: IPv6 over IPv4 tunneling driver
+NET: Registered protocol family 17
+can: controller area network core (rev 20120528 abi 9)
+NET: Registered protocol family 29
+can: raw protocol (rev 20120528)
+can: broadcast manager protocol (rev 20120528 t)
+can: netlink gateway (rev 20130117) max_hops=1
+Registering SWP/SWPB emulation handler
+hctosys: unable to open rtc device (rtc0)
+ALSA device list:
+  No soundcards found.
+mmc0: new high speed SDHC card at address aaaa
+mmcblk0: mmc0:aaaa SC16G 14.8 GiB 
+ mmcblk0: p1
+jffs2: Empty flash at 0x00cb8d2c ends at 0x00cb9000
+jffs2: Empty flash at 0x03837e68 ends at 0x03838000
+VFS: Mounted root (jffs2 filesystem) on device 31:6.
+devtmpfs: mounted
+Freeing unused kernel memory: 1024K (c0800000 - c0900000)
+FAT-fs (mmcblk0p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+random: dd urandom read with 2 bits of entropy available
+macb e000b000.ethernet eth0: unable to generate target frequency: 25000000 Hz
+macb e000b000.ethernet eth0: link up (100/Full)
+IPv6: ADDRCONF(NETDEV_UP): eth0: link is not ready
+macb e000b000.ethernet eth0: unable to generate target frequency: 25000000 Hz
+macb e000b000.ethernet eth0: link up (100/Full)
+IPv6: ADDRCONF(NETDEV_CHANGE): eth0: link becomes ready
+jffs2: notice: (867) check_node_data: wrong data CRC in data node at 0x0383719c: read 0x888b4ff2, calculated 0x52a93976.
+random: nonblocking pool is initialized
+

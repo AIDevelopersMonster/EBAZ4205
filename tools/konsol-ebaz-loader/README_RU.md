@@ -1,4 +1,8 @@
-# KonSol EBAZ Loader v0.8.1 — аппаратный PASS (SSH DIRECT)
+# KonSol EBAZ Loader v0.9.0 — Driver Inspector (аппаратный PASS, SSH DIRECT)
+
+[Driver Inspector — пошаговая проверка](DRIVER_INSPECTOR_RU.md). SSH DIRECT: зарегистрированные драйверы и привязанные устройства, sysfs, модули, MMIO/IRQ, dmesg, структурное сравнение и автоархивирование. 188/188 автоматических тестов на Linux host; аппаратный PASS 28.12.2026: 3/3 снимка, 41 устройство, 124 зарегистрированных драйвера, 96 class devices, 35/35 связей DT, 2–3 с, 0 структурных изменений. [Протокол](../../evidence/public/KonSol-Driver-2026-12-28/README.md) · [Видео](https://youtu.be/R1qNux2Pfi8).
+
+## KonSol EBAZ Loader v0.8.1 — аппаратный PASS (SSH DIRECT)
 
 [Device Tree Inspector — пошаговая проверка](DEVICE_TREE_INSPECTOR_RU.md). Полное живое DT через SSH, иерархия, свойства с сырыми HEX, phandle/provider args, привязки sysfs of_node, сверка ETH125, автоматическая история и SHA256. 165/165 offline тестов; Аппаратная приёмка 28.12.2026: три идентичных живых снимка — 60 узлов, 418 свойств, 35 связей с устройствами, 34 147 байт, ~3 с каждый. [Протокол](../../evidence/public/KonSol-Device-Tree-2026-12-28/README.md) · [Видео](https://youtu.be/YhMhOYbObPU).
 

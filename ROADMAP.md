@@ -1,10 +1,16 @@
 # EBAZ4205 — дорожная карта и точка продолжения
 
-## Актуальная контрольная точка 28.12.2026 — KonSol v0.8.1 (BOARD PASS: Device Tree / SSH DIRECT)
+## Актуальная контрольная точка 28.12.2026 — KonSol v0.9.0 (BOARD PASS: Driver / SSH DIRECT)
+
+3/3 снимка, 41 устройство (25 bound / 16 UNBOUND), 124 registered drivers, 96 class devices, 35/35 совпадений с DT, 0 структурных изменений, 26 880 B по 2/3/3 с; 188/188 offline tests. Динамика IRQ Ethernet и таймера подтверждена. Дополнительные AXI и DT снимки из того же сеанса проверены. [Протокол](evidence/public/KonSol-Driver-2026-12-28/README.md) · [Лаборатория](tools/konsol-ebaz-loader/DRIVER_INSPECTOR_RU.md) · [Видео](https://youtu.be/R1qNux2Pfi8).
+
+**Согласованная последовательность:** v0.9.0 Driver Inspector завершён → **v0.10.0 Hardware Contract Inspector** (Vivado XSA/HWH ↔ DT ↔ Linux; только диагностика и проектирование контракта) → **v1.0.0 Integrated Engineering Environment Zynq-7000**, управляемая модернизация. Собственный DTS/DTB, драйвер AXI GPIO, новые Linux/BSP, U-Boot и cold boot ещё не подтверждены; сохранение NAND до безопасных испытаний. PetaLinux 2026 остаётся кандидатом.
+
+## Предыдущая контрольная точка 28.12.2026 — KonSol v0.8.1 (BOARD PASS: Device Tree / SSH DIRECT)
 
 3/3 полных живых снимка DT: 60 узлов, 418 свойств, 35 связей sysfs (20 bound, 15 UNBOUND), 34 147 B, по 3 с по журналу. Два последовательных сравнения — 0 изменений. 165/165 offline tests. В заводском DT объявлены BRAM и UARTLite, AXI GPIO 0x41200000 не найден в переведённых диапазонах. [Протокол](evidence/public/KonSol-Device-Tree-2026-12-28/README.md) · [Лаборатория](tools/konsol-ebaz-loader/DEVICE_TREE_INSPECTOR_RU.md) · [Видео](https://youtu.be/YhMhOYbObPU).
 
-**Следующая задача (предлагаемая):** сверить DT с аппаратным контрактом Vivado (XSA/HWH, адреса, IRQ, clocks, resets), подготовить собственный DTS/DTB и тест драйвера AXI GPIO, затем проверять новый Linux без изменения NAND. Не считать декларацию DT доказательством наличия IP.
+**Историческая задача (уточнена в плане v0.10):** сверить DT с аппаратным контрактом Vivado (XSA/HWH, адреса, IRQ, clocks, resets), подготовить собственный DTS/DTB и тест драйвера AXI GPIO, затем проверять новый Linux без изменения NAND. Не считать декларацию DT доказательством наличия IP.
 
 ## Предыдущая контрольная точка 28.12.2026 — KonSol v0.7.3 (BOARD PASS: SSH DIRECT)
 

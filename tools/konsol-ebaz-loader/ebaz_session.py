@@ -498,6 +498,13 @@ class Session:
                     self._output(f"[SSH] DT: {len(snap['nodes'])} nodes; {sum(map(len,snap['nodes'].values()))} properties; {len(snap['drivers'])} driver links; {snap['wire_bytes']} bytes\n")
                     self.emit("dt_snapshot",snap)
                     self.emit("result","Device Tree / SSH: снимок получен")
+                elif action == "driver_ssh_capture":
+                    from ebaz_driver import capture,counts
+                    self.emit("phase","driver_ssh_capture")
+                    snap=capture(*args);c=counts(snap)
+                    self._output(f"[SSH] Driver: {c['devices']} devices; {c['bound']} bound; {c['unbound']} unbound; {c['registered']} registered; {snap['wire_bytes']} bytes\n")
+                    self.emit("driver_snapshot",snap)
+                    self.emit("result","Driver / SSH: снимок получен")
                 elif self.port is None:
                     raise LoaderError("COM not connected")
                 elif action == "mio_capture":

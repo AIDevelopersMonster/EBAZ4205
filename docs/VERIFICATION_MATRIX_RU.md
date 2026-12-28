@@ -185,3 +185,18 @@
 | Собственный DTB, драйвер AXI GPIO, новый Linux, независимый cold boot | OPEN | Этот эксперимент читает только метаданные существующей Linux, не тестирует физический ответ IP |
 
 [Протокол](../evidence/public/KonSol-Device-Tree-2026-12-28/README.md) · [Лаборатория](../tools/konsol-ebaz-loader/DEVICE_TREE_INSPECTOR_RU.md) · [Видео](https://youtu.be/YhMhOYbObPU).
+
+## KonSol v0.9.0 — Driver Inspector (28.12.2026, МСК)
+
+| Проверка | Статус | Доказательство / ограничение |
+|---|---|---|
+| Driver SSH DIRECT | **PASS** | 3/3, 26 880 B каждый, 2/3/3 с по секундному журналу |
+| Инвентаризация | **PASS** | 41 устройство: 25 bound / 16 UNBOUND; 124 registered; 96 class devices; 9 шин и 9 классов доступны |
+| Сверка Device Tree | **PASS** | 35/35 точных совпадений bus/device/driver/of_node; DT содержательно идентичен v0.8.1 |
+| Повторяемость и IRQ | **PASS** | 0 структурных изменений, менялись только interrupts; Ethernet +622/+456, twd +859/+525 |
+| Архив / SHA256 | **PASS** | 5/5 оригинальных снимков; публичные копии обезличены и проверяемы |
+| Автоматические тесты | **PASS** | 188/188 |
+| Физический ответ всех IP / свой DTB / драйвер AXI GPIO | OPEN | Диагностика метаданных не заменяет функциональный эксперимент |
+| MACB 25 MHz, RTC PCF8563, GPIO invalid, SD/JFFS2 warnings | OPEN | Диагностические строки dmesg; причины отдельно не установлены |
+
+[Протокол](../evidence/public/KonSol-Driver-2026-12-28/README.md) · [Лаборатория](../tools/konsol-ebaz-loader/DRIVER_INSPECTOR_RU.md) · [Видео](https://youtu.be/R1qNux2Pfi8).

@@ -1,0 +1,152 @@
+{
+  "schema": "konsol-public-driver-evidence-v1",
+  "version": "0.9.0",
+  "experiment_id": "clock-20261228T170022Z-9a41ad8c",
+  "video": "https://youtu.be/R1qNux2Pfi8",
+  "source_archive_sha256": "80fd340f0efbab61b86f4987bc36cf52977304cdd237214572e90075c5100fbb",
+  "redactions": [
+    "Driver dmesg: MAC replaced with 02:00:00:00:00:00; build-host identity replaced with <build-host>.",
+    "DT local-mac-address: 020000000000.",
+    "SSH error text: local IPv4 replaced with <local IP>.",
+    "Original wire/source hashes are provenance, not independently verifiable without original archive/frame."
+  ],
+  "snapshots": [
+    {
+      "kind": "driver",
+      "path": "snapshots/driver-01-linux-root.json",
+      "source_sha256": "14b5657167c91b3396e9c0d47025d5628696f9ed77e406a7fae2a3d05fc886a4",
+      "captured_at": "2026-12-28T18:04:57+00:00",
+      "last_managed_stage": "initial",
+      "source_section_sha256": {
+        "inventory": "066ee7ee84f867de089bebb7d6d26db835a6075fbc29dfe9bee177cc27b26128",
+        "kernel": "5b3b2d4af128dbf27e67ada73727ff1bea5c956cb8595edd84c5bb0042f07beb",
+        "modules": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "devices": "9dd252519fee5f8a67dfb91815c1659966da0083fc3cddd9317b82afc0537165",
+        "iomem": "2b456a3222ffd1af4afd564c3f85e8fa62ac0908c7feec54738de2c09b56322c",
+        "interrupts": "9ca889c01e2c257f0aeebe5d9782583d377158a6a1732b7d33c2113ea627d34f",
+        "dmesg": "690d0f3ca69b88403bc6dfbe541d989f700ec033f8b13c854f3488d0e259f8da"
+      },
+      "structural_sha256": "e3d46e2ddbea424872465903f1f912bf3d726e0e0e316d731a4ec35a5da65282",
+      "source_wire_bytes": 26880,
+      "source_wire_sha256": "6f92818c16368503d70ccaa1aec44ba60b0e32bd346cb48abbfb95d46c2dc6a7",
+      "sha256": "8747d960afcebd6107172486df9e6619dc9b9dfd1d747af2a1df3880d092c707",
+      "report": "reports/driver-01-linux-root.txt",
+      "report_sha256": "cffdc22b72c5ce24371c0e9465f012ed9346e2797edacf164e0a7e387c0ea52f"
+    },
+    {
+      "kind": "driver",
+      "path": "snapshots/driver-02-linux-root.json",
+      "source_sha256": "344a70e74976c2a11ef2354cb5b5622aad405a16129400110146a00a6bedc454",
+      "captured_at": "2026-12-28T18:06:51+00:00",
+      "last_managed_stage": "initial",
+      "source_section_sha256": {
+        "inventory": "066ee7ee84f867de089bebb7d6d26db835a6075fbc29dfe9bee177cc27b26128",
+        "kernel": "5b3b2d4af128dbf27e67ada73727ff1bea5c956cb8595edd84c5bb0042f07beb",
+        "modules": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "devices": "9dd252519fee5f8a67dfb91815c1659966da0083fc3cddd9317b82afc0537165",
+        "iomem": "2b456a3222ffd1af4afd564c3f85e8fa62ac0908c7feec54738de2c09b56322c",
+        "interrupts": "b32af492dc0e452802518651bbacf19e53e3129a6bea69efac412195722332c0",
+        "dmesg": "690d0f3ca69b88403bc6dfbe541d989f700ec033f8b13c854f3488d0e259f8da"
+      },
+      "structural_sha256": "e3d46e2ddbea424872465903f1f912bf3d726e0e0e316d731a4ec35a5da65282",
+      "source_wire_bytes": 26880,
+      "source_wire_sha256": "d8b9ae0e60579195b214ffad43e8b6fc46bd52b24c861e726b9a5f08e788a5ed",
+      "sha256": "cf9a1297821480307ff793306db976b5de9c042de220390fa6b6197ff732b333",
+      "report": "reports/driver-02-linux-root.txt",
+      "report_sha256": "6c68e3de6fe3bb2e9a18e45f56fd837310696f31c82ec63537c8d717f86592a9"
+    },
+    {
+      "kind": "driver",
+      "path": "snapshots/driver-03-linux-root.json",
+      "source_sha256": "724f4e90c177d126a5dad858dc43ffdd4c6d80c19d246803b23d45fe5c34d28b",
+      "captured_at": "2026-12-28T18:07:07+00:00",
+      "last_managed_stage": "initial",
+      "source_section_sha256": {
+        "inventory": "066ee7ee84f867de089bebb7d6d26db835a6075fbc29dfe9bee177cc27b26128",
+        "kernel": "5b3b2d4af128dbf27e67ada73727ff1bea5c956cb8595edd84c5bb0042f07beb",
+        "modules": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "devices": "9dd252519fee5f8a67dfb91815c1659966da0083fc3cddd9317b82afc0537165",
+        "iomem": "2b456a3222ffd1af4afd564c3f85e8fa62ac0908c7feec54738de2c09b56322c",
+        "interrupts": "35cdf7846c89b439fa933fa4f77f8c6d24e2b38ff52b0e13bd9ca2b757e03fbb",
+        "dmesg": "690d0f3ca69b88403bc6dfbe541d989f700ec033f8b13c854f3488d0e259f8da"
+      },
+      "structural_sha256": "e3d46e2ddbea424872465903f1f912bf3d726e0e0e316d731a4ec35a5da65282",
+      "source_wire_bytes": 26880,
+      "source_wire_sha256": "edc494a8e7d5539c47535ca9a2ed91be62c53d01c40ef6777f92dc37f95df95f",
+      "sha256": "1f4f0b7d7d53d6f2b4e4c3164f2512f540f364e1e1363836094457b31206f6af",
+      "report": "reports/driver-03-linux-root.txt",
+      "report_sha256": "74837947f9592ad5c13edfd549b26d5c3d4b9428f62ab8e1f13601544bad2129"
+    },
+    {
+      "kind": "dt",
+      "path": "snapshots/dt-01-linux-root.json",
+      "source_sha256": "14ca03169893a59ab51085f0d598ebeabbd0d5fd387fdc242019902d3750a007",
+      "captured_at": "2026-12-28T18:04:24+00:00",
+      "last_managed_stage": "initial",
+      "source_content_sha256": "a30683536a9835d972a4c36618369ac3cea3861558bc93d249c18a97edc0d5e6",
+      "source_wire_sha256": "be2df6c9ccc326215f4c02c320aa5b6b33cad152fd1e308bf16dff9ae9bba063",
+      "source_wire_bytes": 34147,
+      "public_content_sha256": "e95e373c534a2ba310570d45e70dd9f18ff58a4e319e390df35e1a4b34a6bc42",
+      "sha256": "59fb541d20a94daeaa090cfd0aa194047973ae9d1afbbebd5d102c12d0a8f374",
+      "report": "reports/dt-01-linux-root.txt",
+      "report_sha256": "d9fb5a2a9a380e7935085110e58972712b4085ece3ef66e807465d15fa87901e"
+    },
+    {
+      "kind": "axi",
+      "path": "snapshots/axi-01-linux-root.json",
+      "source_sha256": "636402fb78296d3f4f15a11e5786705f30f02b57d82d4bc09706256a2cfde344",
+      "captured_at": "2026-12-28T18:04:09+00:00",
+      "last_managed_stage": "initial",
+      "sha256": "636402fb78296d3f4f15a11e5786705f30f02b57d82d4bc09706256a2cfde344",
+      "report": "reports/axi-01-linux-root.txt",
+      "report_sha256": "2e4f8334378a33bf8858fd24de66bc25f8bb9f52a812d02345eb5570af32461d"
+    }
+  ],
+  "actions_sha256": "e329a0fd5a9562e5a93ed3fad3a2ce6735f2fb169424f22595fafce44cd8a2e5",
+  "comparison_sha256": "11ae941179fc0df3b917b045a22f7fc575bacdac985f2cbcd136381ad4ea196c",
+  "counts": {
+    "devices": 41,
+    "bound": 25,
+    "unbound": 16,
+    "registered": 124,
+    "class_devices": 96,
+    "of_node": 35,
+    "modules": 0
+  },
+  "driver_capture_duration_seconds": [
+    2.0,
+    3.0,
+    3.0
+  ],
+  "driver_structural_sha256": "e3d46e2ddbea424872465903f1f912bf3d726e0e0e316d731a4ec35a5da65282",
+  "dt_driver_matching_links": 35,
+  "registered_bound_matches": 25,
+  "offline_tests": 188,
+  "irq_deltas": [
+    [
+      [
+        "18",
+        859,
+        "GIC-0 29 Edge twd"
+      ],
+      [
+        "148",
+        622,
+        "GIC-0 54 Level eth0"
+      ]
+    ],
+    [
+      [
+        "18",
+        525,
+        "GIC-0 29 Edge twd"
+      ],
+      [
+        "148",
+        456,
+        "GIC-0 54 Level eth0"
+      ]
+    ]
+  ],
+  "prior_dt_public_sha256": "e95e373c534a2ba310570d45e70dd9f18ff58a4e319e390df35e1a4b34a6bc42"
+}

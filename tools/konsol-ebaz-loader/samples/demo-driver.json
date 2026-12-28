@@ -1,0 +1,128 @@
+{
+  "schema": "konsol-driver-v1",
+  "source": "SYNTHETIC DEMO — NOT BOARD EVIDENCE",
+  "captured_at": "2026-12-28T00:00:00+00:00",
+  "transport": "SSH DIRECT; host SHA256; non-atomic",
+  "sections": {
+    "inventory": {
+      "status": "AVAILABLE",
+      "bytes": 820,
+      "sha256": "dcaf29e0cdd2dda6c616d19f4546c103728ea654d73fb36759866ae73794779a",
+      "base64": "QnxwbGF0Zm9ybXxBVkFJTEFCTEUKUnxwbGF0Zm9ybXxtYWNifC0KUnxwbGF0Zm9ybXx1YXJ0bGl0ZXx1YXJ0bGl0ZQpEfHBsYXRmb3JtfGUwMDBiMDAwLmV0aGVybmV0fG1hY2J8LXwvc3lzL2Zpcm13YXJlL2RldmljZXRyZWUvYmFzZS9hbWJhL2V0aGVybmV0QGUwMDBiMDAwfC9zeXMvZGV2aWNlcy9wbGF0Zm9ybS9lMDAwYjAwMC5ldGhlcm5ldApEfHBsYXRmb3JtfDQwMDAwMDAwLmF4aV9icmFtX2N0cmx8VU5CT1VORHwtfC18L3N5cy9kZXZpY2VzL3BsYXRmb3JtLzQwMDAwMDAwLmF4aV9icmFtX2N0cmwKQnxhbWJhfFVOQVZBSUxBQkxFCkJ8aTJjfFVOQVZBSUxBQkxFCkJ8c3BpfFVOQVZBSUxBQkxFCkJ8bWRpb19idXN8QVZBSUxBQkxFClJ8bWRpb19idXN8SUNQbHVzIElQMTAxQSFHfC0KRHxtZGlvX2J1c3xlMDAwYjAwMC5ldGhlcm5lOjAwfElDUGx1cyBJUDEwMUEhR3wtfC18L3N5cy9kZXZpY2VzL3BoeQpCfHVzYnxVTkFWQUlMQUJMRQpCfG1tY3xVTkFWQUlMQUJMRQpCfHNkaW98VU5BVkFJTEFCTEUKQnxwY2l8VU5BVkFJTEFCTEUKQ3xuZXR8QVZBSUxBQkxFCkx8bmV0fGV0aDB8L3N5cy9kZXZpY2VzL3BsYXRmb3JtL2UwMDBiMDAwLmV0aGVybmV0L25ldC9ldGgwfC9zeXMvZGV2aWNlcy9wbGF0Zm9ybS9lMDAwYjAwMC5ldGhlcm5ldApDfHR0eXxVTkFWQUlMQUJMRQpDfG10ZHxVTkFWQUlMQUJMRQpDfG1tY19ob3N0fFVOQVZBSUxBQkxFCkN8Z3Bpb3xVTkFWQUlMQUJMRQpDfHNwaV9tYXN0ZXJ8VU5BVkFJTEFCTEUKQ3xpMmMtYWRhcHRlcnxVTkFWQUlMQUJMRQpDfHJ0Y3xVTkFWQUlMQUJMRQpDfHdhdGNoZG9nfFVOQVZBSUxBQkxFCg=="
+    },
+    "kernel": {
+      "status": "AVAILABLE",
+      "bytes": 13,
+      "sha256": "5b3b2d4af128dbf27e67ada73727ff1bea5c956cb8595edd84c5bb0042f07beb",
+      "base64": "NC42LjAteGlsaW54Cg=="
+    },
+    "modules": {
+      "status": "AVAILABLE",
+      "bytes": 34,
+      "sha256": "945261c5c9524e89c6a53b337d840affcb99612bf470c658cd5cefe1ab7d5663",
+      "base64": "dWFydGxpdGUgNDA5NiAxIC0gTGl2ZSAweDAwMDAwMDAwCg=="
+    },
+    "devices": {
+      "status": "AVAILABLE",
+      "bytes": 26,
+      "sha256": "2add78b4da294f49e3da37a792ceeda0ebdd22ce74bf0cccc60ac25278849bdf",
+      "base64": "Q2hhcmFjdGVyIGRldmljZXM6CiA0IHR0eQo="
+    },
+    "iomem": {
+      "status": "AVAILABLE",
+      "bytes": 25,
+      "sha256": "9d0e4c387f2ec40dc0c654b39f918f10d9ea30b21c065421e10c0dd287eb790a",
+      "base64": "ZTAwMGIwMDAtZTAwMGJmZmYgOiBtYWNiCg=="
+    },
+    "interrupts": {
+      "status": "AVAILABLE",
+      "bytes": 32,
+      "sha256": "140112417185cea569db16fa6d1af78d4c064cd812b958876fd93603004958ae",
+      "base64": "IENQVTAgQ1BVMQogMzI6IDEgMiBHSUMgIHNlcmlhbAo="
+    },
+    "dmesg": {
+      "status": "AVAILABLE",
+      "bytes": 20,
+      "sha256": "e591d311de3f3e86aae97453e26301d38a01797dd924e6f5875c5d016a1aead3",
+      "base64": "WzAuMV0gbWFjYjogd2FybmluZwo="
+    }
+  },
+  "inventory": {
+    "buses": {
+      "platform": "AVAILABLE",
+      "amba": "UNAVAILABLE",
+      "i2c": "UNAVAILABLE",
+      "spi": "UNAVAILABLE",
+      "mdio_bus": "AVAILABLE",
+      "usb": "UNAVAILABLE",
+      "mmc": "UNAVAILABLE",
+      "sdio": "UNAVAILABLE",
+      "pci": "UNAVAILABLE"
+    },
+    "classes": {
+      "net": "AVAILABLE",
+      "tty": "UNAVAILABLE",
+      "mtd": "UNAVAILABLE",
+      "mmc_host": "UNAVAILABLE",
+      "gpio": "UNAVAILABLE",
+      "spi_master": "UNAVAILABLE",
+      "i2c-adapter": "UNAVAILABLE",
+      "rtc": "UNAVAILABLE",
+      "watchdog": "UNAVAILABLE"
+    },
+    "registered": [
+      {
+        "bus": "mdio_bus",
+        "driver": "ICPlus IP101A!G",
+        "module": "-"
+      },
+      {
+        "bus": "platform",
+        "driver": "macb",
+        "module": "-"
+      },
+      {
+        "bus": "platform",
+        "driver": "uartlite",
+        "module": "uartlite"
+      }
+    ],
+    "devices": [
+      {
+        "bus": "mdio_bus",
+        "device": "e000b000.etherne:00",
+        "driver": "ICPlus IP101A!G",
+        "module": "-",
+        "of_node": "-",
+        "sysfs": "/sys/devices/phy"
+      },
+      {
+        "bus": "platform",
+        "device": "40000000.axi_bram_ctrl",
+        "driver": "UNBOUND",
+        "module": "-",
+        "of_node": "-",
+        "sysfs": "/sys/devices/platform/40000000.axi_bram_ctrl"
+      },
+      {
+        "bus": "platform",
+        "device": "e000b000.ethernet",
+        "driver": "macb",
+        "module": "-",
+        "of_node": "/sys/firmware/devicetree/base/amba/ethernet@e000b000",
+        "sysfs": "/sys/devices/platform/e000b000.ethernet"
+      }
+    ],
+    "class_devices": [
+      {
+        "group": "net",
+        "device": "eth0",
+        "sysfs": "/sys/devices/platform/e000b000.ethernet/net/eth0",
+        "device_link": "/sys/devices/platform/e000b000.ethernet"
+      }
+    ]
+  },
+  "wire_bytes": 1339,
+  "wire_sha256": "f83b9e6cc322a0058f03e6d47bc9fb93966bd9017ead6e2c309993f6c3e39475",
+  "content_sha256": "841d440543819e7cad1fb422ff1bcde477e474e95e6ac8d7a686c714d3eef7a3"
+}

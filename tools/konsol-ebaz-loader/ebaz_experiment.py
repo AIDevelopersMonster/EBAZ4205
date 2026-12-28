@@ -11,7 +11,7 @@ import tempfile
 
 from ebaz_clock import raw_values, register_details, clocks, reference_hz, report
 
-VERSION = "0.8.1"
+VERSION = "0.9.0"
 
 
 def utc_now():
@@ -126,6 +126,9 @@ class Experiment:
         self.mio_entries=[]
         self.mio_last=None
         self.mio_previous=None
+        self.driver_entries=[]
+        self.driver_last=None
+        self.driver_previous=None
         self.dt_entries=[]
         self.dt_last=None
         self.dt_previous=None
@@ -345,6 +348,42 @@ class Experiment:
             previous=snap
         atomic_text(self.reports/"dt-experiment-report.txt","\n".join(sections)+"\n")
 
+    def capture_driver(self,snap):
+        import ebaz_driver as dr
+        dr.validate(snap)
+        label=self.label(snap["source"])
+        index=len(self.driver_entries)+1
+        name=f"driver-{index:02d}-{label}"
+        path=self.snapshots/(name+".json")
+        if path.exists():raise FileExistsError(path)
+        atomic_text(path,json_text(snap))
+        self.driver_entries.append({"index":index,"label":label,"source":snap["source"],
+            "captured_at":snap["captured_at"],"snapshot":path.relative_to(self.path).as_posix(),
+            "sha256":sha256(path.read_bytes()).hexdigest(),"report":f"reports/{name}.txt",
+            "last_managed_stage":self.stage})
+        self.driver_previous=self.driver_last;self.driver_last=snap
+        self._summaries()
+        return path,self.driver_previous
+
+    def _driver_summaries(self):
+        import ebaz_driver as dr
+        sections=["KonSol v"+VERSION+" — Driver Inspector","Эксперимент: "+self.id,
+                  "Только метаданные; снимки неатомарны; sysfs не доказывает физический отклик IP.",
+                  "Снимков: "+str(len(self.driver_entries))]
+        previous=None
+        for entry in self.driver_entries:
+            p=self.path/entry["snapshot"]
+            if sha256(p.read_bytes()).hexdigest()!=entry["sha256"]:raise ValueError("Driver JSON SHA256 mismatch: "+entry["snapshot"])
+            snap=dr.read_snapshot(p)
+            sections.extend(["",entry["snapshot"],"SHA256 "+entry["sha256"]])
+            value=dr.report(snap)
+            if previous is not None:
+                delta=dr.comparison_report(previous,snap);sections.append(delta);value+="\nСРАВНЕНИЕ\n"+delta
+            else:sections.append("Первый живой снимок — база.")
+            atomic_text(self.path/entry["report"],value)
+            previous=snap
+        atomic_text(self.reports/"driver-experiment-report.txt","\n".join(sections)+"\n")
+
     def refresh_report(self):
         self._summaries()
 
@@ -386,9 +425,11 @@ class Experiment:
         self._mio_summaries()
         self._axi_summaries()
         self._dt_summaries()
+        self._driver_summaries()
         atomic_text(self.path/"manifest.json",json_text({
             "schema":"konsol-experiment-v1","version":VERSION,"experiment_id":self.id,
             "started_at":self.started,"captures":self.entries,
+            "driver_captures":self.driver_entries,"driver_report":"reports/driver-experiment-report.txt",
             "dt_captures":self.dt_entries,"dt_report":"reports/dt-experiment-report.txt",
             "axi_captures":self.axi_entries,"axi_report":"reports/axi-experiment-report.txt",
             "mio_captures":self.mio_entries,"mio_report":"reports/mio-experiment-report.txt",

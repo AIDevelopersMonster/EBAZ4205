@@ -1,4 +1,8 @@
-# KonSol EBAZ Loader v0.8.1 — hardware verified (SSH DIRECT)
+# KonSol EBAZ Loader v0.9.0 — Driver Inspector (hardware verified, SSH DIRECT)
+
+[Driver Inspector guide (RU)](DRIVER_INSPECTOR_RU.md). SSH DIRECT: registered and bound drivers, selected sysfs buses/classes, loaded modules, MMIO/IRQ metadata, kernel log, structural comparisons, automatic archives. 188/188 automated tests on Linux host; physical board acceptance 28 Dec 2026: 3/3 captures, 41 devices, 124 registered drivers, 96 class devices, 35/35 DT links, 2–3 s each, zero structural changes. [Evidence](../../evidence/public/KonSol-Driver-2026-12-28/README.md) · [Video](https://youtu.be/R1qNux2Pfi8).
+
+## KonSol EBAZ Loader v0.8.1 — hardware verified (SSH DIRECT)
 
 [Device Tree Inspector guide (RU)](DEVICE_TREE_INSPECTOR_RU.md). Full live Linux DT via SSH; lossless property bytes, tree, provider references, exact sysfs of_node links, ETH125 reference and snapshot diffs; 165/165 offline tests. Hardware acceptance 28 Dec 2026: 3/3 identical live snapshots; 60 nodes, 418 properties, 35 driver links, 34,147 bytes, ~3 s per capture. [Evidence](../../evidence/public/KonSol-Device-Tree-2026-12-28/README.md) · [Video](https://youtu.be/YhMhOYbObPU).
 
