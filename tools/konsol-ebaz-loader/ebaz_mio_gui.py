@@ -13,7 +13,7 @@ class MioWindow:
     def __init__(self,app):
         self.app=app
         self.win=tk.Toplevel(app.root)
-        self.win.title("KonSol v0.6.0 | MIO / EMIO Inspector")
+        self.win.title("KonSol v0.7.3 | MIO / EMIO Inspector")
         self.win.geometry("1150x780");self.win.minsize(850,600)
         self.win.protocol("WM_DELETE_WINDOW",self.close)
         self.snap=None;self.baseline=None

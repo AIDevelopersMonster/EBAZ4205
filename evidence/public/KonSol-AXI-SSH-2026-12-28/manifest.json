@@ -1,0 +1,65 @@
+{
+  "schema": "konsol-public-evidence-1",
+  "version": "0.7.3",
+  "video": "https://youtu.be/PzJh7ge50NY",
+  "snapshots": [
+    {
+      "path": "snapshots/uboot-axi-01-uboot-initial.json",
+      "sha256": "81d0c1284b96c66614b2507b40728ef49e36328e534673252dd760cd205287a9",
+      "kind": "uboot",
+      "captured_at": "2026-12-27T23:29:43+00:00",
+      "redacted": true
+    },
+    {
+      "path": "snapshots/uboot-axi-02-uboot-after-ddr.json",
+      "sha256": "da7f1d96e5a8aa695c0a250e4a8203f9964fbfca9f84013350133867b956f86f",
+      "kind": "uboot",
+      "captured_at": "2026-12-27T23:32:18+00:00",
+      "redacted": true
+    },
+    {
+      "path": "snapshots/uboot-axi-03-uboot-after-pcap.json",
+      "sha256": "398fac48920d79c003d5b2cd3198df101bf22ba8f03a0f9c5a190087683cae13",
+      "kind": "uboot",
+      "captured_at": "2026-12-27T23:32:52+00:00",
+      "redacted": true
+    },
+    {
+      "path": "snapshots/ssh-axi-01-linux-root.json",
+      "sha256": "1108b379ff3ea2a0bd13b270c2d2c261b1fdeb3461dd35d95ff0f4ce2b085e15",
+      "kind": "ssh",
+      "captured_at": "2026-12-28T01:21:07+00:00",
+      "redacted": false
+    },
+    {
+      "path": "snapshots/ssh-axi-02-linux-root.json",
+      "sha256": "3c90787cf6d021cbb15e8e68b96964822e78bcb4fdf218821a66f5ee10daec14",
+      "kind": "ssh",
+      "captured_at": "2026-12-28T01:23:45+00:00",
+      "redacted": false
+    },
+    {
+      "path": "snapshots/ssh-axi-03-linux-root.json",
+      "sha256": "e026b5f37cfe1cde893c55754a749ff0c4143083b812e99c3361c8cf101c413b",
+      "kind": "ssh",
+      "captured_at": "2026-12-28T01:24:19+00:00",
+      "redacted": false
+    },
+    {
+      "path": "snapshots/ssh-axi-04-linux-root.json",
+      "sha256": "c2b280d996e17748a912e3af756c9a1cbeff8a4c0167809d72c6bb8596ecfd0f",
+      "kind": "ssh",
+      "captured_at": "2026-12-28T01:24:46+00:00",
+      "redacted": false
+    }
+  ],
+  "actions_sha256": "6f5e6f416b0f76d8e9d0270ef11ec3600ab4da0d5f41687bf81843bb99067418",
+  "bitstream": {
+    "filename": "ebaz28_eth125_mii_TEST.bit",
+    "size": 2083878,
+    "crc32": "F43B51FE",
+    "sha256": "1719f592387f7a1867dac3a34e2408827a682af0379ae016895bd466d79c7e5d",
+    "archive": "artifacts/ebaz28_eth125_mii_TEST.zip",
+    "archive_sha256": "da7503a33e4699abafad4063216f31d008d72294e91f9214c780a62d8560e23c"
+  }
+}

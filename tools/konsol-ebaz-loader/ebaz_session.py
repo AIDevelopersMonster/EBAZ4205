@@ -391,6 +391,35 @@ class Session:
         self.emit("mio_snapshot", snap)
         self.emit("result", f"MIO / EMIO Inspector: {len(raw)} регистров прочитаны")
 
+    def _axi_capture(self, expected):
+        from ebaz_axi import read_uboot, read_linux, snapshot, PartialCapture
+        # Inspect pending output before trusting the last detected prompt.
+        for _ in range(64):
+            if not self.port.in_waiting:
+                break
+            self._idle_read()
+        if self.port.in_waiting or self.mode != expected or expected not in ("uboot", "linux-root"):
+            raise LoaderError("AXI / Address Map Inspector: требуется подтверждённое приглашение U-Boot или Linux root")
+        self._invalidate_prompt()
+        self.emit("phase", "axi_capture")
+        board = Board(self.port, self._output)
+        if expected == "uboot":
+            raw = read_uboot(board)
+        else:
+            try:
+                raw = read_linux(board,on_chunk=lambda chunk:self.emit("raw",chunk))
+            except PartialCapture as exc:
+                snap = snapshot(exc.raw, "Live Linux root")
+                snap["capture_note"] = str(exc)
+                self.emit("axi_snapshot", snap)
+                # Do not certify a prompt after a timeout.
+                raise
+        snap = snapshot(raw, "Live U-Boot" if expected == "uboot" else "Live Linux root")
+        self._set_mode(expected)
+        self._output("AXI_CAPTURE_PASS: address inventory captured; no MMIO, check section availability")
+        self.emit("axi_snapshot", snap)
+        self.emit("result", "AXI / Address Map Inspector: снимок получен")
+
     def _restart(self, expected):
         # Consume bytes already waiting before trusting the last prompt.
         for _ in range(64):
@@ -449,10 +478,25 @@ class Session:
                     self._output(f"[COM] {args[0]} / {BAUD} / 8N1")
                 elif action == "disconnect":
                     self._close()
+                elif action == "ssh_probe":
+                    from ebaz_ssh import probe
+                    self.emit("phase","ssh_probe")
+                    value=probe(*args)
+                    self._output("[SSH] "+value)
+                    self.emit("result","SSH: подключение подтверждено")
+                elif action == "axi_ssh_capture":
+                    from ebaz_ssh import capture
+                    self.emit("phase","axi_ssh_capture")
+                    snap=capture(*args)
+                    self._output("[SSH] AXI: "+snap["capture_note"])
+                    self.emit("axi_snapshot",snap)
+                    self.emit("result","AXI / SSH: снимок получен")
                 elif self.port is None:
                     raise LoaderError("COM not connected")
                 elif action == "mio_capture":
                     self._mio_capture(*args)
+                elif action == "axi_capture":
+                    self._axi_capture(*args)
                 elif action == "reset_capture":
                     self._reset_capture(*args)
                 elif action == "clock_capture":

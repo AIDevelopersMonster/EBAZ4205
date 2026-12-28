@@ -1,4 +1,4 @@
-"""Tk desktop front end for KonSol EBAZ Loader v0.6.0."""
+"""Tk desktop front end for KonSol EBAZ Loader v0.7.3."""
 from pathlib import Path
 from queue import Empty
 import binascii
@@ -34,6 +34,9 @@ PHASE_LABELS={
     "program":"Программирование FPGA (PCAP)…",
     "boot_linux":"Запуск Linux из NAND (без заводской PL)…",
     "mio_capture":"MIO / EMIO Inspector: чтение…",
+    "ssh_probe":"SSH: проверка подключения…",
+    "axi_ssh_capture":"AXI / SSH: чтение метаданных…",
+    "axi_capture":"AXI / Address Map Inspector: чтение…",
     "reset_capture":"Reset Inspector: чтение SLCR…",
     "clock_capture":"Clock Inspector: чтение SLCR…",
     "net_check":"Проверка сети в U-Boot (DHCP + ping)…",
@@ -57,6 +60,10 @@ class App:
         self.serverip=tk.StringVar()
         self.tftp_port=tk.StringVar(value=str(TFTP_DEFAULT_PORT))
         self.board_ip=tk.StringVar(value="")
+        self.ssh_ip=tk.StringVar(value="")
+        self.ssh_user=tk.StringVar(value="root")
+        self.ssh_key=tk.StringVar(value="")
+        self.ssh_hint=tk.StringVar(value="Укажите IP и существующий ключ. Ключ остаётся на ПК.")
         self.transport_hint=tk.StringVar(value="")
         self.connected=False
         self.mode="unknown"
@@ -65,6 +72,7 @@ class App:
         self.phase=None
         self.clock_window=None
         self.mio_window=None
+        self.axi_window=None
         self.reset_window=None
         self.path=None
         self.valid_bit=False
@@ -80,7 +88,7 @@ class App:
         self.progress=tk.DoubleVar(value=0)
         self.progress_text=tk.StringVar(value="Ожидание")
         self.cmd=tk.StringVar()
-        root.title("KonSol EBAZ Loader v0.6.0")
+        root.title("KonSol EBAZ Loader v0.7.3")
         root.geometry("1200x820")
         root.minsize(950,690)
         root.configure(bg=BG)
@@ -113,7 +121,7 @@ class App:
         header=tk.Frame(r,bg=DARK,padx=22,pady=14)
         header.pack(fill="x")
         tk.Label(header,text="KonSol EBAZ Loader",font=("Segoe UI",22,"bold"),bg=DARK,fg="white").pack(side="left")
-        tk.Label(header,text="v0.6.0  /  XC7Z010  /  TFTP + UART",font=("Segoe UI",11),bg=DARK,fg="#adc9df",padx=16).pack(side="left")
+        tk.Label(header,text="v0.7.3  /  XC7Z010  /  TFTP + UART + SSH",font=("Segoe UI",11),bg=DARK,fg="#adc9df",padx=16).pack(side="left")
         tk.Label(header,textvariable=self.state,font=("Segoe UI",10,"bold"),bg=DARK,fg="#8de0d0",wraplength=520,justify="right").pack(side="right")
         bar=ttk.Frame(r,padding=(18,10))
         bar.pack(fill="x")
@@ -145,6 +153,19 @@ class App:
         tab_net=ttk.Frame(self.nb,style="Panel.TFrame",padding=14)
         self.nb.add(tab_load,text="Загрузка")
         self.nb.add(tab_net,text="Сеть / TFTP")
+        tab_ssh=ttk.Frame(self.nb,style="Panel.TFrame",padding=14)
+        self.nb.add(tab_ssh,text="SSH / Linux")
+        ttk.Label(tab_ssh,text="SSH / Linux",font=("Segoe UI",13,"bold")).pack(anchor="w")
+        self.ssh_widgets=[]
+        for label,var in (("IPv4 платы",self.ssh_ip),("Пользователь",self.ssh_user),("Приватный ключ (локальный файл)",self.ssh_key)):
+            ttk.Label(tab_ssh,text=label).pack(anchor="w",pady=(8,2))
+            e=ttk.Entry(tab_ssh,textvariable=var);e.pack(fill="x");self.ssh_widgets.append(e)
+        for label,fn in (("Выбрать ключ…",self.choose_ssh_key),("Проверить SSH",lambda:self.ssh_action("ssh_probe")),
+                         ("Прочитать AXI через SSH",self.capture_axi_ssh),("Открыть SSH в консоли",self.ssh_terminal)):
+            b=ttk.Button(tab_ssh,text=label,command=fn);b.pack(fill="x",pady=(5,0));self.ssh_widgets.append(b)
+        ttk.Label(tab_ssh,textvariable=self.ssh_hint,wraplength=310,justify="left").pack(anchor="w",pady=10)
+        ttk.Label(tab_ssh,text="SSH использует known_hosts Windows. Ключ не копируется. RAM-файлы только на проверенном tmpfs/ramfs, иначе прямое чтение по SSH. NAND и SD не записываются.",wraplength=310,justify="left").pack(anchor="w")
+
 
         # --- Tab 1: Main loading workflow ---
         ttk.Label(tab_load,text="Образ FPGA / DDR",style="Panel.TLabel",font=("Segoe UI",13,"bold")).pack(anchor="w")
@@ -244,11 +265,13 @@ class App:
         tools=ttk.Frame(right,style="Panel.TFrame")
         tools.pack(fill="x",pady=(0,6))
         ttk.Label(tools,text="UART / U-Boot / Linux",style="Panel.TLabel",font=("Segoe UI",13,"bold")).pack(side="left")
-        ttk.Button(tools,text="Clock Inspector",command=self.open_clock).pack(side="left",padx=8)
-        ttk.Button(tools,text="Reset Inspector",command=self.open_reset).pack(side="left",padx=4)
-        ttk.Button(tools,text="MIO / EMIO Inspector",command=self.open_mio).pack(side="left",padx=4)
         ttk.Button(tools,text="Папка эксперимента",command=self.open_experiment).pack(side="right",padx=(6,0))
         ttk.Button(tools,text="Очистить",command=self.clear).pack(side="right")
+        inspectors=ttk.Frame(right,style="Panel.TFrame")
+        inspectors.pack(fill="x",pady=(0,6))
+        ttk.Button(inspectors,text="Сохранить журнал",command=self.save).pack(side="right")
+        for name,fn in (("Clock",self.open_clock),("Reset",self.open_reset),("MIO / EMIO",self.open_mio),("AXI / Address Map",self.open_axi)):
+            ttk.Button(inspectors,text=name,command=fn).pack(side="left",padx=(0,4))
         ttk.Label(right,textvariable=self.experiment_label,style="PanelMuted.TLabel",wraplength=750).pack(anchor="w",pady=(0,2))
         ttk.Label(right,textvariable=self.mode_label,style="PanelMuted.TLabel").pack(anchor="w",pady=(0,5))
         self.term=ScrolledText(right,wrap="char",bg="#101d2c",fg="#e0eaf4",insertbackground="white",font=("Consolas",11),relief="flat",padx=12,pady=10,state="disabled")
@@ -408,6 +431,39 @@ class App:
         if self.port.get():
             self.action("connect",self.port.get())
 
+    def choose_ssh_key(self):
+        p=filedialog.askopenfilename(parent=self.root,initialdir=str(Path.home()/".ssh"),title="Выберите имеющийся приватный ключ")
+        if p:self.ssh_key.set(p)
+
+    def ssh_profile(self):
+        from ebaz_ssh import ssh_args
+        host=self.ssh_ip.get().strip();user=self.ssh_user.get().strip();key=self.ssh_key.get().strip()
+        ssh_args(host,user,key)
+        return host,user,key
+
+    def ssh_action(self,action):
+        if self.busy:return
+        try:profile=self.ssh_profile()
+        except Exception as exc:
+            messagebox.showerror("SSH",str(exc),parent=self.root);return
+        self.ssh_hint.set("SSH: операция выполняется…")
+        self.action(action,*profile)
+
+    def capture_axi_ssh(self):
+        self.open_axi()
+        self.ssh_action("axi_ssh_capture")
+
+    def ssh_terminal(self):
+        if self.busy:return
+        import os,subprocess
+        from ebaz_ssh import ssh_args
+        try:
+            args=ssh_args(*self.ssh_profile(),interactive=True)
+            if os.name!="nt":
+                messagebox.showinfo("SSH","Откройте SSH из системного терминала.",parent=self.root);return
+            subprocess.Popen(args,creationflags=subprocess.CREATE_NEW_CONSOLE)
+        except Exception as exc:messagebox.showerror("SSH",str(exc),parent=self.root)
+
     def action(self,action,*args):
         if self.busy:
             return
@@ -560,6 +616,13 @@ class App:
         else:self.mio_window.win.lift()
         self.mio_window.sync()
 
+    def open_axi(self):
+        from ebaz_axi_gui import AxiWindow
+        if self.axi_window is None or not self.axi_window.win.winfo_exists():
+            self.axi_window=AxiWindow(self)
+        else:self.axi_window.win.lift()
+        self.axi_window.sync()
+
     def sync(self):
         idle=self.busy is None
         def enable(w,ok):
@@ -590,6 +653,7 @@ class App:
         enable(self.deploy_btn,idle and self.connected and self.valid_bit)
         enable(self.boot_btn,idle and self.connected)
         can_cancel=(self.busy in ("upload","net_check") or (self.busy=="deploy" and self.phase in (None,"upload","upload_tftp")))
+        for w in self.ssh_widgets:enable(w,idle)
         enable(self.cancel_btn,can_cancel and not self.session.cancel.is_set())
         if self.clock_window is not None and self.clock_window.win.winfo_exists():
             self.clock_window.sync()
@@ -597,6 +661,8 @@ class App:
             self.reset_window.sync()
         if self.mio_window is not None and self.mio_window.win.winfo_exists():
             self.mio_window.sync()
+        if self.axi_window is not None and self.axi_window.win.winfo_exists():
+            self.axi_window.sync()
 
     def storage_error(self,exc):
         self.experiment_label.set("ОШИБКА ХРАНЕНИЯ: "+str(exc)+" | "+self.experiment.id)
@@ -639,6 +705,10 @@ class App:
             self.mio_window.win.destroy()
             self.mio_window=None
             self.open_mio()
+        if self.axi_window is not None and self.axi_window.win.winfo_exists():
+            self.axi_window.win.destroy()
+            self.axi_window=None
+            self.open_axi()
 
     def append(self,s):
         self.log.append(s)
@@ -695,6 +765,12 @@ class App:
                     else:
                         try:self.experiment.capture_mio(value)
                         except (OSError,ValueError) as exc:self.storage_error(exc)
+                elif kind=="axi_snapshot":
+                    if self.axi_window is not None and self.axi_window.win.winfo_exists():
+                        self.axi_window.live_snapshot(value)
+                    else:
+                        try:self.experiment.capture_axi(value)
+                        except (OSError,ValueError) as exc:self.storage_error(exc)
                 elif kind=="clock_progress":
                     if self.clock_window is not None and self.clock_window.win.winfo_exists():
                         n,total=value
@@ -711,10 +787,13 @@ class App:
                         self.reset_window.status.set("STOP: "+value+"; предыдущий снимок сохранён")
                     if self.busy=="mio_capture" and self.mio_window is not None and self.mio_window.win.winfo_exists():
                         self.mio_window.status.set("STOP: "+value+"; предыдущий снимок сохранён")
+                    if self.busy in ("axi_capture","axi_ssh_capture") and self.axi_window is not None and self.axi_window.win.winfo_exists():
+                        self.axi_window.status.set("STOP: "+value+("; SSH-снимок не принят" if self.busy=="axi_ssh_capture" else "; завершённые секции сохранены, если были получены"))
                     if self.busy=="clock_capture" and self.clock_window is not None and self.clock_window.win.winfo_exists():
                         self.clock_window.status.set("STOP: "+value+"; предыдущий снимок сохранён")
 
-                    self.state.set("STOP — проверить UART")
+                    if self.busy in ("ssh_probe","axi_ssh_capture"):self.ssh_hint.set("STOP: "+value)
+                    self.state.set("STOP — проверить SSH" if self.busy in ("ssh_probe","axi_ssh_capture") else "STOP — проверить UART")
                     self.progress_text.set("Ошибка: "+value)
                     self.append("\n[Ошибка] "+value+"\n")
                 elif kind=="progress":
@@ -723,6 +802,7 @@ class App:
                     self.progress_text.set(f"{n:,} / {total:,} байт · {100*n/max(total,1):.1f}%\n{t:.1f} с · {n/max(t,.001)/1024:.1f} КиБ/с")
                 elif kind=="result":
                     self.record_event("result", action=self.busy, message=value)
+                    if self.busy in ("ssh_probe","axi_ssh_capture"):self.ssh_hint.set(value)
                     self.state.set(value)
                     self.progress_text.set(value)
                 elif kind=="done":
@@ -735,16 +815,17 @@ class App:
         self.root.after(40,self.poll)
 
     def save(self):
-        # Optional recovery copy; never overwrites the automatically appended raw log.
+        # Explicit user-selected export. The automatic experiment log is not replaced.
+        p=filedialog.asksaveasfilename(parent=self.root,initialdir=str(self.experiment.logs),
+            defaultextension=".txt",initialfile="uart-monitor.txt",filetypes=[("Текст","*.txt"),("Все файлы","*.*")])
+        if not p:return
         try:
-            p=unique_text(self.experiment.logs,"uart-copy",".txt","".join(self.log))
-            messagebox.showinfo("Журнал",str(p))
-        except OSError as exc:
-            p=filedialog.asksaveasfilename(initialdir=str(self.experiment.logs),defaultextension=".txt",initialfile="uart-recovery.txt",filetypes=[("Текст","*.txt")])
-            if p:
-                try:Path(p).write_text("".join(self.log),encoding="utf-8")
-                except OSError as e:messagebox.showerror("Журнал",str(e))
-            else:messagebox.showerror("Журнал",str(exc))
+            if Path(p).resolve() == self.experiment.log_path.resolve():
+                messagebox.showwarning("Журнал","Выберите другое имя: автоматический журнал не перезаписывается.")
+                return
+            Path(p).write_bytes("".join(self.log).encode("utf-8"))
+            messagebox.showinfo("Журнал",p)
+        except OSError as exc:messagebox.showerror("Журнал",str(exc))
 
     def clear(self):
         # Clear only display, never destroy evidence or the recovery buffer.

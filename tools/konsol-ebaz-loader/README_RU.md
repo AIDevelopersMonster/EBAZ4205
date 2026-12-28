@@ -1,4 +1,11 @@
-# KonSol EBAZ Loader v0.6.0 — аппаратный PASS
+# KonSol EBAZ Loader v0.7.3 — аппаратный PASS (SSH DIRECT)
+
+[AXI / Address Map Inspector](AXI_INSPECTOR_RU.md) · [SSH Transport](SSH_TRANSPORT_RU.md) · [Публичный протокол](../../evidence/public/KonSol-AXI-SSH-2026-12-28/README.md) · [Видео](https://youtu.be/PzJh7ge50NY). 4/4 идентичных SSH-снимка по ~2 с, 20 iomem / 37 DT reg / 36 platform devices, 140/140 тестов. UART оставлен для U-Boot и резервного чтения, TFTP для DDR; SSH для Linux. RAM staging в этой аппаратной серии не проверен. 
+
+Проверенный учебный bitstream — [архив](../../evidence/public/KonSol-AXI-SSH-2026-12-28/artifacts/ebaz28_eth125_mii_TEST.zip); распакуйте в `bit/` только на совместимом стенде, сверив хеш и инструкцию. Личные ключи и журналы не входят в репозиторий. Поле пути ключа в v0.7.3 видно в GUI: выбирайте его до записи видео.
+
+## Предыдущий подтверждённый релиз v0.6.0
+
 
 Новый [MIO / EMIO Inspector](MIO_INSPECTOR_RU.md): 58 SLCR + 8 GPIO условно, 54 MIO, 64 логических EMIO, сравнение и автоматический архив. Только чтение. Аппаратная приёмка: два снимка 66/66 и один 58/58 (GPIO gate OFF в Linux); 114 автоматических тестов PASS. [Протокол](../../evidence/public/KonSol-MIO-EMIO-2026-12-28/README.md) · [Видео](https://youtu.be/S4StRxHhmmc).
 

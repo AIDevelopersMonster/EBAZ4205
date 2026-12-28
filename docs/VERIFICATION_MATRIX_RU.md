@@ -156,3 +156,18 @@
 | Автоматические тесты | PASS | 114/114 |
 
 [Протокол](../evidence/public/KonSol-MIO-EMIO-2026-12-28/README.md) · [Инструкция](../tools/konsol-ebaz-loader/MIO_INSPECTOR_RU.md) · [Видео](https://youtu.be/S4StRxHhmmc).
+
+
+## KonSol v0.7.3 — AXI / SSH (28.12.2026, МСК)
+
+| Проверка | Статус | Доказательство / ограничение |
+|---|---|---|
+| U-Boot bdinfo (v0.7.0) | **PASS** | 3 снимка, одинаковые параметры после DDR/PCAP, кроме DHCP IP |
+| Linux UART v0.7.0–0.7.2, драйверы | **FAIL** | Тайм-аут; ответы дошли после завершения ожидания |
+| SSH DIRECT Linux | **PASS** | 4/4 одинаковых снимка, 2 с каждый по журналу (точность 1 с), без записи NAND/SD |
+| iomem / DT / platform | **PASS** | 20 / 37 / 36; метаданные, не аппаратный ответ каждого блока |
+| SHA256 снимков и секций | **PASS** | Независимый verify.py в каталоге протокола |
+| RAM staging | **NOT TESTED** | Реальный режим DIRECT |
+| Offline tests | **PASS** | 140/140 |
+
+[Протокол](../evidence/public/KonSol-AXI-SSH-2026-12-28/README.md) · [SSH](../tools/konsol-ebaz-loader/SSH_TRANSPORT_RU.md) · [Видео](https://youtu.be/PzJh7ge50NY). Собственный DTB, проверка драйвера AXI GPIO, холодная загрузка остаются открыты.

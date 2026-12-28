@@ -1,4 +1,11 @@
-# KonSol EBAZ Loader v0.6.0 — hardware verified
+# KonSol EBAZ Loader v0.7.3 — hardware verified (SSH DIRECT)
+
+[AXI Inspector (RU)](AXI_INSPECTOR_RU.md) · [SSH Transport (RU)](SSH_TRANSPORT_RU.md) · [Evidence](../../evidence/public/KonSol-AXI-SSH-2026-12-28/README.md) · [Video](https://youtu.be/PzJh7ge50NY). Four identical SSH snapshots at ~2 s per capture (20 iomem / 37 DT reg / 36 platform devices), 140/140 offline tests. UART remains the U-Boot/control path, TFTP the DDR upload path, and SSH the Linux metadata path. RAM staging is not hardware-verified.
+
+[Exact tested educational bitstream archive](../../evidence/public/KonSol-AXI-SSH-2026-12-28/artifacts/ebaz28_eth125_mii_TEST.zip): extract to `bit/` only on a verified compatible board. No private keys or local credentials included.
+
+## Previous hardware-validated release v0.6.0
+
 
 [MIO / EMIO Inspector guide (RU)](MIO_INSPECTOR_RU.md): 58 mandatory SLCR + 8 conditional GPIO registers, all 54 MIO multiplexers, 64 logical EMIO channels, comparisons and automatic evidence archive. Read-only. Hardware acceptance: 66/66, 66/66, 58/58 (GPIO gated under Linux); 114 automated tests PASS. [Evidence](../../evidence/public/KonSol-MIO-EMIO-2026-12-28/README.md) · [Video](https://youtu.be/S4StRxHhmmc).
 

@@ -8,6 +8,8 @@
 
 ## Инженерные инспекторы KonSol
 
+[AXI / Address Map Inspector v0.7.3](../tools/konsol-ebaz-loader/AXI_INSPECTOR_RU.md) · [SSH Transport](../tools/konsol-ebaz-loader/SSH_TRANSPORT_RU.md) · [Аппаратный протокол](../evidence/public/KonSol-AXI-SSH-2026-12-28/README.md) · [Видео](https://youtu.be/PzJh7ge50NY).
+
 [Clock Inspector](../tools/konsol-ebaz-loader/CLOCK_INSPECTOR_RU.md) · [Reset Inspector](../tools/konsol-ebaz-loader/RESET_INSPECTOR_RU.md) · [Воспроизводимый протокол 27.12.2026](../evidence/public/KonSol-Inspectors-2026-12-27/README.md) · [Видео](https://youtu.be/QgwNsqObRXw).
 
 [MIO / EMIO Inspector v0.6.0](../tools/konsol-ebaz-loader/MIO_INSPECTOR_RU.md) · [Аппаратный протокол](../evidence/public/KonSol-MIO-EMIO-2026-12-28/README.md) · [Видео](https://youtu.be/S4StRxHhmmc).

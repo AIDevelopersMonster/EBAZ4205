@@ -2,7 +2,7 @@
 
 [Главная / Home](README.md) · [Документация / Documentation](docs/README.md) · [Roadmap](ROADMAP.md) · [Матрица верификации / Verification matrix](docs/VERIFICATION_MATRIX_RU.md)
 
-**Обновлено 28.12.2026 / Updated 2026-12-28:** 18 учтённых видеоматериалов EBAZ4205. Новые ссылки добавлены по материалам проекта и сообщению автора; длительность новых видео не сверена. / 18 indexed videos; recently added links use project/author references, duration unverified.
+**Обновлено 28.12.2026 / Updated 2026-12-28:** 19 учтённых видеоматериалов EBAZ4205. Новые ссылки добавлены по материалам проекта и сообщению автора; длительность новых видео не сверена. / 19 indexed videos; recently added links use project/author references, duration unverified.
 
 - **Общий плейлист / General playlist:** [FPGA — KONTAKT'S](https://www.youtube.com/playlist?list=PLVoFIRfTAAI7-d_Yk6bNVnj4atUdMxvT5).
 - **Канал / Channel:** [KONTAKT'S](https://www.youtube.com/@KONTAKTS).
@@ -33,10 +33,11 @@ The FPGA playlist covers other platforms as well; this index isolates EBAZ4205. 
 | 16 | 2026-12-23 (дата протокола) | [KonSol v0.3.0 — TFTP + VT100](https://youtu.be/bm7uBsmYzo0) / TFTP and VT100 | — | [EBAZ-28.3E](docs/EBAZ-28.3E_KONSOL_TFTP_RESIZE_RU.md) |
 | 17 | 2026-12-27 (добавлено) | [EBAZ4205 — Reset Inspector, KonSol v0.5.0](https://youtu.be/QgwNsqObRXw) / Reset Inspector | — | [Протокол](evidence/public/KonSol-Inspectors-2026-12-27/README.md) · [Лаборатория](tools/konsol-ebaz-loader/RESET_INSPECTOR_RU.md) |
 | 18 | 2026-12-28 (добавлено) | [EBAZ4205 — MIO / EMIO Inspector, KonSol v0.6.0](https://youtu.be/S4StRxHhmmc) / MIO / EMIO Inspector | — | [Протокол](evidence/public/KonSol-MIO-EMIO-2026-12-28/README.md) · [Лаборатория](tools/konsol-ebaz-loader/MIO_INSPECTOR_RU.md) |
+| 19 | 2026-12-28 (добавлено) | [EBAZ4205 — от UART к SSH! KonSol v0.7.3: AXI, адресное пространство и драйверы Linux](https://youtu.be/PzJh7ge50NY) / AXI / Address Map Inspector and SSH | — | [Протокол](evidence/public/KonSol-AXI-SSH-2026-12-28/README.md) · [SSH](tools/konsol-ebaz-loader/SSH_TRANSPORT_RU.md) |
 
 ## Дополнительный теоретический материал / Related theory
 
-- [JTAG — IEEE 1149.1: TAP, Boundary Scan, FPGA, MCU и SoC](https://youtu.be/Ntm_oZ-TvkU) — 04.12.2026; общий материал, не входит в число 18 учтённых видео EBAZ4205. / General background, not counted among the 18 indexed EBAZ4205 videos.
+- [JTAG — IEEE 1149.1: TAP, Boundary Scan, FPGA, MCU и SoC](https://youtu.be/Ntm_oZ-TvkU) — 04.12.2026; общий материал, не входит в число 19 учтённых видео EBAZ4205. / General background, not counted among the 19 indexed EBAZ4205 videos.
 
 ## Ведение индекса / Maintenance
 

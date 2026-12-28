@@ -1,4 +1,4 @@
-"""KonSol EBAZ Loader v0.6.0: DDR upload (UART Kermit + TFTP), PCAP, and NAND Linux boot."""
+"""KonSol EBAZ Loader v0.7.3: DDR upload (UART Kermit + TFTP), PCAP, and NAND Linux boot."""
 import argparse
 import binascii
 import re
@@ -193,6 +193,34 @@ class Board:
                 self.output(data.decode("ascii", "replace"))
                 return bytes(data)
         self.output(data.decode("ascii", "replace"))
+        raise LoaderError(f"Timeout waiting for {pattern!r}")
+
+    def wait_buffered(self, pattern, timeout=60, on_chunk=None):
+        """AXI Linux text only: drain RX using the same buffered strategy as idle UART.
+        Never use for binary Kermit or other protocols needing exact byte boundaries.
+        """
+        deadline = time.monotonic() + timeout
+        data = bytearray()
+        regex = re.compile(pattern)
+        while time.monotonic() < deadline:
+            n = self.port.in_waiting
+            if not n:
+                time.sleep(0.01)
+                continue
+            chunk = self.port.read(min(n, 4096))
+            if not chunk:
+                time.sleep(0.01)
+                continue
+            data.extend(chunk)
+            if on_chunk is not None:
+                on_chunk(chunk)
+            if len(data) > 65536:
+                if on_chunk is None:self.output(data.decode("ascii", "replace"))
+                raise LoaderError("Excessive console output")
+            if regex.search(data):
+                if on_chunk is None:self.output(data.decode("ascii", "replace"))
+                return bytes(data)
+        if on_chunk is None:self.output(data.decode("ascii", "replace"))
         raise LoaderError(f"Timeout waiting for {pattern!r}")
 
     def command(self, cmd, timeout=10):
