@@ -107,3 +107,37 @@
 **Критерий продолжения:** сначала снять неизменяемый аппаратно-программный контракт из нашей работающей Linux, затем создать Vivado 2025.2 проект, зафиксировать DRC/STA, отдельно проверить безопасную процедуру загрузки и штатный cold-boot rollback. Не использовать `cat > /dev/xdevcfg` на работающей Linux с неподготовленными AXI-драйверами.
 
 **Статус ссылок:** корневые репозитории, перечисленные в этом разделе, проверены доступными через GitHub на 2026-11-08; это **не** означает проверку всех бинарных архивов, сборок и плат на физическом оборудовании.
+
+
+## Актуализация 2026-12-28 — аппаратные ревизии, Vivado Board Files и upstream Linux
+
+**Контекст:** KonSol v0.7.3, собственный ETH125 bitstream, подтверждённый SSH DIRECT и AXI / Address Map Inspector. Все внешние сведения ниже имеют статус **REFERENCE** (или ограниченный статус доступа); новые аппаратные испытания не проводились. [Наш протокол](../evidence/public/KonSol-AXI-SSH-2026-12-28/README.md).
+
+| Источник | Что проверено и чем полезен | Решение / ограничения |
+|---|---|---|
+| [The Okelo — Getting Started](https://theokelo.co.ke/getting-starting-with-ebaz4205-zynq-7000/) | Статья прочитана: опциональная комплектация, первый запуск, JTAG/SD, простые PL-опыты и полярность LED. | Дополнение к Quickstart и аппаратному паспорту. Описанные автором изменения boot strap, питания и Y3/R1485 не выполнять автоматически; наши UART→DDR→PCAP и TFTP уже проверены без JTAG. |
+| [xjtuecho — Hardware Build States](https://github.com/xjtuecho/EBAZ4205/wiki/Hardware-Build-States.-What-you-may-or-not-have-fitted-on-your-board.) | Уже учтённый источник; проверена непосредственно Wiki. Различается наличие UART/JTAG-разъёмов, microSD, D24, Y3 (25 MHz), U67/U68. При некоторых вариантах PHY clock подаётся из PL. | При повторении опытов вести паспорт конкретного экземпляра с фото обеих сторон и статусом installed / absent / unknown. Не считать отсутствие Y3 обязательным поводом для пайки. |
+| [Mindaugas — Creating Xilinx Vivado Board Files](https://www.hackster.io/mindaugas2/creating-xilinx-vivado-board-files-for-ebaz4205-a7b120) | Доступен индексированный текст статьи: Vivado 2020.1, схема XML 2.1, выбор PS7, DDR, MIO и presets AXI GPIO. Полная страница недоступна при открытии. | Метод создания собственного board package, не готовый проверенный preset для Vivado 2025.2. Сверять с [официальным UG895](https://docs.amd.com/r/en-US/ug895-vivado-system-level-design-entry/Adding-User-Boards-to-a-Repository). |
+| [Michael Walle — EBAZ4205 pinout](https://gist.github.com/mwalle/d8291e241075d82d1d420afa9302bd91) | Уже учтённый точный Gist, прочитан полностью: MIO, NAND, SD, UART, RTC, DATA, PHY, LED, предполагаемые внешние PS↔PL clock-связи. | Независимая сверка схемы и нашего CSV. В источнике имеются неоднозначности: названия RMII при четырёх линиях данных, обозначение U18 как CLK_50M_PHY, неизвестная частота N18, несогласованные заголовки DATA1/DATA2 и знаки вопроса у clock-связей. Не переносить обозначения слепо; лицензия Gist не установлена. |
+| [XyleMora/EBAZ4205](https://github.com/XyleMora/EBAZ4205) | README и корневой LICENSE прочитаны через GitHub: MIT; указан каталог [Board files](https://github.com/XyleMora/EBAZ4205/tree/main/Documents/Board%20files/) и схема. README обозначает BSP PetaLinux 2020.1, reference design и XDC как TBU. | Кандидат для изучения структуры board package, не источник готового BSP. Содержимое XML и совместимость пока не проверены; перед заимствованием проверить права конкретных файлов. |
+| [AMD Embedded Software Downloads](https://www.amd.com/en/support/downloads/adaptive-socs-and-fpgas/embedded-software.html) | Официальный каталог AMD: EDF на базе Yocto сменяет PetaLinux; доступны сведения о прежних BSP и legacy SDK. [UG821 для Zynq-7000](https://docs.amd.com/r/en-US/ug821-zynq-7000-swdev/AMD-Embedded-Development-Framework), [PetaLinux](https://docs.amd.com/r/en-US/ug821-zynq-7000-swdev/Application-Development-Using-PetaLinux-Tools) указывают на прекращение поддержки PetaLinux после 2026.2. | Справочник инструментов для будущего собственного Linux. Не означает наличия готового EDF/BSP именно для EBAZ4205; Buildroot остаётся запланированным минимальным вариантом, EDF — отдельный кандидат. |
+
+### Upstream Device Tree — важное уточнение для собственного Linux
+
+Michael Walle — автор не только распиновки, но и принятого в Linux upstream описания EBAZ4205. Первоначальный [коммит 00c2747814cc](https://github.com/torvalds/linux/commit/00c2747814cc0067c7603c06dcef26a583cfe489) от 2021 года явно отмечал отсутствие поддержки NAND на тот момент. **Это историческое ограничение:** позднее была добавлена поддержка NAND, см. [изменения для Linux v5.15](https://lists.infradead.org/pipermail/linux-arm-kernel/2021-August/679972.html) и проверенный исходник [DTS v5.15](https://github.com/torvalds/linux/blob/v5.15/arch/arm/boot/dts/zynq-ebaz4205.dts). В современном [DTS](https://github.com/torvalds/linux/blob/master/arch/arm/boot/dts/xilinx/zynq-ebaz4205.dts) также присутствуют включённые узлы NAND и SMC. Лицензия DTS: GPL-2.0; ссылки и факты приведены без копирования файла.
+
+| Узел | Upstream REFERENCE | Что сверять у нас |
+|---|---|---|
+| RAM / PS_CLK | 256 MiB; номинальный PS_CLK 33.333333 MHz | bdinfo и SLCR Clock Inspector; частота не является физическим измерением |
+| GEM0 | MII, PHY address 0, reference rate 25 MHz, FCLK3 сохраняется включённым | Наш ETH125 работает с текущей PL, но рецепт [ETH125](../hardware/ebaz28-axi-gpio/README_ETH125_TEST_BIT_RU.md) указывает, что U18 не используется; отдельно проверить реальный источник PHY clock и совместимость нового DT с текущей PL. Не менять clock регистры по чужому примеру. |
+| SD/UART/GPIO | SDIO0; card detect MIO34; UART1 MIO24/25; GPIO MIO20/32 в актуальном DTS | Сопоставить с MIO Inspector, реальной платой и проверенными кнопками |
+| NAND | nfc0 и smcc в v5.15 и современном DTS | Проверить чтением с отдельного RAM/SD Linux; NAND layout, ECC, MTD и заводской JFFS2 не считать совместимыми автоматически. Никакой записи/стирания до отдельного решения. |
+| PL AXI | Не задаёт наш AXI GPIO 0x41200000; не описывает заводские AXI BRAM/UARTLite | Сопоставить с XSA, адресной картой Vivado, фактическим bitstream и снимком Linux; добавить только действительно реализованные устройства. |
+
+### Задачи, которые следуют из обзора (PENDING)
+
+1. Подготовить паспорт аппаратных комплектаций (Y3/R1485, D24, microSD, UART/JTAG, RTC, X5, optocouplers); не менять плату ради совпадения с чужим примером.
+2. Сформировать собственные `board.xml`, `part0_pins.xml`, `preset.xml` из проверенной аппаратной карты и текущего PS7 проекта. Проверить XML и Vivado board validation, сравнить DDR/MIO/FCLK/pinout и отчёты STA/DRC с ETH125. Хранить board repository в проекте, а не в каталоге установки Vivado.
+3. Для следующего этапа KonSol предусмотреть сравнение трёх независимых описаний: **Vivado/XSA (ожидаемая аппаратная конфигурация) ↔ Device Tree (декларация) ↔ Linux runtime (выделенные ресурсы и драйверы)**. Извлекать информацию по SSH без обращения к неизвестным MMIO-адресам.
+4. При подготовке минимального Linux использовать upstream DTS как внешний контрольный образец, а не заменять им заводской DTB без сверки. Сначала загрузка экспериментального ядра/DTB в RAM либо отдельная SD, проверка UART/Ethernet/SD/GPIO и безопасное чтение NAND; отдельная проверка cold boot. Сохранить рабочую NAND как резерв до независимой загрузки собственной системы.
+
