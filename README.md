@@ -22,6 +22,8 @@
 
 **[Видеолетопись EBAZ4205 / Video index (RU/EN)](VIDEO_INDEX.md)** — индекс опубликованных видео, обновлённый 28.12.2026, прямые ссылки YouTube и соответствующие технические материалы. [Общий плейлист FPGA](https://www.youtube.com/playlist?list=PLVoFIRfTAAI7-d_Yk6bNVnj4atUdMxvT5).
 
+**28.12.2026 — KonSol v0.8.1:** Device Tree Inspector, аппаратный PASS SSH DIRECT: 3/3 одинаковых снимка (60 узлов, 418 свойств, 35 связей sysfs, 34 147 B, ~3 с), 165/165 offline tests. [Исходники](tools/konsol-ebaz-loader/README_RU.md) · [Лаборатория](tools/konsol-ebaz-loader/DEVICE_TREE_INSPECTOR_RU.md) · [Протокол](evidence/public/KonSol-Device-Tree-2026-12-28/README.md) · [Видео](https://youtu.be/YhMhOYbObPU).
+
 **28.12.2026 — KonSol v0.7.3:** AXI / Address Map Inspector + SSH DIRECT, 4/4 идентичных снимка за ~2 с, 20 iomem / 37 DT reg / 36 platform devices, 140/140 offline tests. [Исходники](tools/konsol-ebaz-loader/README_RU.md) · [SSH](tools/konsol-ebaz-loader/SSH_TRANSPORT_RU.md) · [Протокол](evidence/public/KonSol-AXI-SSH-2026-12-28/README.md) · [Видео](https://youtu.be/PzJh7ge50NY).
 
 **28.12.2026 — KonSol v0.6.0:** MIO / EMIO Inspector, аппаратный PASS (66/66, 66/66, 58/58; GPIO gate OFF в Linux). [Исходники](tools/konsol-ebaz-loader/README_RU.md) · [Лаборатория](tools/konsol-ebaz-loader/MIO_INSPECTOR_RU.md) · [Проверяемый протокол](evidence/public/KonSol-MIO-EMIO-2026-12-28/README.md) · [Видео](https://youtu.be/S4StRxHhmmc).

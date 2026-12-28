@@ -1,4 +1,4 @@
-"""Tk desktop front end for KonSol EBAZ Loader v0.7.3."""
+"""Tk desktop front end for KonSol EBAZ Loader v0.8.1."""
 from pathlib import Path
 from queue import Empty
 import binascii
@@ -35,6 +35,7 @@ PHASE_LABELS={
     "boot_linux":"Запуск Linux из NAND (без заводской PL)…",
     "mio_capture":"MIO / EMIO Inspector: чтение…",
     "ssh_probe":"SSH: проверка подключения…",
+    "dt_ssh_capture":"Device Tree / SSH: чтение полного дерева…",
     "axi_ssh_capture":"AXI / SSH: чтение метаданных…",
     "axi_capture":"AXI / Address Map Inspector: чтение…",
     "reset_capture":"Reset Inspector: чтение SLCR…",
@@ -73,6 +74,7 @@ class App:
         self.clock_window=None
         self.mio_window=None
         self.axi_window=None
+        self.dt_window=None
         self.reset_window=None
         self.path=None
         self.valid_bit=False
@@ -88,7 +90,7 @@ class App:
         self.progress=tk.DoubleVar(value=0)
         self.progress_text=tk.StringVar(value="Ожидание")
         self.cmd=tk.StringVar()
-        root.title("KonSol EBAZ Loader v0.7.3")
+        root.title("KonSol EBAZ Loader v0.8.1")
         root.geometry("1200x820")
         root.minsize(950,690)
         root.configure(bg=BG)
@@ -121,7 +123,7 @@ class App:
         header=tk.Frame(r,bg=DARK,padx=22,pady=14)
         header.pack(fill="x")
         tk.Label(header,text="KonSol EBAZ Loader",font=("Segoe UI",22,"bold"),bg=DARK,fg="white").pack(side="left")
-        tk.Label(header,text="v0.7.3  /  XC7Z010  /  TFTP + UART + SSH",font=("Segoe UI",11),bg=DARK,fg="#adc9df",padx=16).pack(side="left")
+        tk.Label(header,text="v0.8.1  /  XC7Z010  /  TFTP + UART + SSH",font=("Segoe UI",11),bg=DARK,fg="#adc9df",padx=16).pack(side="left")
         tk.Label(header,textvariable=self.state,font=("Segoe UI",10,"bold"),bg=DARK,fg="#8de0d0",wraplength=520,justify="right").pack(side="right")
         bar=ttk.Frame(r,padding=(18,10))
         bar.pack(fill="x")
@@ -159,9 +161,9 @@ class App:
         self.ssh_widgets=[]
         for label,var in (("IPv4 платы",self.ssh_ip),("Пользователь",self.ssh_user),("Приватный ключ (локальный файл)",self.ssh_key)):
             ttk.Label(tab_ssh,text=label).pack(anchor="w",pady=(8,2))
-            e=ttk.Entry(tab_ssh,textvariable=var);e.pack(fill="x");self.ssh_widgets.append(e)
+            e=ttk.Entry(tab_ssh,textvariable=var,show="*" if var is self.ssh_key else "");e.pack(fill="x");self.ssh_widgets.append(e)
         for label,fn in (("Выбрать ключ…",self.choose_ssh_key),("Проверить SSH",lambda:self.ssh_action("ssh_probe")),
-                         ("Прочитать AXI через SSH",self.capture_axi_ssh),("Открыть SSH в консоли",self.ssh_terminal)):
+                         ("Прочитать AXI через SSH",self.capture_axi_ssh),("Прочитать Device Tree",self.capture_dt_ssh),("Открыть SSH в консоли",self.ssh_terminal)):
             b=ttk.Button(tab_ssh,text=label,command=fn);b.pack(fill="x",pady=(5,0));self.ssh_widgets.append(b)
         ttk.Label(tab_ssh,textvariable=self.ssh_hint,wraplength=310,justify="left").pack(anchor="w",pady=10)
         ttk.Label(tab_ssh,text="SSH использует known_hosts Windows. Ключ не копируется. RAM-файлы только на проверенном tmpfs/ramfs, иначе прямое чтение по SSH. NAND и SD не записываются.",wraplength=310,justify="left").pack(anchor="w")
@@ -269,10 +271,11 @@ class App:
         ttk.Button(tools,text="Очистить",command=self.clear).pack(side="right")
         inspectors=ttk.Frame(right,style="Panel.TFrame")
         inspectors.pack(fill="x",pady=(0,6))
-        ttk.Button(inspectors,text="Сохранить журнал",command=self.save).pack(side="right")
-        for name,fn in (("Clock",self.open_clock),("Reset",self.open_reset),("MIO / EMIO",self.open_mio),("AXI / Address Map",self.open_axi)):
+        for name,fn in (("Clock",self.open_clock),("Reset",self.open_reset),("MIO / EMIO",self.open_mio),("AXI Map",self.open_axi),("Device Tree",self.open_dt)):
             ttk.Button(inspectors,text=name,command=fn).pack(side="left",padx=(0,4))
-        ttk.Label(right,textvariable=self.experiment_label,style="PanelMuted.TLabel",wraplength=750).pack(anchor="w",pady=(0,2))
+        monitor=ttk.Frame(right,style="Panel.TFrame");monitor.pack(fill="x",pady=(0,2))
+        ttk.Button(monitor,text="Сохранить журнал",command=self.save).pack(side="right")
+        ttk.Label(monitor,textvariable=self.experiment_label,style="PanelMuted.TLabel",wraplength=750).pack(side="left",fill="x",expand=True)
         ttk.Label(right,textvariable=self.mode_label,style="PanelMuted.TLabel").pack(anchor="w",pady=(0,5))
         self.term=ScrolledText(right,wrap="char",bg="#101d2c",fg="#e0eaf4",insertbackground="white",font=("Consolas",11),relief="flat",padx=12,pady=10,state="disabled")
         self.term.pack(fill="both",expand=True)
@@ -453,6 +456,10 @@ class App:
         self.open_axi()
         self.ssh_action("axi_ssh_capture")
 
+    def capture_dt_ssh(self):
+        self.open_dt()
+        self.ssh_action("dt_ssh_capture")
+
     def ssh_terminal(self):
         if self.busy:return
         import os,subprocess
@@ -623,6 +630,13 @@ class App:
         else:self.axi_window.win.lift()
         self.axi_window.sync()
 
+    def open_dt(self):
+        from ebaz_dt_gui import DtWindow
+        if self.dt_window is None or not self.dt_window.win.winfo_exists():
+            self.dt_window=DtWindow(self)
+        else:self.dt_window.win.lift()
+        self.dt_window.sync()
+
     def sync(self):
         idle=self.busy is None
         def enable(w,ok):
@@ -663,6 +677,8 @@ class App:
             self.mio_window.sync()
         if self.axi_window is not None and self.axi_window.win.winfo_exists():
             self.axi_window.sync()
+        if self.dt_window is not None and self.dt_window.win.winfo_exists():
+            self.dt_window.sync()
 
     def storage_error(self,exc):
         self.experiment_label.set("ОШИБКА ХРАНЕНИЯ: "+str(exc)+" | "+self.experiment.id)
@@ -709,6 +725,10 @@ class App:
             self.axi_window.win.destroy()
             self.axi_window=None
             self.open_axi()
+        if self.dt_window is not None and self.dt_window.win.winfo_exists():
+            self.dt_window.win.destroy()
+            self.dt_window=None
+            self.open_dt()
 
     def append(self,s):
         self.log.append(s)
@@ -771,6 +791,12 @@ class App:
                     else:
                         try:self.experiment.capture_axi(value)
                         except (OSError,ValueError) as exc:self.storage_error(exc)
+                elif kind=="dt_snapshot":
+                    if self.dt_window is not None and self.dt_window.win.winfo_exists():
+                        self.dt_window.live_snapshot(value)
+                    else:
+                        try:self.experiment.capture_dt(value)
+                        except (OSError,ValueError) as exc:self.storage_error(exc)
                 elif kind=="clock_progress":
                     if self.clock_window is not None and self.clock_window.win.winfo_exists():
                         n,total=value
@@ -789,11 +815,13 @@ class App:
                         self.mio_window.status.set("STOP: "+value+"; предыдущий снимок сохранён")
                     if self.busy in ("axi_capture","axi_ssh_capture") and self.axi_window is not None and self.axi_window.win.winfo_exists():
                         self.axi_window.status.set("STOP: "+value+("; SSH-снимок не принят" if self.busy=="axi_ssh_capture" else "; завершённые секции сохранены, если были получены"))
+                    if self.busy=="dt_ssh_capture" and self.dt_window is not None and self.dt_window.win.winfo_exists():
+                        self.dt_window.status.set("STOP: "+value+"; предыдущий снимок сохранён")
                     if self.busy=="clock_capture" and self.clock_window is not None and self.clock_window.win.winfo_exists():
                         self.clock_window.status.set("STOP: "+value+"; предыдущий снимок сохранён")
 
-                    if self.busy in ("ssh_probe","axi_ssh_capture"):self.ssh_hint.set("STOP: "+value)
-                    self.state.set("STOP — проверить SSH" if self.busy in ("ssh_probe","axi_ssh_capture") else "STOP — проверить UART")
+                    if self.busy in ("ssh_probe","axi_ssh_capture","dt_ssh_capture"):self.ssh_hint.set("STOP: "+value)
+                    self.state.set("STOP — проверить SSH" if self.busy in ("ssh_probe","axi_ssh_capture","dt_ssh_capture") else "STOP — проверить UART")
                     self.progress_text.set("Ошибка: "+value)
                     self.append("\n[Ошибка] "+value+"\n")
                 elif kind=="progress":
@@ -802,7 +830,7 @@ class App:
                     self.progress_text.set(f"{n:,} / {total:,} байт · {100*n/max(total,1):.1f}%\n{t:.1f} с · {n/max(t,.001)/1024:.1f} КиБ/с")
                 elif kind=="result":
                     self.record_event("result", action=self.busy, message=value)
-                    if self.busy in ("ssh_probe","axi_ssh_capture"):self.ssh_hint.set(value)
+                    if self.busy in ("ssh_probe","axi_ssh_capture","dt_ssh_capture"):self.ssh_hint.set(value)
                     self.state.set(value)
                     self.progress_text.set(value)
                 elif kind=="done":

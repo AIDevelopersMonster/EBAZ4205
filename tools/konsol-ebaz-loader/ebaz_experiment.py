@@ -11,7 +11,7 @@ import tempfile
 
 from ebaz_clock import raw_values, register_details, clocks, reference_hz, report
 
-VERSION = "0.7.3"
+VERSION = "0.8.1"
 
 
 def utc_now():
@@ -126,6 +126,9 @@ class Experiment:
         self.mio_entries=[]
         self.mio_last=None
         self.mio_previous=None
+        self.dt_entries=[]
+        self.dt_last=None
+        self.dt_previous=None
         self.axi_entries=[]
         self.axi_last=None
         self.axi_previous=None
@@ -306,6 +309,42 @@ class Experiment:
             previous=snap
         atomic_text(self.reports/"axi-experiment-report.txt","\n".join(sections)+"\n")
 
+    def capture_dt(self,snap):
+        import ebaz_dt as dt
+        dt.validate(snap)
+        label=self.label(snap["source"])
+        index=len(self.dt_entries)+1
+        name=f"dt-{index:02d}-{label}"
+        path=self.snapshots/(name+".json")
+        if path.exists():raise FileExistsError(path)
+        atomic_text(path,json_text(snap))
+        self.dt_entries.append({"index":index,"label":label,"source":snap["source"],
+            "captured_at":snap["captured_at"],"snapshot":path.relative_to(self.path).as_posix(),
+            "sha256":sha256(path.read_bytes()).hexdigest(),"report":f"reports/{name}.txt",
+            "last_managed_stage":self.stage})
+        self.dt_previous=self.dt_last;self.dt_last=snap
+        self._summaries()
+        return path,self.dt_previous
+
+    def _dt_summaries(self):
+        import ebaz_dt as dt
+        sections=["KonSol v"+VERSION+" — Device Tree Inspector","Эксперимент: "+self.id,
+                  "Только метаданные; снимки неатомарны; DT не доказывает наличие аппаратуры.",
+                  "Снимков: "+str(len(self.dt_entries))]
+        previous=None
+        for entry in self.dt_entries:
+            p=self.path/entry["snapshot"]
+            if sha256(p.read_bytes()).hexdigest()!=entry["sha256"]:raise ValueError("DT JSON SHA256 mismatch: "+entry["snapshot"])
+            snap=dt.read_snapshot(p)
+            sections.extend(["",entry["snapshot"],"SHA256 "+entry["sha256"]])
+            value=dt.report(snap)
+            if previous is not None:
+                delta=dt.comparison_report(previous,snap);sections.append(delta);value+="\nСРАВНЕНИЕ\n"+delta
+            else:sections.append("Первый живой снимок — база.")
+            atomic_text(self.path/entry["report"],value)
+            previous=snap
+        atomic_text(self.reports/"dt-experiment-report.txt","\n".join(sections)+"\n")
+
     def refresh_report(self):
         self._summaries()
 
@@ -346,9 +385,11 @@ class Experiment:
         self._reset_summaries()
         self._mio_summaries()
         self._axi_summaries()
+        self._dt_summaries()
         atomic_text(self.path/"manifest.json",json_text({
             "schema":"konsol-experiment-v1","version":VERSION,"experiment_id":self.id,
             "started_at":self.started,"captures":self.entries,
+            "dt_captures":self.dt_entries,"dt_report":"reports/dt-experiment-report.txt",
             "axi_captures":self.axi_entries,"axi_report":"reports/axi-experiment-report.txt",
             "mio_captures":self.mio_entries,"mio_report":"reports/mio-experiment-report.txt",
             "reset_captures":self.reset_entries,"reset_report":"reports/reset-experiment-report.txt",

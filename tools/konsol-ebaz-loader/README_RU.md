@@ -1,4 +1,8 @@
-# KonSol EBAZ Loader v0.7.3 — аппаратный PASS (SSH DIRECT)
+# KonSol EBAZ Loader v0.8.1 — аппаратный PASS (SSH DIRECT)
+
+[Device Tree Inspector — пошаговая проверка](DEVICE_TREE_INSPECTOR_RU.md). Полное живое DT через SSH, иерархия, свойства с сырыми HEX, phandle/provider args, привязки sysfs of_node, сверка ETH125, автоматическая история и SHA256. 165/165 offline тестов; Аппаратная приёмка 28.12.2026: три идентичных живых снимка — 60 узлов, 418 свойств, 35 связей с устройствами, 34 147 байт, ~3 с каждый. [Протокол](../../evidence/public/KonSol-Device-Tree-2026-12-28/README.md) · [Видео](https://youtu.be/YhMhOYbObPU).
+
+## KonSol EBAZ Loader v0.7.3 — аппаратный PASS (SSH DIRECT)
 
 [AXI / Address Map Inspector](AXI_INSPECTOR_RU.md) · [SSH Transport](SSH_TRANSPORT_RU.md) · [Публичный протокол](../../evidence/public/KonSol-AXI-SSH-2026-12-28/README.md) · [Видео](https://youtu.be/PzJh7ge50NY). 4/4 идентичных SSH-снимка по ~2 с, 20 iomem / 37 DT reg / 36 platform devices, 140/140 тестов. UART оставлен для U-Boot и резервного чтения, TFTP для DDR; SSH для Linux. RAM staging в этой аппаратной серии не проверен. 
 

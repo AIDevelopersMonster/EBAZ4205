@@ -1,12 +1,18 @@
 # EBAZ4205 — дорожная карта и точка продолжения
 
-## Актуальная контрольная точка 28.12.2026 — KonSol v0.7.3 (BOARD PASS: SSH DIRECT)
+## Актуальная контрольная точка 28.12.2026 — KonSol v0.8.1 (BOARD PASS: Device Tree / SSH DIRECT)
+
+3/3 полных живых снимка DT: 60 узлов, 418 свойств, 35 связей sysfs (20 bound, 15 UNBOUND), 34 147 B, по 3 с по журналу. Два последовательных сравнения — 0 изменений. 165/165 offline tests. В заводском DT объявлены BRAM и UARTLite, AXI GPIO 0x41200000 не найден в переведённых диапазонах. [Протокол](evidence/public/KonSol-Device-Tree-2026-12-28/README.md) · [Лаборатория](tools/konsol-ebaz-loader/DEVICE_TREE_INSPECTOR_RU.md) · [Видео](https://youtu.be/YhMhOYbObPU).
+
+**Следующая задача (предлагаемая):** сверить DT с аппаратным контрактом Vivado (XSA/HWH, адреса, IRQ, clocks, resets), подготовить собственный DTS/DTB и тест драйвера AXI GPIO, затем проверять новый Linux без изменения NAND. Не считать декларацию DT доказательством наличия IP.
+
+## Предыдущая контрольная точка 28.12.2026 — KonSol v0.7.3 (BOARD PASS: SSH DIRECT)
 
 AXI / Address Map Inspector: три U-Boot bdinfo, затем TFTP/CRC32/PCAP и Linux с текущей PL; после неустранённых UART-тайм-аутов — SSH с существующей ключевой авторизацией. 4/4 снимка DIRECT за ~2 с (9066 B каждый), все три секции идентичны; 140/140 тестов. Заводской DT объявляет BRAM и UARTLite, но не AXI GPIO 0x41200000 текущего проекта. RAM staging не испытан, слепое MMIO-сканирование не выполнялось. [Протокол](evidence/public/KonSol-AXI-SSH-2026-12-28/README.md) · [SSH](tools/konsol-ebaz-loader/SSH_TRANSPORT_RU.md) · [Видео](https://youtu.be/PzJh7ge50NY).
 
 **PetaLinux 2026 — REFERENCE / PENDING:** UG1144 [2026.1 Introduction](https://docs.amd.com/r/2026.1-English/ug1144-petalinux-tools-reference-guide/Introduction) подтверждает ARM SDK и System Device Tree для Zynq-7000. [UG1144 2026.2 — Zynq 7000](https://docs.amd.com/r/en-US/ug1144-petalinux-tools-reference-guide/Zynq-7000) (11.11.2026) описывает создание Zynq-проекта, импорт XSA и FPGA Manager; [загрузка SD](https://docs.amd.com/r/en-US/ug1144-petalinux-tools-reference-guide/Booting-PetaLinux-Image-on-Hardware-with-an-SD-Card) включает Zynq-7000. Завершение поддержки после 2026.2 не означает исчезновения инструментария. PetaLinux 2026.1/2026.2 остаётся самостоятельным приоритетным кандидатом на новый BSP EBAZ4205 наряду с Buildroot и EDF. Проверить соответствие версий Vivado/Vitis/XSA/SDT, требования к хосту, 256 MiB DDR, драйверы, MII/PHY clock и DT, сначала RAM или отдельная SD без записи NAND. Готовый BSP и успешная сборка/загрузка для нашей платы пока не подтверждены. Старую NAND Linux 2016.4 не обновлять на месте до испытаний нового образа.
 
-**Следующий этап v0.8.0: Device Tree Inspector** — полный DT, свойства, phandle, clocks/resets/interrupts/GPIO, связи с драйверами; безопасная выгрузка по SSH. Собственный DTB, ядро, драйвер и независимый cold boot ещё открыты.
+**Исторически следующий этап v0.8.0 (реализован в v0.8.1): Device Tree Inspector** — полный DT, свойства, phandle, clocks/resets/interrupts/GPIO, связи с драйверами; безопасная выгрузка по SSH. Собственный DTB, ядро, драйвер и независимый cold boot ещё открыты.
 
 ## Предыдущая контрольная точка 28.12.2026 — KonSol v0.6.0 (BOARD PASS)
 

@@ -1,3 +1,7 @@
+KonSol v0.8.1 — 165/165 automated tests PASS (3 additional sysfs name acceptance/rejection tests). v0.8.0 hardware capture stopped with Invalid driver record; suspect printable punctuation/space in kernel driver basename. v0.8.1 hardware retest PASS (3/3 identical SSH DIRECT snapshots, 60 nodes / 418 properties / 35 driver links / 34147 bytes / 3 s each; see public protocol). Local offline suite independently repeated: Ran 165 tests, OK.
+
+KonSol v0.8.0 — 162/162 automated tests PASS (140 inherited + 22 DT tests, Linux host). Real POSIX shell fixture (binary/empty property values and symlink driver links); mock Session SSH without COM; SHA256 and strict frame checks; address translation and comparison. Windows GUI and physical EBAZ4205 NOT tested. No board writes.
+
 KonSol v0.7.3 — 140/140 automated tests PASS (Linux host; 8 SSH tests added to v0.7.2). Hardware OWNER: 4/4 SSH DIRECT snapshots, identical, ~2 s per capture. RAM staging untested on board. Public SSH test fixture IPv4 replaced with documentation-only address. See evidence/public/KonSol-AXI-SSH-2026-12-28/README.md.
 
 KonSol v0.6.0 — automated local tests (Linux host)

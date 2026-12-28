@@ -11,7 +11,7 @@ class AxiWindow:
     replace_text=staticmethod(ClockWindow.replace_text)
     def __init__(self,app):
         self.app=app;self.win=tk.Toplevel(app.root)
-        self.win.title("KonSol v0.7.3 | AXI / Address Map Inspector")
+        self.win.title("KonSol v0.8.1 | AXI / Address Map Inspector")
         self.win.geometry("1150x780");self.win.minsize(850,600)
         self.win.protocol("WM_DELETE_WINDOW",self.close)
         self.snap=None;self.baseline=None;self.auto=tk.BooleanVar(value=True)

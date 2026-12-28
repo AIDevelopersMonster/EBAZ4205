@@ -17,7 +17,7 @@ def ssh_args(host,user,key,interactive=False):
             "-o","KbdInteractiveAuthentication=no","-o","ConnectTimeout=8",
             "-o","BatchMode=no" if interactive else "BatchMode=yes","-i",str(key),f"{user}@{host}"]
 
-def run(host,user,key,script,timeout=45):
+def run(host,user,key,script,timeout=45,max_output=220000):
     args=ssh_args(host,user,key)+["sh -s"]
     try:r=subprocess.run(args,input=script.encode("ascii"),capture_output=True,timeout=timeout,check=False)
     except subprocess.TimeoutExpired as e:raise LoaderError("SSH: timeout; частичный снимок не принят") from e
@@ -25,7 +25,7 @@ def run(host,user,key,script,timeout=45):
     if r.returncode:
         detail=r.stderr.decode("utf-8","replace").replace(str(Path(key).expanduser()),"<local key>").strip()
         raise LoaderError(f"SSH exit {r.returncode}: "+detail[:1500])
-    if len(r.stdout)>220000:raise LoaderError("SSH: excessive output")
+    if len(r.stdout)>max_output:raise LoaderError("SSH: excessive output")
     return r.stdout
 
 def probe(host,user,key):

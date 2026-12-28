@@ -1,4 +1,8 @@
-# KonSol EBAZ Loader v0.7.3 — hardware verified (SSH DIRECT)
+# KonSol EBAZ Loader v0.8.1 — hardware verified (SSH DIRECT)
+
+[Device Tree Inspector guide (RU)](DEVICE_TREE_INSPECTOR_RU.md). Full live Linux DT via SSH; lossless property bytes, tree, provider references, exact sysfs of_node links, ETH125 reference and snapshot diffs; 165/165 offline tests. Hardware acceptance 28 Dec 2026: 3/3 identical live snapshots; 60 nodes, 418 properties, 35 driver links, 34,147 bytes, ~3 s per capture. [Evidence](../../evidence/public/KonSol-Device-Tree-2026-12-28/README.md) · [Video](https://youtu.be/YhMhOYbObPU).
+
+## KonSol EBAZ Loader v0.7.3 — hardware verified (SSH DIRECT)
 
 [AXI Inspector (RU)](AXI_INSPECTOR_RU.md) · [SSH Transport (RU)](SSH_TRANSPORT_RU.md) · [Evidence](../../evidence/public/KonSol-AXI-SSH-2026-12-28/README.md) · [Video](https://youtu.be/PzJh7ge50NY). Four identical SSH snapshots at ~2 s per capture (20 iomem / 37 DT reg / 36 platform devices), 140/140 offline tests. UART remains the U-Boot/control path, TFTP the DDR upload path, and SSH the Linux metadata path. RAM staging is not hardware-verified.
 

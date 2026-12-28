@@ -1,0 +1,4 @@
+Linux zedboard-zynq7 4.6.0-xilinx #5 SMP PREEMPT Mon May 8 14:36:49 CST 2017 armv7l GNU/Linux
+[SSH] DT: 60 nodes; 418 properties; 35 driver links; 34147 bytes
+[SSH] DT: 60 nodes; 418 properties; 35 driver links; 34147 bytes
+[SSH] DT: 60 nodes; 418 properties; 35 driver links; 34147 bytes

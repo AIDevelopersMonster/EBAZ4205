@@ -171,3 +171,17 @@
 | Offline tests | **PASS** | 140/140 |
 
 [Протокол](../evidence/public/KonSol-AXI-SSH-2026-12-28/README.md) · [SSH](../tools/konsol-ebaz-loader/SSH_TRANSPORT_RU.md) · [Видео](https://youtu.be/PzJh7ge50NY). Собственный DTB, проверка драйвера AXI GPIO, холодная загрузка остаются открыты.
+
+## KonSol v0.8.1 — Device Tree Inspector (28.12.2026, МСК)
+
+| Проверка | Статус | Доказательство / ограничение |
+|---|---|---|
+| v0.8.0 Linux DT | FAIL | Invalid driver record; исправлена допустимая пунктуация/пробелы в sysfs-именах |
+| SSH DIRECT, полное живое DT | **PASS** | 3/3, 60 узлов, 418 свойств, 35 связей sysfs (20 bound / 15 UNBOUND), 34 147 B |
+| Повторяемость | **PASS** | 0 изменений дважды; по 3 с на съём по журналу с точностью 1 с |
+| Canonical SHA256 и архив | **PASS** | Оригиналы сверены до обезличивания; публичные хеши пересчитаны, независимый verify.py |
+| Сверка ETH125 | **PASS (metadata only)** | BRAM 0x40000000 объявлен, UNBOUND; UARTLite 0x42C00000 объявлен, uartlite; AXI GPIO 0x41200000 не найден среди переведённых диапазонов |
+| Offline tests | **PASS** | 165/165 |
+| Собственный DTB, драйвер AXI GPIO, новый Linux, независимый cold boot | OPEN | Этот эксперимент читает только метаданные существующей Linux, не тестирует физический ответ IP |
+
+[Протокол](../evidence/public/KonSol-Device-Tree-2026-12-28/README.md) · [Лаборатория](../tools/konsol-ebaz-loader/DEVICE_TREE_INSPECTOR_RU.md) · [Видео](https://youtu.be/YhMhOYbObPU).

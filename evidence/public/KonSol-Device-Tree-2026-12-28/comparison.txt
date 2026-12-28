@@ -1,0 +1,11 @@
+Public snapshots (MAC anonymized identically).
+
+База: Live Linux root | 2026-12-28T12:11:48+00:00
+Текущий: Live Linux root | 2026-12-28T12:28:03+00:00
+DT changes: 0 (nodes/properties/driver links)
+Узлы, свойства и связи драйверов совпадают.
+
+База: Live Linux root | 2026-12-28T12:28:03+00:00
+Текущий: Live Linux root | 2026-12-28T12:29:26+00:00
+DT changes: 0 (nodes/properties/driver links)
+Узлы, свойства и связи драйверов совпадают.

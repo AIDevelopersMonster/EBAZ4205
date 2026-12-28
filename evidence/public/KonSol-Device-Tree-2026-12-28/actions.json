@@ -1,0 +1,66 @@
+[
+  {
+    "time": "2026-12-28T12:11:37+00:00",
+    "kind": "action",
+    "action": "ssh_probe"
+  },
+  {
+    "time": "2026-12-28T12:11:37+00:00",
+    "kind": "result",
+    "action": "ssh_probe",
+    "message": "SSH: подключение подтверждено"
+  },
+  {
+    "time": "2026-12-28T12:11:37+00:00",
+    "kind": "done",
+    "action": "ssh_probe"
+  },
+  {
+    "time": "2026-12-28T12:11:45+00:00",
+    "kind": "action",
+    "action": "dt_ssh_capture"
+  },
+  {
+    "time": "2026-12-28T12:11:48+00:00",
+    "kind": "result",
+    "action": "dt_ssh_capture",
+    "message": "Device Tree / SSH: снимок получен"
+  },
+  {
+    "time": "2026-12-28T12:11:48+00:00",
+    "kind": "done",
+    "action": "dt_ssh_capture"
+  },
+  {
+    "time": "2026-12-28T12:28:00+00:00",
+    "kind": "action",
+    "action": "dt_ssh_capture"
+  },
+  {
+    "time": "2026-12-28T12:28:03+00:00",
+    "kind": "result",
+    "action": "dt_ssh_capture",
+    "message": "Device Tree / SSH: снимок получен"
+  },
+  {
+    "time": "2026-12-28T12:28:03+00:00",
+    "kind": "done",
+    "action": "dt_ssh_capture"
+  },
+  {
+    "time": "2026-12-28T12:29:23+00:00",
+    "kind": "action",
+    "action": "dt_ssh_capture"
+  },
+  {
+    "time": "2026-12-28T12:29:26+00:00",
+    "kind": "result",
+    "action": "dt_ssh_capture",
+    "message": "Device Tree / SSH: снимок получен"
+  },
+  {
+    "time": "2026-12-28T12:29:26+00:00",
+    "kind": "done",
+    "action": "dt_ssh_capture"
+  }
+]

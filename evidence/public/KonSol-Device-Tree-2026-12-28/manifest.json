@@ -1,0 +1,68 @@
+{
+  "schema": "konsol-public-dt-evidence-v1",
+  "version": "0.8.1",
+  "experiment_id": "clock-20261228T120929Z-98ebf8d5",
+  "source_archive_sha256": "dc3ddc34b53a45139bd9fb701b409477d76cc4a82ef74d4648fc3b8243a33542",
+  "redaction": {
+    "node": "/amba/ethernet@e000b000",
+    "property": "local-mac-address",
+    "replacement_hex": "020000000000",
+    "note": "Original source snapshot hashes and wire fingerprints are provenance only; original wire bytes not retained. Public file and canonical hashes recomputed after MAC anonymization."
+  },
+  "snapshots": [
+    {
+      "path": "snapshots/dt-01-linux-root.json",
+      "sha256": "b0c573a8317047486802e8d8ad0c9e74a49c91f47e334d9851eb88106f636592",
+      "source_sha256": "589f6ce3ad9f1466711751892b9ea4badcfe78f3f8a5a07d32fbcd34d902f53e",
+      "source_content_sha256": "a30683536a9835d972a4c36618369ac3cea3861558bc93d249c18a97edc0d5e6",
+      "public_content_sha256": "e95e373c534a2ba310570d45e70dd9f18ff58a4e319e390df35e1a4b34a6bc42",
+      "report": "reports/dt-01-linux-root.txt",
+      "report_sha256": "0e4ac04ef222c87c06de177529316c10ea23d7b49f0c10e5ee51b2e65283a863",
+      "captured_at": "2026-12-28T12:11:48+00:00",
+      "source_wire_bytes": 34147,
+      "source_wire_sha256": "50674eef5298559ee39e68e5d45bda10df3a53bb75bb738048b17a830e7a60dc"
+    },
+    {
+      "path": "snapshots/dt-02-linux-root.json",
+      "sha256": "1b740447a7922bfc0d354d41d69518bcbf66746b0b5de21b76f9c1a9d6af7b5a",
+      "source_sha256": "a7cce2d55d2dd4a65d3c7a1a5076f165226577cf211557a79028af86a06d0a3c",
+      "source_content_sha256": "a30683536a9835d972a4c36618369ac3cea3861558bc93d249c18a97edc0d5e6",
+      "public_content_sha256": "e95e373c534a2ba310570d45e70dd9f18ff58a4e319e390df35e1a4b34a6bc42",
+      "report": "reports/dt-02-linux-root.txt",
+      "report_sha256": "e35f946183b96014ba51de0bbc3f9b201908cc125fd2c47da0568e5cdc5146a8",
+      "captured_at": "2026-12-28T12:28:03+00:00",
+      "source_wire_bytes": 34147,
+      "source_wire_sha256": "ec87ecd74b280071c68e516140c881175053c0cb211b07992b7d8535e884dd66"
+    },
+    {
+      "path": "snapshots/dt-03-linux-root.json",
+      "sha256": "dbd628dd907fc4160e0d5e14853bd18a0c702e361050f79521b6152e42feb971",
+      "source_sha256": "4097b985a0eaae29f138e2fa057a9757527123e2688f6cdb17697adcd6e1945c",
+      "source_content_sha256": "a30683536a9835d972a4c36618369ac3cea3861558bc93d249c18a97edc0d5e6",
+      "public_content_sha256": "e95e373c534a2ba310570d45e70dd9f18ff58a4e319e390df35e1a4b34a6bc42",
+      "report": "reports/dt-03-linux-root.txt",
+      "report_sha256": "d332b53940aca924dbf493933dd68e6f7f97323dd0bac32e6c2bb1de77e05155",
+      "captured_at": "2026-12-28T12:29:26+00:00",
+      "source_wire_bytes": 34147,
+      "source_wire_sha256": "18be53847e5d4b489c994289d09e187a990529d54d4c6d10662535d4be6be7db"
+    }
+  ],
+  "actions_sha256": "e2f940ba26056c05c587cf78e855fdd12f6138f8ffcfc980d565e0851bb566d4",
+  "capture_duration_seconds": [
+    3.0,
+    3.0,
+    3.0
+  ],
+  "video": "https://youtu.be/YhMhOYbObPU",
+  "counts": {
+    "nodes": 60,
+    "properties": 418,
+    "driver_links": 35,
+    "bound": 20,
+    "unbound": 15,
+    "phandle_providers": 4,
+    "phandle_index_warnings": 0
+  },
+  "comparison_sha256": "1abaf8d64c39c0c1d2bded00f25eee0c51f5f307aee3b5ce27d327bf9b3f37a7",
+  "ssh_extract_sha256": "52084597b23743ac230221e0f998c241e9d24b4a3c4f2e6fb8f5891cd02bbb89"
+}

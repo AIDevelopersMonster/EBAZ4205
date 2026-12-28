@@ -491,6 +491,13 @@ class Session:
                     self._output("[SSH] AXI: "+snap["capture_note"])
                     self.emit("axi_snapshot",snap)
                     self.emit("result","AXI / SSH: снимок получен")
+                elif action == "dt_ssh_capture":
+                    from ebaz_dt import capture
+                    self.emit("phase","dt_ssh_capture")
+                    snap=capture(*args)
+                    self._output(f"[SSH] DT: {len(snap['nodes'])} nodes; {sum(map(len,snap['nodes'].values()))} properties; {len(snap['drivers'])} driver links; {snap['wire_bytes']} bytes\n")
+                    self.emit("dt_snapshot",snap)
+                    self.emit("result","Device Tree / SSH: снимок получен")
                 elif self.port is None:
                     raise LoaderError("COM not connected")
                 elif action == "mio_capture":
