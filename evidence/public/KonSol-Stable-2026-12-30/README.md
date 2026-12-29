@@ -1,5 +1,7 @@
 # KonSol EBAZ Loader v1.0.0 Stable • EBAZ4205 / XC7Z010
 
+[Видео о выпуске KonSol v1.0.0 Stable](https://youtu.be/mZJh5eqh2w0)
+
 30 декабря 2026 года по Москве. [Пакет](../../../tools/konsol-ebaz-loader/KonSol_EBAZ_Loader_v1.0.0_Stable.zip) · [Инструкция](../../../tools/konsol-ebaz-loader/START_RU.md)
 
 SHA256 ZIP `ef25b16590758d9eb0008c1c6a938b47b64b3352a5c8ea8794704d82eeccac60`

@@ -1,5 +1,7 @@
 # KonSol v1.0.0 • [Capture All — запуск и проверка](START_RU.md)
 
+[Видео о выпуске KonSol v1.0.0 Stable](https://youtu.be/mZJh5eqh2w0)
+
 [v1.0.0 Stable — изменения и результаты проверки](RELEASE_RU.md)
 
 [ZIP с bitstream](KonSol_EBAZ_Loader_v1.0.0_Stable.zip) · [SHA256](KonSol_EBAZ_Loader_v1.0.0_Stable.zip.sha256) · [Приёмка на плате](../../evidence/public/KonSol-Stable-2026-12-30/README.md)

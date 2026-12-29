@@ -2,7 +2,7 @@
 
 [Главная / Home](README.md) · [Документация / Documentation](docs/README.md) · [Roadmap](ROADMAP.md) · [Матрица верификации / Verification matrix](docs/VERIFICATION_MATRIX_RU.md)
 
-**Обновлено 28.12.2026 / Updated 2026-12-28:** 21 учтённых видеоматериалов EBAZ4205. Новые ссылки добавлены по материалам проекта и сообщению автора; длительность новых видео не сверена. / 21 indexed videos; recently added links use project/author references, duration unverified.
+**Обновлено 30.12.2026 / Updated 2026-12-30:** 22 видеоматериала EBAZ4205. Новые ссылки добавлены по материалам проекта и сообщению автора; длительность новых видео не сверена. / 22 indexed videos; recently added links use project/author references, duration unverified.
 
 - **Общий плейлист / General playlist:** [FPGA — KONTAKT'S](https://www.youtube.com/playlist?list=PLVoFIRfTAAI7-d_Yk6bNVnj4atUdMxvT5).
 - **Канал / Channel:** [KONTAKT'S](https://www.youtube.com/@KONTAKTS).
@@ -36,10 +36,11 @@ The FPGA playlist covers other platforms as well; this index isolates EBAZ4205. 
 | 19 | 2026-12-28 (добавлено) | [EBAZ4205 — от UART к SSH! KonSol v0.7.3: AXI, адресное пространство и драйверы Linux](https://youtu.be/PzJh7ge50NY) / AXI / Address Map Inspector and SSH | — | [Протокол](evidence/public/KonSol-AXI-SSH-2026-12-28/README.md) · [SSH](tools/konsol-ebaz-loader/SSH_TRANSPORT_RU.md) |
 | 20 | 2026-12-28 (добавлено) | [EBAZ4205 — раскрываем Device Tree Linux! 60 узлов за 3 секунды, KonSol v0.8.1](https://youtu.be/YhMhOYbObPU) / Device Tree Inspector, 60 nodes in 3 seconds | — | [Протокол](evidence/public/KonSol-Device-Tree-2026-12-28/README.md) · [Лаборатория](tools/konsol-ebaz-loader/DEVICE_TREE_INSPECTOR_RU.md) |
 | 21 | 2026-12-28 (добавлено) | [EBAZ4205 — раскрываем драйверы Linux! 124 драйвера за 3 секунды, KonSol v0.9.0](https://youtu.be/R1qNux2Pfi8) / Driver Inspector, 124 registered drivers in 3 seconds | — | [Протокол](evidence/public/KonSol-Driver-2026-12-28/README.md) · [Лаборатория](tools/konsol-ebaz-loader/DRIVER_INSPECTOR_RU.md) |
+| 22 | 2026-12-30 (добавлено) | [EBAZ4205 — мы это сделали! KonSol EBAZ Loader v1.0.0 Stable](https://youtu.be/mZJh5eqh2w0) / Stable release and Capture All | — | [ZIP](tools/konsol-ebaz-loader/KonSol_EBAZ_Loader_v1.0.0_Stable.zip) · [Запуск](tools/konsol-ebaz-loader/START_RU.md) · [Протокол](evidence/public/KonSol-Stable-2026-12-30/README.md) |
 
 ## Дополнительный теоретический материал / Related theory
 
-- [JTAG — IEEE 1149.1: TAP, Boundary Scan, FPGA, MCU и SoC](https://youtu.be/Ntm_oZ-TvkU) — 04.12.2026; общий материал, не входит в число 21 учтённых видео EBAZ4205. / General background, not counted among the 21 indexed EBAZ4205 videos.
+- [JTAG — IEEE 1149.1: TAP, Boundary Scan, FPGA, MCU и SoC](https://youtu.be/Ntm_oZ-TvkU) — 04.12.2026; общий материал, не входит в число 22 учтённых видео EBAZ4205. / General background, not counted among the 22 indexed EBAZ4205 videos.
 
 ## Ведение индекса / Maintenance
 
