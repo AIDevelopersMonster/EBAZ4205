@@ -11,7 +11,7 @@ class DriverWindow:
     replace_text=staticmethod(ClockWindow.replace_text)
     def __init__(self,app):
         self.app=app;self.win=tk.Toplevel(app.root)
-        self.win.title("KonSol v0.9.0 | Driver Inspector")
+        self.win.title("KonSol v1.0.0 | Driver Inspector")
         self.win.geometry("1250x790");self.win.minsize(900,600)
         self.win.protocol("WM_DELETE_WINDOW",self.close)
         self.snap=None;self.baseline=None;self.auto=tk.BooleanVar(value=True)

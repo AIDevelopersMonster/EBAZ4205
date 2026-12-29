@@ -22,6 +22,8 @@
 
 **[Видеолетопись EBAZ4205 / Video index (RU/EN)](VIDEO_INDEX.md)** — индекс опубликованных видео, обновлённый 28.12.2026, прямые ссылки YouTube и соответствующие технические материалы. [Общий плейлист FPGA](https://www.youtube.com/playlist?list=PLVoFIRfTAAI7-d_Yk6bNVnj4atUdMxvT5).
 
+**30.12.2026 — KonSol EBAZ Loader v1.0.0 Stable** · Capture All объединяет шесть инспекторов UART и SSH. [Скачать ZIP с ETH125](tools/konsol-ebaz-loader/KonSol_EBAZ_Loader_v1.0.0_Stable.zip) · [Запуск](tools/konsol-ebaz-loader/START_RU.md) · [Протокол приёмки](evidence/public/KonSol-Stable-2026-12-30/README.md)
+
 **28.12.2026 — KonSol v0.9.0:** Driver Inspector, BOARD PASS SSH DIRECT. 3/3 снимка за 2–3 с, 124 зарегистрированных драйвера, 41 устройство (25 bound / 16 UNBOUND), 96 class devices, 35/35 связей DT, 0 структурных изменений; 188/188 тестов. [Исходники](tools/konsol-ebaz-loader/README_RU.md) · [Лаборатория](tools/konsol-ebaz-loader/DRIVER_INSPECTOR_RU.md) · [Протокол](evidence/public/KonSol-Driver-2026-12-28/README.md) · [Видео](https://youtu.be/R1qNux2Pfi8).
 
 **28.12.2026 — KonSol v0.8.1:** Device Tree Inspector, аппаратный PASS SSH DIRECT: 3/3 одинаковых снимка (60 узлов, 418 свойств, 35 связей sysfs, 34 147 B, ~3 с), 165/165 offline tests. [Исходники](tools/konsol-ebaz-loader/README_RU.md) · [Лаборатория](tools/konsol-ebaz-loader/DEVICE_TREE_INSPECTOR_RU.md) · [Протокол](evidence/public/KonSol-Device-Tree-2026-12-28/README.md) · [Видео](https://youtu.be/YhMhOYbObPU).

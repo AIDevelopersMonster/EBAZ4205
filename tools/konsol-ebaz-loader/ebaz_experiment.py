@@ -11,7 +11,7 @@ import tempfile
 
 from ebaz_clock import raw_values, register_details, clocks, reference_hz, report
 
-VERSION = "0.9.0"
+VERSION = "1.0.0"
 
 
 def utc_now():
@@ -116,13 +116,14 @@ class Experiment:
         self.logs=self.path/"logs"
         for directory in (self.snapshots,self.reports,self.logs):
             directory.mkdir()
-        self.log_path=self.logs/"uart.txt"
+        self.log_path=self.logs/"console.txt"
         self.log_path.touch(exist_ok=False)
         self.events_path=self.logs/"actions.jsonl"
         self.events_path.touch(exist_ok=False)
         self.started=utc_now()
         self.stage="initial"
         self.entries=[]
+        self.contract_entries=[]
         self.mio_entries=[]
         self.mio_last=None
         self.mio_previous=None
@@ -384,6 +385,21 @@ class Experiment:
             previous=snap
         atomic_text(self.reports/"driver-experiment-report.txt","\n".join(sections)+"\n")
 
+    def save_contract(self,result):
+        from ebaz_contract import verify,report
+        verify(result)
+        p=unique_text(self.reports,"hardware-contract",".json",json_text(result))
+        q=unique_text(self.reports,"hardware-contract",".txt",report(result))
+        entry={"snapshot":p.relative_to(self.path).as_posix(),
+               "report":q.relative_to(self.path).as_posix(),
+               "sha256":sha256(p.read_bytes()).hexdigest(),
+               "report_sha256":sha256(q.read_bytes()).hexdigest(),
+               "content_sha256":result["content_sha256"]}
+        self.contract_entries.append(entry)
+        self.event("contract_saved",**entry)
+        self._summaries()
+        return p,q
+
     def refresh_report(self):
         self._summaries()
 
@@ -393,7 +409,7 @@ class Experiment:
                   "Эксперимент: "+self.id,"Начало UTC: "+self.started,
                   "Снимки последовательно прочитаны, не атомарно. Частоты расчётные.",
                   "Имена этапов отражают последнюю успешную штатную операцию в GUI, не гарантируют состав PL.",
-                  "Только чтение SLCR. Функциональные испытания отдельно, UART: logs/uart.txt.",
+                  "Только чтение SLCR. Функциональные испытания отдельно, UART + SSH: logs/console.txt.",
                   "Лог операций: logs/actions.jsonl. Он может содержать локальные сетевые сведения.",
                   "Снимков: "+str(len(self.entries)),""]
         previous=None
@@ -429,10 +445,11 @@ class Experiment:
         atomic_text(self.path/"manifest.json",json_text({
             "schema":"konsol-experiment-v1","version":VERSION,"experiment_id":self.id,
             "started_at":self.started,"captures":self.entries,
+            "contracts":self.contract_entries,
             "driver_captures":self.driver_entries,"driver_report":"reports/driver-experiment-report.txt",
             "dt_captures":self.dt_entries,"dt_report":"reports/dt-experiment-report.txt",
             "axi_captures":self.axi_entries,"axi_report":"reports/axi-experiment-report.txt",
             "mio_captures":self.mio_entries,"mio_report":"reports/mio-experiment-report.txt",
             "reset_captures":self.reset_entries,"reset_report":"reports/reset-experiment-report.txt",
-            "uart_log":"logs/uart.txt","operation_log":"logs/actions.jsonl",
+            "console_log":"logs/console.txt","uart_log":"logs/console.txt","operation_log":"logs/actions.jsonl",
             "report":"reports/experiment-report.txt"}))

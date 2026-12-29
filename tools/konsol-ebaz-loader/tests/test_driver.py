@@ -99,7 +99,7 @@ class DriverTests(unittest.TestCase):
             e=Experiment(temp);a=snap();p,_=e.capture_driver(a);b=snap();q,prev=e.capture_driver(b)
             self.assertNotEqual(p,q);self.assertEqual(a,prev);self.assertEqual(dr.read_snapshot(q),b)
             m=json.loads((e.path/"manifest.json").read_text())
-            self.assertEqual(m["version"],"0.9.0")
+            self.assertEqual(m["version"],"1.0.0")
             for row in m["driver_captures"]:
                 self.assertEqual(hashlib.sha256((e.path/row["snapshot"]).read_bytes()).hexdigest(),row["sha256"])
             self.assertIn("Структурные изменения: 0",(e.path/m["driver_report"]).read_text())

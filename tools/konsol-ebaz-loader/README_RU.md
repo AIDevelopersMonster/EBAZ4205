@@ -1,4 +1,17 @@
-# KonSol EBAZ Loader v0.9.0 — Driver Inspector (аппаратный PASS, SSH DIRECT)
+# KonSol v1.0.0 • [Capture All — запуск и проверка](START_RU.md)
+
+[v1.0.0 Stable — изменения и результаты проверки](RELEASE_RU.md)
+
+[ZIP с bitstream](KonSol_EBAZ_Loader_v1.0.0_Stable.zip) · [SHA256](KonSol_EBAZ_Loader_v1.0.0_Stable.zip.sha256) · [Приёмка на плате](../../evidence/public/KonSol-Stable-2026-12-30/README.md)
+
+При запуске из исходников файл .bit можно взять из папки bit внутри ZIP. Для Capture All загрузка .bit не требуется.
+
+## Previous version
+# KonSol EBAZ Loader v0.10.0 — Hardware Contract Inspector (кандидат)
+
+[Аппаратный контракт — пошаговая проверка](HARDWARE_CONTRACT_INSPECTOR_RU.md). Сверка шести инспекторов, проектных диапазонов ETH125, ограниченный импорт HWH/XSA/JSON, сравнение и проверяемый JSON/TXT. 214/214 автоматических тестов; Windows GUI и свежий аппаратный цикл ещё не проверены.
+
+## KonSol EBAZ Loader v0.9.0 — Driver Inspector (аппаратный PASS, SSH DIRECT)
 
 [Driver Inspector — пошаговая проверка](DRIVER_INSPECTOR_RU.md). SSH DIRECT: зарегистрированные драйверы и привязанные устройства, sysfs, модули, MMIO/IRQ, dmesg, структурное сравнение и автоархивирование. 188/188 автоматических тестов на Linux host; аппаратный PASS 28.12.2026: 3/3 снимка, 41 устройство, 124 зарегистрированных драйвера, 96 class devices, 35/35 связей DT, 2–3 с, 0 структурных изменений. [Протокол](../../evidence/public/KonSol-Driver-2026-12-28/README.md) · [Видео](https://youtu.be/R1qNux2Pfi8).
 

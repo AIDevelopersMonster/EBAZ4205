@@ -1,5 +1,7 @@
-"""Tk desktop front end for KonSol EBAZ Loader v0.9.0."""
+"""Tk desktop front end for KonSol EBAZ Loader v1.0.0."""
 from pathlib import Path
+from ebaz_cycle import Cycle, readiness
+import ebaz_contract as contract
 from queue import Empty
 import binascii
 import tkinter as tk
@@ -70,12 +72,14 @@ class App:
         self.connected=False
         self.mode="unknown"
         self.mode_label=tk.StringVar(value="Режим: неизвестен")
+        self.cycle=None
         self.busy=None
         self.phase=None
         self.clock_window=None
         self.mio_window=None
         self.axi_window=None
         self.driver_window=None
+        self.contract_window=None
         self.dt_window=None
         self.reset_window=None
         self.path=None
@@ -92,7 +96,7 @@ class App:
         self.progress=tk.DoubleVar(value=0)
         self.progress_text=tk.StringVar(value="Ожидание")
         self.cmd=tk.StringVar()
-        root.title("KonSol EBAZ Loader v0.9.0")
+        root.title("KonSol EBAZ Loader v1.0.0")
         root.geometry("1200x820")
         root.minsize(950,690)
         root.configure(bg=BG)
@@ -125,7 +129,7 @@ class App:
         header=tk.Frame(r,bg=DARK,padx=22,pady=14)
         header.pack(fill="x")
         tk.Label(header,text="KonSol EBAZ Loader",font=("Segoe UI",22,"bold"),bg=DARK,fg="white").pack(side="left")
-        tk.Label(header,text="v0.9.0  /  XC7Z010  /  TFTP + UART + SSH",font=("Segoe UI",11),bg=DARK,fg="#adc9df",padx=16).pack(side="left")
+        tk.Label(header,text="v1.0.0  /  XC7Z010  /  TFTP + UART + SSH",font=("Segoe UI",11),bg=DARK,fg="#adc9df",padx=16).pack(side="left")
         tk.Label(header,textvariable=self.state,font=("Segoe UI",10,"bold"),bg=DARK,fg="#8de0d0",wraplength=520,justify="right").pack(side="right")
         bar=ttk.Frame(r,padding=(18,10))
         bar.pack(fill="x")
@@ -275,10 +279,22 @@ class App:
         inspectors.pack(fill="x",pady=(0,6))
         for name,fn in (("Clock",self.open_clock),("Reset",self.open_reset),("MIO / EMIO",self.open_mio),("AXI Map",self.open_axi),("Device Tree",self.open_dt),("Driver",self.open_driver)):
             ttk.Button(inspectors,text=name,command=fn).pack(side="left",padx=(0,4))
+        ttk.Button(tools,text="Contract",command=self.open_contract).pack(side="left",padx=(8,0))
         monitor=ttk.Frame(right,style="Panel.TFrame");monitor.pack(fill="x",pady=(0,2))
         ttk.Button(monitor,text="Сохранить журнал",command=self.save).pack(side="right")
         ttk.Label(monitor,textvariable=self.experiment_label,style="PanelMuted.TLabel",wraplength=750).pack(side="left",fill="x",expand=True)
         ttk.Label(right,textvariable=self.mode_label,style="PanelMuted.TLabel").pack(anchor="w",pady=(0,5))
+        bar=ttk.Frame(right)
+        bar.pack(fill="x",pady=(0,5))
+        self.run_all=ttk.Button(bar,text="Capture All",command=self.capture_all,style="Primary.TButton")
+        self.run_all.pack(side="left")
+        self.stop_all=ttk.Button(bar,text="Стоп после шага",command=self.stop_cycle)
+        self.stop_all.pack(side="left",padx=4)
+        ttk.Button(bar,text="История",command=self.history_contract).pack(side="left")
+        self.ready_label=ttk.Label(bar,wraplength=420)
+        self.ready_label.pack(side="left",padx=6)
+        for var in (self.ssh_ip,self.ssh_key,self.ssh_user):
+            var.trace_add("write",lambda *_:self.update_ready())
         self.term=ScrolledText(right,wrap="char",bg="#101d2c",fg="#e0eaf4",insertbackground="white",font=("Consolas",11),relief="flat",padx=12,pady=10,state="disabled")
         self.term.pack(fill="both",expand=True)
         self.term.bind("<Configure>",self.on_term_resize)
@@ -650,10 +666,81 @@ class App:
         else:self.driver_window.win.lift()
         self.driver_window.sync()
 
+    def update_ready(self):
+        ssh=all(v.get().strip() for v in (self.ssh_ip,self.ssh_key,self.ssh_user))
+        status=readiness(self.connected,self.mode)+" • SSH "+("заполнен" if ssh else "не заполнен")
+        if self.cycle:
+            status=f"{self.cycle.step+1}/6 • {self.cycle.keys[self.cycle.step]}" if self.cycle.step<6 else "Сохранение"
+            if self.cycle.cancelled:status="Остановка после текущей операции"
+        self.ready_label.configure(text=status)
+
+    def history_contract(self):
+        self.open_contract()
+        self.contract_window.open_base()
+
+    def capture_all(self):
+        if self.busy or self.cycle:return
+        try:
+            if not self.connected or self.mode!="linux-root":raise ValueError(readiness(self.connected,self.mode))
+            if self.storage_failed:raise ValueError("Проверьте папку эксперимента и перезапустите KonSol")
+            profile=self.ssh_profile()
+            w=self.contract_window
+            design=w.design if w and w.win.winfo_exists() else contract.reference()
+            cw=self.clock_window
+            hz=contract.clock.reference_hz(cw.hz.get()) if cw and cw.win.winfo_exists() else contract.clock.DEFAULT_HZ
+            msg=f"Проект {design['name']} • PS_CLK {hz/1e6:.6f} МГц. UART и SSH подключены к одной плате? Linux root ожидает команду, строка пустая? Прочитать шесть снимков и сохранить контракт?"
+            if not messagebox.askyesno("Capture All",msg,parent=self.root):return
+            self.cycle=Cycle(self.experiment,profile,design,hz)
+            self.record_event("cycle_start",cycle=self.cycle.id)
+            self.action(*self.cycle.command())
+        except Exception as exc:
+            self.cycle=None
+            messagebox.showerror("Capture All",str(exc),parent=self.root)
+
+    def stop_cycle(self):
+        if self.cycle:
+            self.cycle.cancelled=True
+            self.update_ready()
+
+    def advance_cycle(self,action):
+        seq=self.cycle
+        try:
+            if self.storage_failed:raise ValueError("Ошибка сохранения")
+            result=seq.finish_step(action)
+            if result is None:
+                self.action(*seq.command())
+                return
+            p,q=self.experiment.save_contract(result)
+            self.cycle=None
+            self.state.set("6/6 • "+p.name)
+            self.append("\nCapture All 6/6 • reports/"+p.name+"\n")
+            self.open_contract()
+            w=self.contract_window
+            w.inputs=dict(result["inputs"])
+            w.design=result["design"]
+            w.context=result["context"]
+            w.filter.set("ALL")
+            w.update()
+            w.tabs.select(1)
+        except Exception as exc:
+            self.cycle=None
+            self.record_event("cycle_stop",cycle=seq.id,completed=seq.step)
+            self.append("\n[Capture All STOP] "+str(exc)+"\n")
+            self.state.set("Capture All STOP • см. журнал")
+
+    def open_contract(self):
+        from ebaz_contract_gui import ContractWindow
+        if self.contract_window is None or not self.contract_window.win.winfo_exists():
+            self.contract_window=ContractWindow(self)
+        else:self.contract_window.win.lift()
+
     def sync(self):
         idle=self.busy is None
         def enable(w,ok):
             w.configure(state="normal" if ok else "disabled")
+        self.update_ready()
+        enable(self.run_all,idle and self.cycle is None)
+        enable(self.stop_all,self.cycle is not None)
         enable(self.connect_btn,idle and not self.connected and bool(self.port.get()))
         enable(self.disconnect_btn,idle and self.connected)
         enable(self.refresh_btn,idle and not self.connected)
@@ -748,6 +835,9 @@ class App:
             self.driver_window.win.destroy()
             self.driver_window=None
             self.open_driver()
+        if self.contract_window is not None and self.contract_window.win.winfo_exists():
+            self.contract_window.win.destroy()
+            self.contract_window=None
 
     def append(self,s):
         self.log.append(s)
@@ -833,6 +923,7 @@ class App:
                         try:self.experiment.capture(value)
                         except (OSError,ValueError) as exc:self.storage_error(exc)
                 elif kind=="error":
+                    if self.cycle:self.cycle.failed=True
                     self.record_event("error", action=self.busy, message=value)
                     if self.busy=="reset_capture" and self.reset_window is not None and self.reset_window.win.winfo_exists():
                         self.reset_window.status.set("STOP: "+value+"; предыдущий снимок сохранён")
@@ -864,6 +955,7 @@ class App:
                     self.record_event("done", action=value)
                     self.busy=None
                     self.phase=None
+                    if self.cycle:self.advance_cycle(value)
                 self.sync()
         except Empty:
             pass
@@ -872,7 +964,7 @@ class App:
     def save(self):
         # Explicit user-selected export. The automatic experiment log is not replaced.
         p=filedialog.asksaveasfilename(parent=self.root,initialdir=str(self.experiment.logs),
-            defaultextension=".txt",initialfile="uart-monitor.txt",filetypes=[("Текст","*.txt"),("Все файлы","*.*")])
+            defaultextension=".txt",initialfile="console-monitor.txt",filetypes=[("Текст","*.txt"),("Все файлы","*.*")])
         if not p:return
         try:
             if Path(p).resolve() == self.experiment.log_path.resolve():

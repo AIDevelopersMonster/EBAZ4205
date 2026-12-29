@@ -1,6 +1,12 @@
 # EBAZ4205 — дорожная карта и точка продолжения
 
-## Актуальная контрольная точка 28.12.2026 — KonSol v0.9.0 (BOARD PASS: Driver / SSH DIRECT)
+## 30.12.2026 — KonSol v1.0.0 Stable
+
+Завершены Hardware Contract Inspector и Capture All. [Скачать ZIP с ETH125](tools/konsol-ebaz-loader/KonSol_EBAZ_Loader_v1.0.0_Stable.zip) · [Запуск](tools/konsol-ebaz-loader/START_RU.md) · [Протокол приёмки](evidence/public/KonSol-Stable-2026-12-30/README.md)
+
+Для продолжения работ сохраните исходный контракт до изменения Device Tree. Проверьте соответствие узлов BRAM, UART Lite и AXI GPIO фактическому проекту PL. Автоматическая идентификация PL остаётся открытой задачей.
+
+## Архивная контрольная точка 28.12.2026 — KonSol v0.9.0 (BOARD PASS: Driver / SSH DIRECT)
 
 3/3 снимка, 41 устройство (25 bound / 16 UNBOUND), 124 registered drivers, 96 class devices, 35/35 совпадений с DT, 0 структурных изменений, 26 880 B по 2/3/3 с; 188/188 offline tests. Динамика IRQ Ethernet и таймера подтверждена. Дополнительные AXI и DT снимки из того же сеанса проверены. [Протокол](evidence/public/KonSol-Driver-2026-12-28/README.md) · [Лаборатория](tools/konsol-ebaz-loader/DRIVER_INSPECTOR_RU.md) · [Видео](https://youtu.be/R1qNux2Pfi8).
 

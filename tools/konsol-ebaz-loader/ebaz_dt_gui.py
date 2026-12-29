@@ -11,7 +11,7 @@ class DtWindow:
     replace_text=staticmethod(ClockWindow.replace_text)
     def __init__(self,app):
         self.app=app;self.win=tk.Toplevel(app.root)
-        self.win.title("KonSol v0.9.0 | Device Tree Inspector")
+        self.win.title("KonSol v1.0.0 | Device Tree Inspector")
         self.win.geometry("1240x780");self.win.minsize(900,600)
         self.win.protocol("WM_DELETE_WINDOW",self.close)
         self.snap=None;self.baseline=None;self.handles={};self.by_path={};self.path_by_id={};self.prop_by_id={}

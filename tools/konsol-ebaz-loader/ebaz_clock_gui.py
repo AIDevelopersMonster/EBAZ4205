@@ -14,7 +14,7 @@ class ClockWindow:
     def __init__(self, app):
         self.app=app
         self.win=tk.Toplevel(app.root)
-        self.win.title("KonSol v0.9.0 | Clock Inspector")
+        self.win.title("KonSol v1.0.0 | Clock Inspector")
         self.win.geometry("1160x760")
         self.win.minsize(820,580)
         self.win.protocol("WM_DELETE_WINDOW",self.close)
@@ -54,11 +54,13 @@ class ClockWindow:
         self.folder_btn.pack(side="left",padx=4)
         self.new_btn=ttk.Button(folderbar,text="Новый эксперимент",command=app.new_experiment)
         self.new_btn.pack(side="left",padx=4)
-        ttk.Button(folderbar,text="Копия UART",command=app.save).pack(side="left",padx=4)
+        ttk.Button(folderbar,text="Копия журнала",command=app.save).pack(side="left",padx=4)
         self.final_btn=ttk.Button(folderbar,text="Итоговый отчёт",command=self.final_report)
         self.final_btn.pack(side="left",padx=4)
         ttk.Label(header,textvariable=app.experiment_label,wraplength=1050).pack(anchor="w")
         ttk.Label(header,textvariable=self.meta,wraplength=1050).pack(anchor="w",pady=(4,0))
+        self.uart_hint=ttk.Label(header,wraplength=900)
+        self.uart_hint.pack(anchor="w")
         self.status_label=ttk.Label(header,textvariable=self.status,wraplength=1050,foreground="#17669a")
         self.status_label.pack(anchor="w",pady=(2,0))
         self.tabs=ttk.Notebook(self.win)
@@ -114,6 +116,8 @@ class ClockWindow:
 
     def sync(self):
         idle=self.app.busy is None
+        from ebaz_cycle import readiness
+        self.uart_hint.configure(text=readiness(self.app.connected,self.app.mode)+" • Clock работает без SSH")
         ready=idle and self.app.connected and self.app.mode in ("uboot","linux-root")
         self.read_btn.configure(state="normal" if ready else "disabled")
         for btn in (self.ref_btn,self.open_btn,self.baseline_btn,self.new_btn,self.final_btn):
