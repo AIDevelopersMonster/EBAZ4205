@@ -1,0 +1,9 @@
+/ {
+	aliases {
+		ethernet0 = "/amba/ethernet@e000b000";
+		serial0 = "/amba/serial@e0001000";
+		serial1 = "/amba/serial@e0000000";
+		serial2 = "/amba_pl/serial@42c00000";
+		spi0 = "/amba/spi@e0007000";
+	};
+};

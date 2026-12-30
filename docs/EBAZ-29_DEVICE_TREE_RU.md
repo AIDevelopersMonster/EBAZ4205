@@ -1,8 +1,10 @@
 # EBAZ-29. Собственный Device Tree для ETH125
 
+**30.12.2026 · [EBAZ-29 • Часть 2. Практика aliases](../labs/EBAZ-29/part-2/README.md)** · [ZIP](../labs/EBAZ-29/part-2/EBAZ-29-part2.zip) · [SHA256](../labs/EBAZ-29/part-2/EBAZ-29-part2.zip.sha256) · [Протокол](../labs/EBAZ-29/part-2/BOARD_RU.md) · [Автоматизация](../labs/EBAZ-29/part-2/REPRODUCE.md)
+
 30.12.2026 • [EBAZ-29 • Часть 1](../labs/EBAZ-29/part-1/README.md) · [ZIP для повторения](../labs/EBAZ-29/part-1/EBAZ-29-part1.zip) · [Результаты](../labs/EBAZ-29/part-1/BOARD_RU.md) · [SHA256](../labs/EBAZ-29/part-1/EBAZ-29-part1.zip.sha256)
 
-29.1–29.2.2 выполнены для дерева, переданного ядру. 60 узлов, 358 свойств, обратная сборка проверена. 29.2.3 — теория aliases. Продолжить с проверки псевдонимов в sysfs, затем memory. Дамп NAND mtd2 пока не сравнивали. [Для автоматизации](../labs/EBAZ-29/part-1/REPRODUCE.md)
+29.1–29.2.2 выполнены для дерева, переданного ядру. 60 узлов, 358 свойств, обратная сборка проверена. 29.2.3 — пять псевдонимов проверены на плате. Продолжить с 29.2.4, узел memory. Дамп NAND mtd2 пока не сравнивали. [Для автоматизации](../labs/EBAZ-29/part-1/REPRODUCE.md)
 
 [Дорожная карта](../ROADMAP.md) · [Атлас проектов](EBAZ-21_COMMUNITY_PROJECTS_REVIEW_RU.md) · [Контрольная точка KonSol](../evidence/public/KonSol-Stable-2026-12-30/README.md)
 

@@ -1,0 +1,22 @@
+{
+  "schema": "EBAZ-29.2.3/v1",
+  "source": "manual board observations, normalized from terminal output",
+  "board": "EBAZ4205",
+  "kernel": "4.6.0-xilinx",
+  "active_bitstream": null,
+  "columns": ["alias","path","class","of_node","driver"],
+  "observations": [
+    ["ethernet0","/amba/ethernet@e000b000","net/eth0","/amba/ethernet@e000b000","macb"],
+    ["serial0","/amba/serial@e0001000","tty/ttyPS0","/amba/serial@e0001000","xuartps"],
+    ["serial1","/amba/serial@e0000000","tty/ttyPS1","/amba/serial@e0000000","xuartps"],
+    ["serial2","/amba_pl/serial@42c00000","tty/ttyUL2","/amba_pl/serial@42c00000","uartlite"],
+    ["spi0","/amba/spi@e0007000","spi_master/spi0","/amba/spi@e0007000","cdns-spi"]
+  ],
+  "console": "ttyPS0",
+  "spi_devices": [],
+  "spi_drivers": ["at25","m25p80"],
+  "spidev_nodes": [],
+  "kernel_config_subset": {"SPI":"y","SPI_MASTER":"y","SPI_CADENCE":"y","SPI_XILINX":"y","SPI_ZYNQ_QSPI":"y","SPI_SPIDEV":"n","GPIO_XILINX":"n"},
+  "physical_io_tested_in_this_step": false,
+  "next": "29.2.4 memory"
+}
