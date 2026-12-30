@@ -1,0 +1,29 @@
+{
+  "dtc": "Version: DTC 1.7.2",
+  "source": "private",
+  "nodes": 60,
+  "properties": 358,
+  "reservations": [
+    [
+      254795776,
+      12288
+    ]
+  ],
+  "boot_cpu": 0,
+  "sizes": [
+    12288,
+    11225,
+    12288
+  ],
+  "sha256": [
+    "f2f88d6e05d6de2760d1081804608ca0340446e1b56bf9db56b244d7a1a8b1a9",
+    "90188df5e324c7fdf293e9981c8214a46600ba0d04416b267fe23edd314e2823",
+    "d082a4d130fbd4cd51dbba8c01b4aabb7c2def71250af64d205feb88163cdfff"
+  ],
+  "tree_sha256": "150383501e026338994c68c8ef49a3853ebe237c97cc9c7a87a66d0a306c677d",
+  "prefix_equal": true,
+  "tail_bytes": 1063,
+  "nonzero_tail": 853,
+  "roundtrip": true,
+  "snapshot_match": true
+}

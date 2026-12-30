@@ -1,6 +1,8 @@
 # Документация EBAZ4205 — оглавление
 
-**[EBAZ-29 — собственный Device Tree для ETH125](EBAZ-29_DEVICE_TREE_RU.md)** · 29.1 — извлечение DTB. План, сторонние DTS/DTSI и сверка AXI GPIO с EMIO.
+**[EBAZ-29 — собственный Device Tree для ETH125](EBAZ-29_DEVICE_TREE_RU.md)** · Следующий опыт — проверка aliases и memory.
+
+[EBAZ-29 • Часть 1](../labs/EBAZ-29/part-1/README.md) · [ZIP для повторения](../labs/EBAZ-29/part-1/EBAZ-29-part1.zip) · [Результаты](../labs/EBAZ-29/part-1/BOARD_RU.md) · [SHA256](../labs/EBAZ-29/part-1/EBAZ-29-part1.zip.sha256)
 
 **EBAZ4205 Reference & Developer Guide.** Этот раздел предназначен для владельцев платы, разработчиков Linux/ARM/FPGA, ремонтников и авторов учебных лабораторий.
 
