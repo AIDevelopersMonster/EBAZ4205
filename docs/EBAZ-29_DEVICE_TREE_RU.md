@@ -1,5 +1,7 @@
 # EBAZ-29. Собственный Device Tree для ETH125
 
+[Визуальная библиотека EBAZ-29](visual/EBAZ-29/README.md) · [Комикс о памяти](visual/EBAZ-29/comic.pdf) · [Презентация о Device Tree](visual/EBAZ-29/slides.pdf)
+
 **30.12.2026 · [EBAZ-29 • Часть 2. Практика aliases](../labs/EBAZ-29/part-2/README.md)** · [ZIP](../labs/EBAZ-29/part-2/EBAZ-29-part2.zip) · [SHA256](../labs/EBAZ-29/part-2/EBAZ-29-part2.zip.sha256) · [Протокол](../labs/EBAZ-29/part-2/BOARD_RU.md) · [Автоматизация](../labs/EBAZ-29/part-2/REPRODUCE.md)
 
 30.12.2026 • [EBAZ-29 • Часть 1](../labs/EBAZ-29/part-1/README.md) · [ZIP для повторения](../labs/EBAZ-29/part-1/EBAZ-29-part1.zip) · [Результаты](../labs/EBAZ-29/part-1/BOARD_RU.md) · [SHA256](../labs/EBAZ-29/part-1/EBAZ-29-part1.zip.sha256)
