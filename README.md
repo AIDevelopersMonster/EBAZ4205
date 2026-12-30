@@ -1,5 +1,7 @@
 # EBAZ4205 — справочник и лаборатория ARM + FPGA
 
+**30.12.2026 · [EBAZ-29 • Часть 4. Два ядра ARM Cortex-A9](labs/EBAZ-29/part-4/README.md)** · [Видео](https://youtu.be/gmu0L0Mgf1U) · [ZIP](labs/EBAZ-29/part-4/EBAZ-29-part4.zip) · [SHA256](labs/EBAZ-29/part-4/EBAZ-29-part4.zip.sha256) · [Протокол](labs/EBAZ-29/part-4/BOARD_RU.md) · [Повторение](labs/EBAZ-29/part-4/REPRODUCE.md)
+
 **EBAZ-29 · Часть 3** · [Опыт на плате](https://youtu.be/F0XEtdAIHU0) · [Видео с презентацией](https://youtu.be/73xCydfcZH8) · [Исследование памяти Zynq-7000, PDF](docs/visual/EBAZ-29/memory.pdf)
 
 **30.12.2026 · [EBAZ-29 • Часть 3. DDR, CMA и изменения FDT](labs/EBAZ-29/part-3/README.md)** · [ZIP](labs/EBAZ-29/part-3/EBAZ-29-part3.zip) · [SHA256](labs/EBAZ-29/part-3/EBAZ-29-part3.zip.sha256) · [Протокол](labs/EBAZ-29/part-3/BOARD_RU.md) · [Автоматизация](labs/EBAZ-29/part-3/REPRODUCE.md) · [Сценарий](labs/EBAZ-29/part-3/STORY_RU.md)

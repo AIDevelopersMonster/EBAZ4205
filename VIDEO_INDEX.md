@@ -2,7 +2,7 @@
 
 [Главная / Home](README.md) · [Документация / Documentation](docs/README.md) · [Roadmap](ROADMAP.md) · [Матрица верификации / Verification matrix](docs/VERIFICATION_MATRIX_RU.md)
 
-**Обновлено 30.12.2026 / Updated 2026-12-30:** 24 видеоматериала EBAZ4205. Новые ссылки добавлены по материалам проекта и сообщению автора; длительность новых видео не сверена. / 24 indexed videos; recently added links use project/author references, duration unverified.
+**Обновлено 30.12.2026 / Updated 2026-12-30:** 25 видеоматериалов EBAZ4205. Новые ссылки добавлены по материалам проекта и сообщению автора; длительность новых видео не сверена. / 25 indexed videos; recently added links use project/author references, duration unverified.
 
 - **Общий плейлист / General playlist:** [FPGA — KONTAKT'S](https://www.youtube.com/playlist?list=PLVoFIRfTAAI7-d_Yk6bNVnj4atUdMxvT5).
 - **Канал / Channel:** [KONTAKT'S](https://www.youtube.com/@KONTAKTS).
@@ -39,6 +39,7 @@ The FPGA playlist covers other platforms as well; this index isolates EBAZ4205. 
 | 22 | 2026-12-30 (добавлено) | [EBAZ4205 — мы это сделали! KonSol EBAZ Loader v1.0.0 Stable](https://youtu.be/mZJh5eqh2w0) / Stable release and Capture All | — | [ZIP](tools/konsol-ebaz-loader/KonSol_EBAZ_Loader_v1.0.0_Stable.zip) · [Запуск](tools/konsol-ebaz-loader/START_RU.md) · [Протокол](evidence/public/KonSol-Stable-2026-12-30/README.md) |
 | 23 | 2026-12-30 (добавлено) | [EBAZ-29.3 · DDR и U-Boot на плате / Board experiment](https://youtu.be/F0XEtdAIHU0) | — | [Практикум](labs/EBAZ-29/part-3/README.md) |
 | 24 | 2026-12-30 (добавлено) | [EBAZ-29.3 · Исследование памяти Zynq-7000 / Slides](https://youtu.be/73xCydfcZH8) | — | [PDF](docs/visual/EBAZ-29/memory.pdf) |
+| 25 | 2026-12-30 (добавлено) | [EBAZ-29.4 · Два ядра ARM Cortex-A9 / Device Tree and CPUFreq](https://youtu.be/gmu0L0Mgf1U) | — | [Лаборатория](labs/EBAZ-29/part-4/README.md) |
 
 ## Дополнительный теоретический материал / Related theory
 
