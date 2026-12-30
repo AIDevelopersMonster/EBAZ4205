@@ -1,5 +1,7 @@
 # EBAZ4205 — дорожная карта и точка продолжения
 
+**[EBAZ-29 — собственный Device Tree для ETH125](docs/EBAZ-29_DEVICE_TREE_RU.md)** · 29.1 — извлечение DTB. План, сторонние DTS/DTSI и сверка AXI GPIO с EMIO.
+
 ## 30.12.2026 — KonSol v1.0.0 Stable
 
 Завершены Hardware Contract Inspector и Capture All. [Скачать ZIP с ETH125](tools/konsol-ebaz-loader/KonSol_EBAZ_Loader_v1.0.0_Stable.zip) · [Запуск](tools/konsol-ebaz-loader/START_RU.md) · [Протокол приёмки](evidence/public/KonSol-Stable-2026-12-30/README.md)

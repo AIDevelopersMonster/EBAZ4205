@@ -1,0 +1,45 @@
+# EBAZ-29. Собственный Device Tree для ETH125
+
+30.12.2026 • Начат этап 29.1. Исходный DTB пока не извлечён в рамках этой работы.
+
+[Дорожная карта](../ROADMAP.md) · [Атлас проектов](EBAZ-21_COMMUNITY_PROJECTS_REVIEW_RU.md) · [Контрольная точка KonSol](../evidence/public/KonSol-Stable-2026-12-30/README.md)
+
+## Последовательность
+
+| Этап | Результат |
+|---|---|
+| 29.1 | Сохранить исходный DTB, источник, размер и SHA256. Отдельно учесть изменения U-Boot |
+| 29.2 | Декомпилировать копию в DTS. Сохранить нетронутый исходник и версию dtc |
+| 29.3 | Сравнить с проектами ниже с учётом подключаемых DTSI и версий ядра |
+| 29.4 | Сверить адреса, ширину GPIO, направления, полярность LED6 и тактирование с Vivado, XDC и Hardware Contract |
+| 29.5 | Подготовить минимальные изменения DTS для ETH125. Сохранить UART1, GEM0, NAND, разметку и загрузочные параметры |
+| 29.6 | Собрать DTB, разобрать обратно и проверить изменения |
+| 29.7 | Передать в DDR, проверить размер, адреса и контрольную сумму. Загрузить с прежним ядром и ETH125 без прошивки NAND |
+| 29.8 | Проверить консоль, корневую ФС, Ethernet и привязку драйвера GPIO. Сравнить Capture All до и после |
+| 29.9 | Проверить управление LED6 средствами Linux и восстановить исходное состояние |
+
+## 29.1. Определение источника
+
+В терминале Linux на плате выполните `ls -l /sys/firmware/fdt`. Если файл читается, сохраните его бинарно на ПК как boot-fdt.dtb. Это дерево, переданное ядру, в которое U-Boot мог внести изменения. Для точной копии из NAND отдельно сверьте /proc/mtd, сценарий nandboot и границы разделов. Не считайте весь буфер чтения размером DTB. Проверьте FDT magic, totalsize и SHA256.
+
+Если файла нет, проверьте /sys/firmware/devicetree/base и /proc/mtd. Дерево из sysfs подходит для логического сравнения. Восстановленный из него DTB не является побайтовой копией NAND. Оригиналы, MAC-адреса и журналы оставляйте локально.
+
+## 29.3. Источники и вопросы для сверки
+
+| Источник | Что проверить после декомпиляции |
+|---|---|
+| [Linux upstream](https://github.com/torvalds/linux/blob/master/arch/arm/boot/dts/xilinx/zynq-ebaz4205.dts) | 256 МиБ, PS_CLK 33333333 Гц, UART1, GEM0 MII, PHY 0, назначение 25 МГц, NAND, pinctrl. Зафиксировать ревизию при сравнении |
+| [KeitetsuWorks — плата](https://github.com/KeitetsuWorks/EBAZ4205/blob/e72fd06a69686596ef210c8cc1d8a0ea071180e1/linux/ebaz4205/project-spec/meta-user/recipes-bsp/device-tree/files/ebaz4205.dtsi) · [подключение](https://github.com/KeitetsuWorks/EBAZ4205/blob/e72fd06a69686596ef210c8cc1d8a0ea071180e1/linux/ebaz4205/project-spec/meta-user/recipes-bsp/device-tree/files/system-user.dtsi) | LED через PS GPIO 54/55, кнопки 20/32, MII. В этом варианте NAND отключена, что несовместимо с нашей загрузкой JFFS2 из NAND |
+| [tomorrow56 — system-user.dtsi](https://github.com/tomorrow56/EBAZ4205_tutorial/blob/ac103f3c7960c446524d8d0fcb1f293bcac01d22/cq_pub/05_petalinux/files/system-user.dtsi) | MII, PHY 0, clkc 18, 25 МГц, fclk-enable 8. Не переносить чужой MAC |
+| [darktjm — Buildroot DTS](https://github.com/darktjm/ebaz/blob/1028a9596236b41eef30a9824e8b7004376f1c06/buildroot/board/ebaz4205/zynq-ebaz4205.dts) | UART Lite 0x42C00000 закомментирован. Режим rgmii-id отличается от MII на нашем стенде |
+| [nightseas](https://github.com/nightseas/ebit_z7010) | По README изучить MII через EMIO, отдельно деревья U-Boot и Linux |
+| [embed-me Buildroot](https://github.com/embed-me/ebaz4205_buildroot) · [Yocto](https://github.com/embed-me/meta-ebaz4205) | Проследить происхождение DTB в сборке |
+| [har-in-air](https://github.com/har-in-air/EBAZ4205_PETALINUX) | Сопоставить экспорт XSA и генерацию PetaLinux |
+
+Для каждого расхождения записать путь узла, свойство, значения у нас и в примере, версию ядра, подтверждение в Vivado и решение. Сравнивать связи по целевым узлам, а не по числам phandle. Проверить BRAM 0x40000000 и UART Lite 0x42C00000 перед отключением. Отсутствие в /proc/iomem само по себе не доказывает отсутствие блока.
+
+## Почему GPIO 54/55 нельзя переносить в ETH125
+
+[EMIO](https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/MIO-EMIO) маршрутизирует сигналы PS через PL. В примере KeitetsuWorks линии 54 и 55 принадлежат встроенному контроллеру PS GPIO. Это локальные номера линий контроллера. В ETH125 [LED6](AXI_GPIO/LED/README.md) управляется отдельным [AXI GPIO](https://docs.amd.com/r/en-US/pg144-axi-gpio) в PL по адресу 0x41200000. Для Linux потребуется описание этого контроллера и ссылка на его линии. DTS не меняет разводку PL.
+
+Сверить [binding GPIO Linux 4.6](https://github.com/torvalds/linux/blob/v4.6/Documentation/devicetree/bindings/gpio/gpio-xilinx.txt) и [драйвер](https://github.com/torvalds/linux/blob/v4.6/drivers/gpio/gpio-xilinx.c). Проверить CONFIG_GPIO_XILINX и фактическую поддержку в 4.6.0-xilinx отдельно.
