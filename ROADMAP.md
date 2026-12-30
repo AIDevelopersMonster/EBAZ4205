@@ -1,8 +1,10 @@
 # EBAZ4205 — дорожная карта и точка продолжения
 
+**30.12.2026 · [EBAZ-29 • Часть 3. DDR, CMA и изменения FDT](labs/EBAZ-29/part-3/README.md)** · [ZIP](labs/EBAZ-29/part-3/EBAZ-29-part3.zip) · [SHA256](labs/EBAZ-29/part-3/EBAZ-29-part3.zip.sha256) · [Протокол](labs/EBAZ-29/part-3/BOARD_RU.md) · [Автоматизация](labs/EBAZ-29/part-3/REPRODUCE.md) · [Сценарий](labs/EBAZ-29/part-3/STORY_RU.md)
+
 **30.12.2026 · [EBAZ-29 • Часть 2. Практика aliases](labs/EBAZ-29/part-2/README.md)** · [ZIP](labs/EBAZ-29/part-2/EBAZ-29-part2.zip) · [SHA256](labs/EBAZ-29/part-2/EBAZ-29-part2.zip.sha256) · [Протокол](labs/EBAZ-29/part-2/BOARD_RU.md) · [Автоматизация](labs/EBAZ-29/part-2/REPRODUCE.md)
 
-**[EBAZ-29 — собственный Device Tree для ETH125](docs/EBAZ-29_DEVICE_TREE_RU.md)** · Следующий опыт — 29.2.4, узел memory.
+**[EBAZ-29 — собственный Device Tree для ETH125](docs/EBAZ-29_DEVICE_TREE_RU.md)** · Следующий опыт — 29.2.5, узел cpus.
 
 [EBAZ-29 • Часть 1](labs/EBAZ-29/part-1/README.md) · [ZIP для повторения](labs/EBAZ-29/part-1/EBAZ-29-part1.zip) · [Результаты](labs/EBAZ-29/part-1/BOARD_RU.md) · [SHA256](labs/EBAZ-29/part-1/EBAZ-29-part1.zip.sha256)
 

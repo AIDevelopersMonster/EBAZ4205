@@ -1,5 +1,7 @@
 # EBAZ4205 — справочник и лаборатория ARM + FPGA
 
+**30.12.2026 · [EBAZ-29 • Часть 3. DDR, CMA и изменения FDT](labs/EBAZ-29/part-3/README.md)** · [ZIP](labs/EBAZ-29/part-3/EBAZ-29-part3.zip) · [SHA256](labs/EBAZ-29/part-3/EBAZ-29-part3.zip.sha256) · [Протокол](labs/EBAZ-29/part-3/BOARD_RU.md) · [Автоматизация](labs/EBAZ-29/part-3/REPRODUCE.md) · [Сценарий](labs/EBAZ-29/part-3/STORY_RU.md)
+
 [Визуальная библиотека EBAZ-29](docs/visual/EBAZ-29/README.md) · [Комикс о памяти](docs/visual/EBAZ-29/comic.pdf) · [Презентация о Device Tree](docs/visual/EBAZ-29/slides.pdf)
 
 **30.12.2026 · [EBAZ-29 • Часть 2. Практика aliases](labs/EBAZ-29/part-2/README.md)** · [ZIP](labs/EBAZ-29/part-2/EBAZ-29-part2.zip) · [SHA256](labs/EBAZ-29/part-2/EBAZ-29-part2.zip.sha256) · [Протокол](labs/EBAZ-29/part-2/BOARD_RU.md) · [Автоматизация](labs/EBAZ-29/part-2/REPRODUCE.md)

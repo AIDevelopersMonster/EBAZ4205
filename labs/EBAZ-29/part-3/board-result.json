@@ -1,0 +1,56 @@
+{
+  "schema": "ebaz-29.2.4/v1",
+  "board": "EBAZ4205",
+  "kernel": "4.6.0-xilinx",
+  "source": "Manual Linux terminal observations, 2026-12-30. No complete NAND capture archived.",
+  "memory_KiB": {
+    "ddr": 262144,
+    "early_available": 234624,
+    "reserved": 11136,
+    "init_freed": 1024,
+    "MemTotal": 252032,
+    "MemFree": 225716,
+    "MemAvailable": 236820,
+    "CmaTotal": 16384,
+    "CmaFree": 16116,
+    "KernelPageSize": 4
+  },
+  "cma_base": "0x0e000000",
+  "reserve": [
+    "0x0f2fe000",
+    "0x3000"
+  ],
+  "nand": {
+    "totalsize": 11153,
+    "struct_offset": 56,
+    "struct_bytes": 9792,
+    "strings_offset": 9848,
+    "aliases_offset": 176,
+    "bootargs_bytes": 22
+  },
+  "boot": {
+    "totalsize": 12288,
+    "struct_offset": 72,
+    "struct_bytes": 9848,
+    "strings_offset": 9920,
+    "aliases_offset": 248,
+    "bootargs_bytes": 80
+  },
+  "tail_bytes": 9672,
+  "strings_bytes": 1305,
+  "changed_offsets_from_aliases": [
+    5476,
+    5477
+  ],
+  "board_sha256": {
+    "nand_tail": "5effa6b1343fccdc9f7f5e5aa8d42837de696f4d7158c5250d1f1eeb819c849d",
+    "boot_tail": "5b2ad4f2e8ba8a22f3aabf0716b228639fca797b1216af94e180386109421a71",
+    "strings": "2d0cf3b88bf09a3d932dc26a97cc037e2d5183ece66873b41fdd3c7f8cce62ff"
+  },
+  "sample_sha256": {
+    "nand_tail": "528b1c844b2ec1c37ec4b5f8506900ace852bafb23429131f996084bc702b31b",
+    "boot_tail": "79353029f3b2f26b056b739ebde75058b6adf531299d6d67d0e0100579c312ed",
+    "strings": "2d0cf3b88bf09a3d932dc26a97cc037e2d5183ece66873b41fdd3c7f8cce62ff"
+  },
+  "next": "29.2.5 cpus"
+}
