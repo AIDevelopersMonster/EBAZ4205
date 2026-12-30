@@ -1,5 +1,7 @@
 # EBAZ-29 • Часть 3. Куда исчезли 9,875 МиБ DDR?
 
+**EBAZ-29 · Часть 3** · [Опыт на плате](https://youtu.be/F0XEtdAIHU0) · [Видео с презентацией](https://youtu.be/73xCydfcZH8) · [Исследование памяти Zynq-7000, PDF](../../../docs/visual/EBAZ-29/memory.pdf)
+
 **29.2.4 · EBAZ4205 · XC7Z010 · 30.12.2026**
 
 [Протокол измерений](BOARD_RU.md) · [Результаты JSON](board-result.json) · [Повторение и автоматизация](REPRODUCE.md) · [Сценарий презентации и комикса](STORY_RU.md)

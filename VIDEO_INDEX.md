@@ -2,7 +2,7 @@
 
 [Главная / Home](README.md) · [Документация / Documentation](docs/README.md) · [Roadmap](ROADMAP.md) · [Матрица верификации / Verification matrix](docs/VERIFICATION_MATRIX_RU.md)
 
-**Обновлено 30.12.2026 / Updated 2026-12-30:** 22 видеоматериала EBAZ4205. Новые ссылки добавлены по материалам проекта и сообщению автора; длительность новых видео не сверена. / 22 indexed videos; recently added links use project/author references, duration unverified.
+**Обновлено 30.12.2026 / Updated 2026-12-30:** 24 видеоматериала EBAZ4205. Новые ссылки добавлены по материалам проекта и сообщению автора; длительность новых видео не сверена. / 24 indexed videos; recently added links use project/author references, duration unverified.
 
 - **Общий плейлист / General playlist:** [FPGA — KONTAKT'S](https://www.youtube.com/playlist?list=PLVoFIRfTAAI7-d_Yk6bNVnj4atUdMxvT5).
 - **Канал / Channel:** [KONTAKT'S](https://www.youtube.com/@KONTAKTS).
@@ -37,6 +37,8 @@ The FPGA playlist covers other platforms as well; this index isolates EBAZ4205. 
 | 20 | 2026-12-28 (добавлено) | [EBAZ4205 — раскрываем Device Tree Linux! 60 узлов за 3 секунды, KonSol v0.8.1](https://youtu.be/YhMhOYbObPU) / Device Tree Inspector, 60 nodes in 3 seconds | — | [Протокол](evidence/public/KonSol-Device-Tree-2026-12-28/README.md) · [Лаборатория](tools/konsol-ebaz-loader/DEVICE_TREE_INSPECTOR_RU.md) |
 | 21 | 2026-12-28 (добавлено) | [EBAZ4205 — раскрываем драйверы Linux! 124 драйвера за 3 секунды, KonSol v0.9.0](https://youtu.be/R1qNux2Pfi8) / Driver Inspector, 124 registered drivers in 3 seconds | — | [Протокол](evidence/public/KonSol-Driver-2026-12-28/README.md) · [Лаборатория](tools/konsol-ebaz-loader/DRIVER_INSPECTOR_RU.md) |
 | 22 | 2026-12-30 (добавлено) | [EBAZ4205 — мы это сделали! KonSol EBAZ Loader v1.0.0 Stable](https://youtu.be/mZJh5eqh2w0) / Stable release and Capture All | — | [ZIP](tools/konsol-ebaz-loader/KonSol_EBAZ_Loader_v1.0.0_Stable.zip) · [Запуск](tools/konsol-ebaz-loader/START_RU.md) · [Протокол](evidence/public/KonSol-Stable-2026-12-30/README.md) |
+| 23 | 2026-12-30 (добавлено) | [EBAZ-29.3 · DDR и U-Boot на плате / Board experiment](https://youtu.be/F0XEtdAIHU0) | — | [Практикум](labs/EBAZ-29/part-3/README.md) |
+| 24 | 2026-12-30 (добавлено) | [EBAZ-29.3 · Исследование памяти Zynq-7000 / Slides](https://youtu.be/73xCydfcZH8) | — | [PDF](docs/visual/EBAZ-29/memory.pdf) |
 
 ## Дополнительный теоретический материал / Related theory
 
