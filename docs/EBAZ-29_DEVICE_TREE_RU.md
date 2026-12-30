@@ -1,5 +1,7 @@
 # EBAZ-29. Собственный Device Tree для ETH125
 
+**31.12.2026 · [EBAZ-29 • Часть 5. Кеш Cortex-A9, PL310 и SCU](../labs/EBAZ-29/part-5/README.md)** · [ZIP](../labs/EBAZ-29/part-5/EBAZ-29-part5.zip) · [SHA256](../labs/EBAZ-29/part-5/EBAZ-29-part5.zip.sha256) · [Протокол](../labs/EBAZ-29/part-5/BOARD_RU.md) · [Повторение](../labs/EBAZ-29/part-5/REPRODUCE.md)
+
 **30.12.2026 · [EBAZ-29 • Часть 4. Два ядра ARM Cortex-A9](../labs/EBAZ-29/part-4/README.md)** · [Видео](https://youtu.be/gmu0L0Mgf1U) · [ZIP](../labs/EBAZ-29/part-4/EBAZ-29-part4.zip) · [SHA256](../labs/EBAZ-29/part-4/EBAZ-29-part4.zip.sha256) · [Протокол](../labs/EBAZ-29/part-4/BOARD_RU.md) · [Повторение](../labs/EBAZ-29/part-4/REPRODUCE.md)
 
 **EBAZ-29 · Часть 3** · [Опыт на плате](https://youtu.be/F0XEtdAIHU0) · [Видео с презентацией](https://youtu.be/73xCydfcZH8) · [Исследование памяти Zynq-7000, PDF](visual/EBAZ-29/memory.pdf)

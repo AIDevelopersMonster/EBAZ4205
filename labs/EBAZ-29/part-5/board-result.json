@@ -1,0 +1,24 @@
+{
+  "source": "EBAZ4205, XC7Z010, Linux 4.6.0-xilinx, normalized from author terminal transcript, not a new capture",
+  "dt_hex": {
+    "compatible":"61726d2c706c3331302d636163686500",
+    "reg":"f8f0200000001000",
+    "cache-level":"00000002",
+    "cache-unified":"",
+    "arm,data-latency":"000000030000000200000002",
+    "arm,tag-latency":"000000020000000200000002",
+    "interrupts":"000000000000000200000004"
+  },
+  "mmio32": {
+    "0xF8F02000":"0x410000C8",
+    "0xF8F02004":"0x9E300300",
+    "0xF8F02100":"0x00000001",
+    "0xF8F02104":"0x76760001",
+    "0xF8F02108":"0x00000111",
+    "0xF8F0210C":"0x00000121",
+    "0xF8F00000":"0x00000003",
+    "0xF8F00004":"0x00000531"
+  },
+  "model":{"base":"0x01234560","stride":65536,"count":10,"set":555,"offset":0,"line_bytes":32},
+  "not_measured":["cache misses","replacement order","parallel throughput","boot-stage attribution"]
+}
