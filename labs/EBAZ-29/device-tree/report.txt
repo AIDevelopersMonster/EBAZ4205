@@ -1,0 +1,7 @@
+reference.dts: OK
+Version: DTC 1.7.2
+ebaz4205-eth125.dts:26.9-29.4: Warning (unit_address_vs_reg): /memory: node has a reg or ranges property, but no unit name
+ebaz4205-eth125.dts:53.6-60.4: Warning (unit_address_vs_reg): /pmu: node has a reg or ranges property, but no unit name
+ebaz4205-eth125.dts:62.28-71.4: Warning (unit_address_vs_reg): /fixedregulator@0: node has a unit name, but no reg or ranges property
+4b250baa1f3956ea824e65783f7cff7f04393ff1f8b3c350cbb887ec7007776d  build/checked.dtb
+PASS: only /model changed. Offline comparison only.
