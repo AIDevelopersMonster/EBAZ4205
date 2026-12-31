@@ -1,0 +1,15 @@
+{
+  "id":"EBAZ-29.7",
+  "video":"https://youtu.be/Xe35LXHjFW4",
+  "tool":"KonSol-1.4.1",
+  "board":"EBAZ4205 XC7Z010 ETH125",
+  "observed":{"model":"KonSol EBAZ4205 ETH125","nodes":60,"properties":419,"driver_links":35,"phandle_warnings":0},
+  "editor_input":{"path":"build/ebaz4205-video.dtb","size":11275,"crc32":"56ADBC89","sha256":"d50473919809844d869f9acdfb220fed3a774060282317f2867b220cb6992c8d"},
+  "offline_variant":{"model":"KonSol EBAZ4205 ETH125 v1.0","live_verified":false},
+  "bitstream":{"file":"KonSol-1.4.1/bit/ebaz28_eth125_mii_TEST.bit","crc32":"F43B51FE"},
+  "dtb_address":"0x02000000",
+  "kernel_address":"0x02080000",
+  "verify_transfer":"Compare DTB_READY and DTB_DDR_PASS in the same session",
+  "verify_linux":"sh /run/verify-linux.sh 'KonSol EBAZ4205 ETH125'",
+  "unverified":["PMU counting","all PL peripherals"]
+}

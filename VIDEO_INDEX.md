@@ -1,8 +1,10 @@
 # EBAZ4205 — видеолетопись / Video index
 
+**[EBAZ-29.7 · Собственный Device Tree из DDR](labs/EBAZ-29/part-7/README.md)** · [Видео](https://youtu.be/Xe35LXHjFW4) · [KonSol 1.4.1 + ETH125 + проекты ZIP](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-7/EBAZ-29.7-KonSol-1.4.1.zip) · [Протокол](labs/EBAZ-29/part-7/BOARD_RU.md) · [Повторение](labs/EBAZ-29/part-7/REPRODUCE.md)
+
 [Главная / Home](README.md) · [Документация / Documentation](docs/README.md) · [Roadmap](ROADMAP.md) · [Матрица верификации / Verification matrix](docs/VERIFICATION_MATRIX_RU.md)
 
-**Обновлено 30.12.2026 / Updated 2026-12-30:** 25 видеоматериалов EBAZ4205. Новые ссылки добавлены по материалам проекта и сообщению автора; длительность новых видео не сверена. / 25 indexed videos; recently added links use project/author references, duration unverified.
+Обновлено 31.12.2026 · Ссылка на EBAZ-29.7 предоставлена автором.
 
 - **Общий плейлист / General playlist:** [FPGA — KONTAKT'S](https://www.youtube.com/playlist?list=PLVoFIRfTAAI7-d_Yk6bNVnj4atUdMxvT5).
 - **Канал / Channel:** [KONTAKT'S](https://www.youtube.com/@KONTAKTS).

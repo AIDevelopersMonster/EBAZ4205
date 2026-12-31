@@ -1,5 +1,7 @@
 # EBAZ4205 · рабочее дерево ETH125 · ревизия 29.7
 
+**[EBAZ-29.7 · Собственный Device Tree из DDR](../part-7/README.md)** · [Видео](https://youtu.be/Xe35LXHjFW4) · [KonSol 1.4.1 + ETH125 + проекты ZIP](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-7/EBAZ-29.7-KonSol-1.4.1.zip) · [Протокол](../part-7/BOARD_RU.md) · [Повторение](../part-7/REPRODUCE.md)
+
 Редактируем [ebaz4205-eth125.dts](ebaz4205-eth125.dts) по мере разбора каждого узла. [reference.dts](reference.dts) — неизменная копия публичного boot.dts части 5, уже с заменённым MAC. Это снимок после U-Boot, не исходный DTB из NAND.
 
 ## Сборка в Ubuntu или WSL

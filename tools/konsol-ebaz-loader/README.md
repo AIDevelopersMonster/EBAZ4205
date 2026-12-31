@@ -1,5 +1,7 @@
 # KonSol v1.0.0 • [Capture All — запуск и проверка](START_RU.md)
 
+**[EBAZ-29.7 · Собственный Device Tree из DDR](../../labs/EBAZ-29/part-7/README.md)** · [Видео](https://youtu.be/Xe35LXHjFW4) · [KonSol 1.4.1 + ETH125 + проекты ZIP](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-7/EBAZ-29.7-KonSol-1.4.1.zip) · [Протокол](../../labs/EBAZ-29/part-7/BOARD_RU.md) · [Повторение](../../labs/EBAZ-29/part-7/REPRODUCE.md)
+
 [Видео о выпуске KonSol v1.0.0 Stable](https://youtu.be/mZJh5eqh2w0)
 
 [v1.0.0 Stable — изменения и результаты проверки](RELEASE_RU.md)
