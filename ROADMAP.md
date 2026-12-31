@@ -1,6 +1,8 @@
 # EBAZ4205 — дорожная карта и точка продолжения
 
-**[Рабочий DTS EBAZ-29.7](labs/EBAZ-29/device-tree/ebaz4205-eth125.dts)** · [Сборка и решения по узлам](labs/EBAZ-29/device-tree/README.md) · Проверено без загрузки на плату.
+**[Рабочий DTS EBAZ-29.7](labs/EBAZ-29/device-tree/ebaz4205-eth125.dts)** · [Сборка и решения по узлам](labs/EBAZ-29/device-tree/README.md) · Публичный DTS проверен автономно. На плате загружена отдельная локальная редакция.
+
+**[Единый журнал исправлений EBAZ-29](labs/EBAZ-29/CORRECTIONS_RU.md)** · По 1–2 пункта на выпуск.
 
 **31.12.2026 · [EBAZ-29 • Часть 6. Два Cortex-A9 и CPU Affinity](labs/EBAZ-29/part-6/README.md)** · [ZIP](labs/EBAZ-29/part-6/EBAZ-29-part6.zip) · [SHA256](labs/EBAZ-29/part-6/EBAZ-29-part6.zip.sha256) · [Протокол](labs/EBAZ-29/part-6/BOARD_RU.md) · [Повторение](labs/EBAZ-29/part-6/REPRODUCE.md) · [MOD-01 XADC](labs/EBAZ-29/part-6/MOD-01.md)
 
@@ -12,7 +14,7 @@
 
 **30.12.2026 · [EBAZ-29 • Часть 2. Практика aliases](labs/EBAZ-29/part-2/README.md)** · [ZIP](labs/EBAZ-29/part-2/EBAZ-29-part2.zip) · [SHA256](labs/EBAZ-29/part-2/EBAZ-29-part2.zip.sha256) · [Протокол](labs/EBAZ-29/part-2/BOARD_RU.md) · [Автоматизация](labs/EBAZ-29/part-2/REPRODUCE.md)
 
-**[EBAZ-29 — собственный Device Tree для ETH125](docs/EBAZ-29_DEVICE_TREE_RU.md)** · Следующий опыт — 29.2.5, узел cpus.
+**[EBAZ-29 — собственный Device Tree для ETH125](docs/EBAZ-29_DEVICE_TREE_RU.md)** · Актуальная очередь в [журнале исправлений](labs/EBAZ-29/CORRECTIONS_RU.md).
 
 [EBAZ-29 • Часть 1](labs/EBAZ-29/part-1/README.md) · [ZIP для повторения](labs/EBAZ-29/part-1/EBAZ-29-part1.zip) · [Результаты](labs/EBAZ-29/part-1/BOARD_RU.md) · [SHA256](labs/EBAZ-29/part-1/EBAZ-29-part1.zip.sha256)
 
