@@ -1,5 +1,7 @@
 # EBAZ-29. Собственный Device Tree для ETH125
 
+**[EBAZ-29.8 · VCCPINT и Device Tree v1.1](../labs/EBAZ-29/part-8/README.md)** · [Видео](https://youtu.be/M4yABR4lxgg) · [Комплект ZIP](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-8/EBAZ-29.8.zip) · [DT-02 PASS](../labs/EBAZ-29/part-8/BOARD_RU.md)
+
 **[EBAZ-29.7 · Собственный Device Tree из DDR](../labs/EBAZ-29/part-7/README.md)** · [Видео](https://youtu.be/Xe35LXHjFW4) · [KonSol 1.4.1 + ETH125 + проекты ZIP](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-7/EBAZ-29.7-KonSol-1.4.1.zip) · [Протокол](../labs/EBAZ-29/part-7/BOARD_RU.md) · [Повторение](../labs/EBAZ-29/part-7/REPRODUCE.md)
 
 **[Исходный черновик EBAZ-29.7](../labs/EBAZ-29/device-tree/ebaz4205-eth125.dts)** · [Сборка и решения по узлам](../labs/EBAZ-29/device-tree/README.md) · Публичный DTS проверен автономно. На плате загружена отдельная локальная редакция.
@@ -37,8 +39,8 @@
 | 29.5 | Подготовить минимальные изменения DTS для ETH125. Сохранить UART1, GEM0, NAND, разметку и загрузочные параметры |
 | 29.6 | Собрать DTB, разобрать обратно и проверить изменения |
 | 29.7 | Передать в DDR, проверить размер, адреса и контрольную сумму. Загрузить с прежним ядром и ETH125 без прошивки NAND |
-| 29.8 | Проверить консоль, корневую ФС, Ethernet и привязку драйвера GPIO. Сравнить Capture All до и после |
-| 29.9 | Проверить управление LED6 средствами Linux и восстановить исходное состояние |
+| 29.8 | VCCPINT и DT-02 PASS. Два изменения в Live DT. Проверки GPIO перенесены к практике GPIO. |
+| 29.9 | План — AMBA, simple-bus, ranges и DT-03. Проверка LED6 с восстановлением состояния остаётся в плане GPIO. |
 
 ## 29.1. Определение источника
 

@@ -1,5 +1,7 @@
 # EBAZ4205 — видеолетопись / Video index
 
+**[EBAZ-29.8 · VCCPINT и Device Tree v1.1](labs/EBAZ-29/part-8/README.md)** · [Видео](https://youtu.be/M4yABR4lxgg) · [Комплект ZIP](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-8/EBAZ-29.8.zip) · [DT-02 PASS](labs/EBAZ-29/part-8/BOARD_RU.md)
+
 **[EBAZ-29.7 · Собственный Device Tree из DDR](labs/EBAZ-29/part-7/README.md)** · [Видео](https://youtu.be/Xe35LXHjFW4) · [KonSol 1.4.1 + ETH125 + проекты ZIP](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-7/EBAZ-29.7-KonSol-1.4.1.zip) · [Протокол](labs/EBAZ-29/part-7/BOARD_RU.md) · [Повторение](labs/EBAZ-29/part-7/REPRODUCE.md)
 
 [Главная / Home](README.md) · [Документация / Documentation](docs/README.md) · [Roadmap](ROADMAP.md) · [Матрица верификации / Verification matrix](docs/VERIFICATION_MATRIX_RU.md)

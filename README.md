@@ -1,5 +1,7 @@
 # EBAZ4205 — справочник и лаборатория ARM + FPGA
 
+**[EBAZ-29.8 · VCCPINT и Device Tree v1.1](labs/EBAZ-29/part-8/README.md)** · [Видео](https://youtu.be/M4yABR4lxgg) · [Комплект ZIP](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-8/EBAZ-29.8.zip) · [DT-02 PASS](labs/EBAZ-29/part-8/BOARD_RU.md)
+
 **[EBAZ-29.7 · Собственный Device Tree из DDR](labs/EBAZ-29/part-7/README.md)** · [Видео](https://youtu.be/Xe35LXHjFW4) · [KonSol 1.4.1 + ETH125 + проекты ZIP](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-7/EBAZ-29.7-KonSol-1.4.1.zip) · [Протокол](labs/EBAZ-29/part-7/BOARD_RU.md) · [Повторение](labs/EBAZ-29/part-7/REPRODUCE.md)
 
 **[Исходный черновик EBAZ-29.7](labs/EBAZ-29/device-tree/ebaz4205-eth125.dts)** · [Сборка и решения по узлам](labs/EBAZ-29/device-tree/README.md) · Публичный DTS проверен автономно. На плате загружена отдельная локальная редакция.
