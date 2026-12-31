@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+KonSol-1.5.0/experiments/
+KonSol-1.5.0/links/
+KonSol-1.5.0/projects/
+before.json
+after.json

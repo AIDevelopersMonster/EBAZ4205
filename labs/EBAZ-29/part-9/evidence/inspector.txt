@@ -1,0 +1,9 @@
+База: Live Linux root | 2026-12-31T21:18:33+00:00
+Текущий: Live Linux root | 2026-12-31T21:28:59+00:00
+DT changes: 5 (nodes/properties/driver links)
+
+/ | model | CHANGED | 'KonSol EBAZ4205 ETH125 v1.1' → 'KonSol EBAZ4205 ETH125 v1.2'
+/fixedregulator@0 | node | REMOVED | 9 properties →
+/regulator-vccpint | node | ADDED | → 9 properties
+platform/fixedregulator@0 | driver | CHANGED | ('/fixedregulator@0', 'reg-fixed-voltage') → None
+platform/regulator-vccpint | driver | CHANGED | None → ('/regulator-vccpint', 'reg-fixed-voltage')

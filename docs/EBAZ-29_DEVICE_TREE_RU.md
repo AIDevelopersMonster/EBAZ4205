@@ -1,5 +1,7 @@
 # EBAZ-29. Собственный Device Tree для ETH125
 
+**[EBAZ-29.9 · KonSol v1.5.0 и Device Tree v1.2](../labs/EBAZ-29/part-9/README.md)** · [Видео](https://youtu.be/zJEPfizjyYk) · [Скачать KonSol](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-9/KonSol_EBAZ_Loader_v1.5.0.zip) · [Вся лабораторная ZIP](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-9/EBAZ-29.9.zip) · [DT-03 PASS](../labs/EBAZ-29/part-9/BOARD_RU.md)
+
 **[EBAZ-29.8 · VCCPINT и Device Tree v1.1](../labs/EBAZ-29/part-8/README.md)** · [Видео](https://youtu.be/M4yABR4lxgg) · [Комплект ZIP](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-8/EBAZ-29.8.zip) · [DT-02 PASS](../labs/EBAZ-29/part-8/BOARD_RU.md)
 
 **[EBAZ-29.7 · Собственный Device Tree из DDR](../labs/EBAZ-29/part-7/README.md)** · [Видео](https://youtu.be/Xe35LXHjFW4) · [KonSol 1.4.1 + ETH125 + проекты ZIP](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-7/EBAZ-29.7-KonSol-1.4.1.zip) · [Протокол](../labs/EBAZ-29/part-7/BOARD_RU.md) · [Повторение](../labs/EBAZ-29/part-7/REPRODUCE.md)
@@ -40,7 +42,8 @@
 | 29.6 | Собрать DTB, разобрать обратно и проверить изменения |
 | 29.7 | Передать в DDR, проверить размер, адреса и контрольную сумму. Загрузить с прежним ядром и ETH125 без прошивки NAND |
 | 29.8 | VCCPINT и DT-02 PASS. Два изменения в Live DT. Проверки GPIO перенесены к практике GPIO. |
-| 29.9 | План — AMBA, simple-bus, ranges и DT-03. Проверка LED6 с восстановлением состояния остаётся в плане GPIO. |
+| 29.9 | DT-03 PASS. Регулятор VCCPINT, KonSol v1.5.0, сравнение v1.1 и v1.2. |
+| 29.10 | План — AMBA, simple-bus и ranges. LED6 остаётся в плане GPIO. |
 
 ## 29.1. Определение источника
 

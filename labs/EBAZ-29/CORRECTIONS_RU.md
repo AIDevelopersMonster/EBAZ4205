@@ -1,12 +1,14 @@
 # EBAZ-29 · Единый журнал исправлений
 
+**[EBAZ-29.9 · KonSol v1.5.0 и Device Tree v1.2](part-9/README.md)** · [Видео](https://youtu.be/zJEPfizjyYk) · [Скачать KonSol](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-9/KonSol_EBAZ_Loader_v1.5.0.zip) · [Вся лабораторная ZIP](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-9/EBAZ-29.9.zip) · [DT-03 PASS](part-9/BOARD_RU.md)
+
 **[EBAZ-29.8 · VCCPINT и Device Tree v1.1](part-8/README.md)** · [Видео](https://youtu.be/M4yABR4lxgg) · [Комплект ZIP](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-8/EBAZ-29.8.zip) · [DT-02 PASS](part-8/BOARD_RU.md)
 
 **[EBAZ-29.7 · Собственный Device Tree из DDR](part-7/README.md)** · [Видео](https://youtu.be/Xe35LXHjFW4) · [KonSol 1.4.1 + ETH125 + проекты ZIP](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-7/EBAZ-29.7-KonSol-1.4.1.zip) · [Протокол](part-7/BOARD_RU.md) · [Повторение](part-7/REPRODUCE.md)
 
 Срез 31.12.2026 · EBAZ4205 · XC7Z010 · ETH125. В каждой следующей части берём **один-два ID**. Сохраняем ID и историю закрытых пунктов. Участники и ИИ начинают с этой страницы.
 
-**29.8 · DT-02 PASS.** Сопоставлены cpu0-supply и phandle VCCPINT. DT-03 перенесено на следующий этап после доработки редактора. Далее изучаем AMBA.
+**29.8 · DT-02 PASS.** Сопоставлены cpu0-supply и phandle VCCPINT. В 29.9 закрыто DT-03. Далее изучаем AMBA.
 
 Основания решений — схема и комплектация конкретной платы, документация Zynq, фактический проект Vivado/XSA и опыт на стенде. Заводские файлы сохраняем для восстановления и истории. Их совпадение с новым деревом не является условием приёмки.
 
@@ -16,7 +18,7 @@
 |---|---|---|
 | DT-01 | [29.1](part-1/BOARD_RU.md), [29.7](device-tree/ebaz4205-eth125.dts) · в исходном корне нет model, в рабочем есть draft | **Проверено на плате.** [Live Linux](part-7/BOARD_RU.md) показал KonSol EBAZ4205 ETH125. [Проект без draft](part-7/build/ebaz4205-video.json). Исторический пример сохранён. |
 | DT-02 | [29.1](part-1/BOARD_RU.md) · compatible содержит только xlnx,zynq-7000 | **[Проверено на плате](part-8/BOARD_RU.md)**. В v1.1 первым добавлен ebang,ebaz4205, вторым остался xlnx,zynq-7000. Изменились только compatible и model. |
-| DT-03 | [29.1](part-1/BOARD_RU.md) · unit_address_vs_reg у /fixedregulator@0 | **Открыто после 29.8.** Проверить отсутствие reg, обращения по пути и зависимости скриптов. Рассмотреть имя без @0. Сохранить ссылку cpu0-supply, проверить VCCPINT и исчезновение предупреждения. |
+| DT-03 | [29.1](part-1/BOARD_RU.md) · unit_address_vs_reg у /fixedregulator@0 | **[DT-03 PASS, 29.9](part-9/BOARD_RU.md)**. Узел /regulator-vccpint, phandle 2, драйвер reg-fixed-voltage. Предупреждение для регулятора устранено. Для v1.2 используйте [verify.sh](part-9/verify.sh). |
 | DT-04 | [29.3](part-3/BOARD_RU.md) · /memory имеет reg без адреса в имени | Проверить переход на memory@0 и обновить потребителей пути. Сохранить reg = <0 0x10000000>, проверить System RAM 0–0x0fffffff и отсутствие предупреждения. |
 | DT-05 | [29.7](device-tree/README.md) · /pmu имеет две области reg | Проверить pmu@f8891000 по первой области и зависимости старого пути. Сохранить обе области по 4 КиБ, &gic и INTID 37/38. Проверить of_node, armv7-pmu и отсутствие предупреждения. |
 | DT-06 | [29.1](part-1/BOARD_RU.md) · 46 clocks_property при обратной сборке | **Частично.** В [рабочем DTS](device-tree/ebaz4205-eth125.dts) уже есть метки clocks и interrupt-parent. Проверить оставшиеся phandle и linux,phandle, каждую ссылку сверять по провайдеру и аргументам. Проверить предупреждения на исходнике и декомпиляции раздельно. |

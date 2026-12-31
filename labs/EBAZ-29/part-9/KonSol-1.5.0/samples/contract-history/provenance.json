@@ -1,0 +1,30 @@
+{
+  "note": "Historical public evidence from different experiments; never same-session or fresh evidence.",
+  "source_commit": "ca498abd3c99eae602774d7fef77cd6e531a9847",
+  "files": {
+    "clock": {
+      "source_path": "evidence/public/KonSol-Inspectors-2026-12-27/0.4.1/04-linux-after-boot.json",
+      "sha256": "afcfe7c702a4d1a4786c01ad481d29a245f7b5340aa7f44f10805968593aabdc"
+    },
+    "reset": {
+      "source_path": "evidence/public/KonSol-Inspectors-2026-12-27/0.5.0/reset-07-linux-after-boot.json",
+      "sha256": "841f7b967db13af8ea27539984c059504d1330de0369db05601c63ab0c43a240"
+    },
+    "mio": {
+      "source_path": "evidence/public/KonSol-MIO-EMIO-2026-12-28/mio-03-linux-after-boot.json",
+      "sha256": "f4ece65beed48b1e6bfd749781bfe0f657ac985a32d1dc59b596e1bd26b14667"
+    },
+    "axi": {
+      "source_path": "evidence/public/KonSol-Driver-2026-12-28/snapshots/axi-01-linux-root.json",
+      "sha256": "636402fb78296d3f4f15a11e5786705f30f02b57d82d4bc09706256a2cfde344"
+    },
+    "dt": {
+      "source_path": "evidence/public/KonSol-Driver-2026-12-28/snapshots/dt-01-linux-root.json",
+      "sha256": "59fb541d20a94daeaa090cfd0aa194047973ae9d1afbbebd5d102c12d0a8f374"
+    },
+    "driver": {
+      "source_path": "evidence/public/KonSol-Driver-2026-12-28/snapshots/driver-01-linux-root.json",
+      "sha256": "8747d960afcebd6107172486df9e6619dc9b9dfd1d747af2a1df3880d092c707"
+    }
+  }
+}

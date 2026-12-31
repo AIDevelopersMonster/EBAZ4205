@@ -1,0 +1,29 @@
+KonSol v0.10.0 | Hardware Contract Inspector
+Historical public evidence, different sessions/dates; NOT a live board contract
+No hardware read/write performed by Contract. MATCH = evidence consistency only.
+Design: ETH125 historical reference
+SHA256: 5cc18c7be1a7e651a1e5b3d99bff57a684045a88f779f1be844e07f19747fe45
+
+INFO | Inputs | input-clock | Live Linux root | 2026-12-27T06:42:26+00:00 | expected: Linux snapshot | Imported or sequential; no proof same boot
+INFO | Inputs | input-reset | Live Linux root | 2026-12-27T17:50:18+00:00 | expected: Linux snapshot | Imported or sequential; no proof same boot
+INFO | Inputs | input-mio | Live Linux root | 2026-12-27T21:20:09+00:00 | expected: Linux snapshot | Imported or sequential; no proof same boot
+INFO | Inputs | input-axi | Live Linux root | 2026-12-28T18:04:09+00:00 | expected: Linux snapshot | Imported or sequential; no proof same boot
+INFO | Inputs | input-dt | Live Linux root | 2026-12-28T18:04:24+00:00 | expected: Linux snapshot | Imported or sequential; no proof same boot
+INFO | Inputs | input-driver | Live Linux root | 2026-12-28T18:04:57+00:00 | expected: Linux snapshot | Imported or sequential; no proof same boot
+UNKNOWN | Provenance | identity | No live PL identity attestation | expected: Bitstream / XSA identity | Design/historical reference is not proof of current configuration
+MATCH | PS consistency | shared-aper | 0x01208440 / 0x01208440 | expected: Same register 0xF800012C | Sequential reads; difference may be a state transition
+MATCH | PS consistency | shared-gpio-reset | 0x00000000 / 0x00000000 | expected: Same register 0xF800022C | Sequential reads; difference may be a state transition
+MATCH | Clock | fclk0 | 125.000 MHz / CONTINUOUS | expected: 125000000 Hz | Nominal calculation; not measured
+MATCH | Ethernet | gem0-clock | GEM0 TX/ref: EMIO / EXTERNAL; GEM0 RX: EMIO / EXTERNAL | expected: EMIO | EMIO clocks external to PS divider; PHY rate not inferred
+MATCH | Reset | fclk0-reset | 0x0 | expected: 0x0 | PS reset controls only, not internal PL resets
+MATCH | Ethernet | gem0-reset | 0x0 | expected: 0x0 | PS reset controls only, not internal PL resets
+INFO | MIO / EMIO | mio | 54 MIO; 0 pin warning(s); GPIO clock gated; GPIO MMIO not read | expected: Mux inventory | MIO setup does not prove package/PCB routing
+MATCH | Linux consistency | iomem | AXI 20 / Driver 20 lines | expected: Exact /proc/iomem text | No bus reads
+MATCH | Linux consistency | dt-links | 35/35 exact links; 35 driver of_node links | expected: 35 DT links | Exact bus/device/path/driver, not device name inference
+MATCH | Linux consistency | registered | 25/25 | expected: Bound drivers registered on same bus | UNBOUND is not necessarily a defect
+MATCH | Linux consistency | axi-dt | 121/121 projected properties; 0 absent nodes | expected: AXI DT projection agrees with full DT | Only properties captured by AXI; not proof of full tree equality
+INFO | Ethernet | gem0-dt | /amba/ethernet@e000b000 | phy-mode=['mii'] | macb | expected: GEM0 DT declaration | MII interface mode distinct from EMIO routing; binding not a network test
+UNKNOWN | Design / DT | design-0 | No translated overlap observed | expected: AXI GPIO 0x41200000+0x10000 | Range-only match; absence or partial overlap does not prove hardware absence
+REVIEW | Design / DT | legacy-09fd9099b8fc0a9d | /amba_pl/axi_bram_ctrl@40000000 0x40000000+0x2000 okay (implicit) | expected: No overlap with selected design | DT declaration not covered by known design; no MMIO probe
+REVIEW | Design / DT | legacy-e504d62da97e54a9 | /amba_pl/serial@42c00000 0x42C00000+0x10000 okay | expected: No overlap with selected design | DT declaration not covered by known design; no MMIO probe
+UNKNOWN | Design / Linux resources | resource-0 | No overlap in /proc/iomem | expected: AXI GPIO | Linux resource metadata, not proof of AXI response
