@@ -1,5 +1,7 @@
 # EBAZ-29. Собственный Device Tree для ETH125
 
+**31.12.2026 · [EBAZ-29 • Часть 6. Два Cortex-A9 и CPU Affinity](../labs/EBAZ-29/part-6/README.md)** · [ZIP](../labs/EBAZ-29/part-6/EBAZ-29-part6.zip) · [SHA256](../labs/EBAZ-29/part-6/EBAZ-29-part6.zip.sha256) · [Протокол](../labs/EBAZ-29/part-6/BOARD_RU.md) · [Повторение](../labs/EBAZ-29/part-6/REPRODUCE.md) · [MOD-01 XADC](../labs/EBAZ-29/part-6/MOD-01.md)
+
 **31.12.2026 · [EBAZ-29 • Часть 5. Кеш Cortex-A9, PL310 и SCU](../labs/EBAZ-29/part-5/README.md)** · [ZIP](../labs/EBAZ-29/part-5/EBAZ-29-part5.zip) · [SHA256](../labs/EBAZ-29/part-5/EBAZ-29-part5.zip.sha256) · [Протокол](../labs/EBAZ-29/part-5/BOARD_RU.md) · [Повторение](../labs/EBAZ-29/part-5/REPRODUCE.md)
 
 **30.12.2026 · [EBAZ-29 • Часть 4. Два ядра ARM Cortex-A9](../labs/EBAZ-29/part-4/README.md)** · [Видео](https://youtu.be/gmu0L0Mgf1U) · [ZIP](../labs/EBAZ-29/part-4/EBAZ-29-part4.zip) · [SHA256](../labs/EBAZ-29/part-4/EBAZ-29-part4.zip.sha256) · [Протокол](../labs/EBAZ-29/part-4/BOARD_RU.md) · [Повторение](../labs/EBAZ-29/part-4/REPRODUCE.md)
