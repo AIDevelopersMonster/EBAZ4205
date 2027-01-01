@@ -1,0 +1,17 @@
+model=KonSol EBAZ4205 ETH125 v1.2
+bus=simple-bus
+address=00000001
+size=00000001
+ranges=
+gem=e000b00000001000
+slcr=f800000000001000
+slcr_ranges=
+clkc=0000010000000100
+device=/sys/devices/soc0/amba/e000b000.ethernet
+driver=/sys/bus/platform/drivers/macb
+node=/sys/firmware/devicetree/base/amba/ethernet@e000b000
+e000b000-e000bfff : /amba/ethernet@e000b000
+zynq_clock_init: clkc starts at d0802100
+Zynq clock init
+0xd0802000-0xd0804000    8192 of_iomap+0x2c/0x34 phys=f8000000 ioremap
+0xd0804000-0xd0806000    8192 of_syscon_register+0x90/0x1cc phys=f8000000 ioremap
