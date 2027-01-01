@@ -1,0 +1,72 @@
+{
+  "base": 4160749568,
+  "bindings": {
+    "clkc@100": [
+      "100.clkc",
+      "UNBOUND"
+    ],
+    "pinctrl@700": [
+      "700.pinctrl",
+      "zynq-pinctrl"
+    ],
+    "rstc@200": [
+      "200.rstc",
+      "reset_zynq"
+    ],
+    "slcr@f8000000": [
+      "f8000000.slcr",
+      "UNBOUND"
+    ]
+  },
+  "config": [
+    "CONFIG_REGMAP=y",
+    "CONFIG_REGMAP_MMIO=y",
+    "CONFIG_MFD_SYSCON=y",
+    "# CONFIG_DEBUG_FS is not set"
+  ],
+  "dt_pass": true,
+  "maps": {
+    "of_iomap": [
+      3498057728
+    ],
+    "of_syscon_register": [
+      3498065920
+    ]
+  },
+  "model": "KonSol EBAZ4205 ETH125 v1.2",
+  "phandle": "00000004",
+  "rows": [
+    {
+      "end": 4160750079,
+      "kind": "of_iomap",
+      "length": 256,
+      "name": "clkc@100",
+      "off": 256,
+      "ref": null,
+      "start": 4160749824,
+      "va": 3498057984
+    },
+    {
+      "end": 4160750151,
+      "kind": "of_syscon_register",
+      "length": 72,
+      "name": "rstc@200",
+      "off": 512,
+      "ref": "00000004",
+      "start": 4160750080,
+      "va": 3498066432
+    },
+    {
+      "end": 4160751871,
+      "kind": "of_syscon_register",
+      "length": 512,
+      "name": "pinctrl@700",
+      "off": 1792,
+      "ref": "00000004",
+      "start": 4160751360,
+      "va": 3498067712
+    }
+  ],
+  "size": 4096,
+  "warnings": []
+}

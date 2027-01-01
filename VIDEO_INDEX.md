@@ -1,5 +1,7 @@
 # EBAZ4205 — видеолетопись / Video index
 
+**[EBAZ-29.12 · SLCR Inspector и KonSol v1.7.0](labs/EBAZ-29/part-12/README.md)** · [Видео](https://youtu.be/ih831w2juK0) · [KonSol](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-12/KonSol_EBAZ_Loader_v1.7.0.zip) · [Лабораторная ZIP](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-12/EBAZ-29.12.zip) · SYSCON / REGMAP, DT v1.2.
+
 **[EBAZ-29.11 · GIC и KonSol v1.6.1](labs/EBAZ-29/part-11/README.md)** · [Видео](https://youtu.be/f0X6CPEMMRc) · [KonSol](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-11/KonSol_EBAZ_Loader_v1.6.1.zip) · [Лабораторная ZIP](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-11/EBAZ-29.11.zip) · eth0 CPU0 → CPU1 → CPU0, DT v1.2 без изменений.
 
 **[EBAZ-29.10 · Шина AMBA в Device Tree v1.2](labs/EBAZ-29/part-10/README.md)** · simple-bus, ranges, Ethernet, SLCR и CLKC · [ZIP](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-10/EBAZ-29.10.zip) · [Проверка SSH и офлайн](labs/EBAZ-29/part-10/check.py)

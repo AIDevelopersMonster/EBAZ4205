@@ -1,0 +1,989 @@
+{
+  "document": "UG585 v1.15",
+  "registers": [
+    {
+      "name": "PSS_RST_CTRL",
+      "address": "0xF8000200",
+      "reset": "0x00000000",
+      "fields": [
+        {
+          "name": "SOFT_RST",
+          "hi": 0,
+          "lo": 0,
+          "access": "rw",
+          "reset": 0,
+          "kind": "pulse"
+        }
+      ],
+      "reserved": [
+        {
+          "name": "reserved",
+          "hi": 31,
+          "lo": 1,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        }
+      ],
+      "source": "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-PSS_RST_CTRL-Details"
+    },
+    {
+      "name": "DDR_RST_CTRL",
+      "address": "0xF8000204",
+      "reset": "0x00000000",
+      "fields": [
+        {
+          "name": "DDR_RST",
+          "hi": 0,
+          "lo": 0,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        }
+      ],
+      "reserved": [
+        {
+          "name": "reserved",
+          "hi": 31,
+          "lo": 1,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        }
+      ],
+      "source": "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-DDR_RST_CTRL-Details"
+    },
+    {
+      "name": "TOPSW_RST_CTRL",
+      "address": "0xF8000208",
+      "reset": "0x00000000",
+      "fields": [
+        {
+          "name": "TOPSW_RST",
+          "hi": 0,
+          "lo": 0,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        }
+      ],
+      "reserved": [
+        {
+          "name": "reserved",
+          "hi": 31,
+          "lo": 1,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        }
+      ],
+      "source": "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-TOPSW_RST_CTRL-Details"
+    },
+    {
+      "name": "DMAC_RST_CTRL",
+      "address": "0xF800020C",
+      "reset": "0x00000000",
+      "fields": [
+        {
+          "name": "DMAC_RST",
+          "hi": 0,
+          "lo": 0,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        }
+      ],
+      "reserved": [
+        {
+          "name": "reserved",
+          "hi": 31,
+          "lo": 1,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        }
+      ],
+      "source": "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-DMAC_RST_CTRL-Details"
+    },
+    {
+      "name": "USB_RST_CTRL",
+      "address": "0xF8000210",
+      "reset": "0x00000000",
+      "fields": [
+        {
+          "name": "USB1_CPU1X_RST",
+          "hi": 1,
+          "lo": 1,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        },
+        {
+          "name": "USB0_CPU1X_RST",
+          "hi": 0,
+          "lo": 0,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        }
+      ],
+      "reserved": [
+        {
+          "name": "reserved",
+          "hi": 31,
+          "lo": 2,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        }
+      ],
+      "source": "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-USB_RST_CTRL-Details"
+    },
+    {
+      "name": "GEM_RST_CTRL",
+      "address": "0xF8000214",
+      "reset": "0x00000000",
+      "fields": [
+        {
+          "name": "GEM1_REF_RST",
+          "hi": 7,
+          "lo": 7,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        },
+        {
+          "name": "GEM0_REF_RST",
+          "hi": 6,
+          "lo": 6,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        },
+        {
+          "name": "GEM1_RX_RST",
+          "hi": 5,
+          "lo": 5,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        },
+        {
+          "name": "GEM0_RX_RST",
+          "hi": 4,
+          "lo": 4,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        },
+        {
+          "name": "GEM1_CPU1X_RST",
+          "hi": 1,
+          "lo": 1,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        },
+        {
+          "name": "GEM0_CPU1X_RST",
+          "hi": 0,
+          "lo": 0,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        }
+      ],
+      "reserved": [
+        {
+          "name": "reserved",
+          "hi": 31,
+          "lo": 8,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        },
+        {
+          "name": "reserved",
+          "hi": 3,
+          "lo": 2,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        }
+      ],
+      "source": "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-GEM_RST_CTRL-Details"
+    },
+    {
+      "name": "SDIO_RST_CTRL",
+      "address": "0xF8000218",
+      "reset": "0x00000000",
+      "fields": [
+        {
+          "name": "SDIO1_REF_RST",
+          "hi": 5,
+          "lo": 5,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        },
+        {
+          "name": "SDIO0_REF_RST",
+          "hi": 4,
+          "lo": 4,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        },
+        {
+          "name": "SDIO1_CPU1X_RST",
+          "hi": 1,
+          "lo": 1,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        },
+        {
+          "name": "SDIO0_CPU1X_RST",
+          "hi": 0,
+          "lo": 0,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        }
+      ],
+      "reserved": [
+        {
+          "name": "reserved",
+          "hi": 31,
+          "lo": 6,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        },
+        {
+          "name": "reserved",
+          "hi": 3,
+          "lo": 2,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        }
+      ],
+      "source": "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-SDIO_RST_CTRL-Details"
+    },
+    {
+      "name": "SPI_RST_CTRL",
+      "address": "0xF800021C",
+      "reset": "0x00000000",
+      "fields": [
+        {
+          "name": "SPI1_REF_RST",
+          "hi": 3,
+          "lo": 3,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        },
+        {
+          "name": "SPI0_REF_RST",
+          "hi": 2,
+          "lo": 2,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        },
+        {
+          "name": "SPI1_CPU1X_RST",
+          "hi": 1,
+          "lo": 1,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        },
+        {
+          "name": "SPI0_CPU1X_RST",
+          "hi": 0,
+          "lo": 0,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        }
+      ],
+      "reserved": [
+        {
+          "name": "reserved",
+          "hi": 31,
+          "lo": 4,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        }
+      ],
+      "source": "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-SPI_RST_CTRL-Details"
+    },
+    {
+      "name": "CAN_RST_CTRL",
+      "address": "0xF8000220",
+      "reset": "0x00000000",
+      "fields": [
+        {
+          "name": "CAN1_CPU1X_RST",
+          "hi": 1,
+          "lo": 1,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        },
+        {
+          "name": "CAN0_CPU1X_RST",
+          "hi": 0,
+          "lo": 0,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        }
+      ],
+      "reserved": [
+        {
+          "name": "reserved",
+          "hi": 31,
+          "lo": 4,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        },
+        {
+          "name": "reserved",
+          "hi": 3,
+          "lo": 3,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": false
+        },
+        {
+          "name": "reserved",
+          "hi": 2,
+          "lo": 2,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": false
+        }
+      ],
+      "source": "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-CAN_RST_CTRL-Details"
+    },
+    {
+      "name": "I2C_RST_CTRL",
+      "address": "0xF8000224",
+      "reset": "0x00000000",
+      "fields": [
+        {
+          "name": "I2C1_CPU1X_RST",
+          "hi": 1,
+          "lo": 1,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        },
+        {
+          "name": "I2C0_CPU1X_RST",
+          "hi": 0,
+          "lo": 0,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        }
+      ],
+      "reserved": [
+        {
+          "name": "reserved",
+          "hi": 31,
+          "lo": 2,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        }
+      ],
+      "source": "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-I2C_RST_CTRL-Details"
+    },
+    {
+      "name": "UART_RST_CTRL",
+      "address": "0xF8000228",
+      "reset": "0x00000000",
+      "fields": [
+        {
+          "name": "UART1_REF_RST",
+          "hi": 3,
+          "lo": 3,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        },
+        {
+          "name": "UART0_REF_RST",
+          "hi": 2,
+          "lo": 2,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        },
+        {
+          "name": "UART1_CPU1X_RST",
+          "hi": 1,
+          "lo": 1,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        },
+        {
+          "name": "UART0_CPU1X_RST",
+          "hi": 0,
+          "lo": 0,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        }
+      ],
+      "reserved": [
+        {
+          "name": "reserved",
+          "hi": 31,
+          "lo": 4,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        }
+      ],
+      "source": "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-UART_RST_CTRL-Details"
+    },
+    {
+      "name": "GPIO_RST_CTRL",
+      "address": "0xF800022C",
+      "reset": "0x00000000",
+      "fields": [
+        {
+          "name": "GPIO_CPU1X_RST",
+          "hi": 0,
+          "lo": 0,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        }
+      ],
+      "reserved": [
+        {
+          "name": "reserved",
+          "hi": 31,
+          "lo": 1,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        }
+      ],
+      "source": "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-GPIO_RST_CTRL-Details"
+    },
+    {
+      "name": "LQSPI_RST_CTRL",
+      "address": "0xF8000230",
+      "reset": "0x00000000",
+      "fields": [
+        {
+          "name": "QSPI_REF_RST",
+          "hi": 1,
+          "lo": 1,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        },
+        {
+          "name": "LQSPI_CPU1X_RST",
+          "hi": 0,
+          "lo": 0,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        }
+      ],
+      "reserved": [
+        {
+          "name": "reserved",
+          "hi": 31,
+          "lo": 2,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        }
+      ],
+      "source": "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-LQSPI_RST_CTRL-Details"
+    },
+    {
+      "name": "SMC_RST_CTRL",
+      "address": "0xF8000234",
+      "reset": "0x00000000",
+      "fields": [
+        {
+          "name": "SMC_REF_RST",
+          "hi": 1,
+          "lo": 1,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        },
+        {
+          "name": "SMC_CPU1X_RST",
+          "hi": 0,
+          "lo": 0,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        }
+      ],
+      "reserved": [
+        {
+          "name": "reserved",
+          "hi": 31,
+          "lo": 2,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        }
+      ],
+      "source": "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-SMC_RST_CTRL-Details"
+    },
+    {
+      "name": "OCM_RST_CTRL",
+      "address": "0xF8000238",
+      "reset": "0x00000000",
+      "fields": [
+        {
+          "name": "OCM_RST",
+          "hi": 0,
+          "lo": 0,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        }
+      ],
+      "reserved": [
+        {
+          "name": "reserved",
+          "hi": 31,
+          "lo": 1,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        }
+      ],
+      "source": "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-OCM_RST_CTRL-Details"
+    },
+    {
+      "name": "FPGA_RST_CTRL",
+      "address": "0xF8000240",
+      "reset": "0x01F33F0F",
+      "fields": [
+        {
+          "name": "FPGA3_OUT_RST",
+          "hi": 3,
+          "lo": 3,
+          "access": "rw",
+          "reset": 1,
+          "kind": "reset"
+        },
+        {
+          "name": "FPGA2_OUT_RST",
+          "hi": 2,
+          "lo": 2,
+          "access": "rw",
+          "reset": 1,
+          "kind": "reset"
+        },
+        {
+          "name": "FPGA1_OUT_RST",
+          "hi": 1,
+          "lo": 1,
+          "access": "rw",
+          "reset": 1,
+          "kind": "reset"
+        },
+        {
+          "name": "FPGA0_OUT_RST",
+          "hi": 0,
+          "lo": 0,
+          "access": "rw",
+          "reset": 1,
+          "kind": "reset"
+        }
+      ],
+      "reserved": [
+        {
+          "name": "reserved",
+          "hi": 31,
+          "lo": 25,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        },
+        {
+          "name": "reserved",
+          "hi": 24,
+          "lo": 24,
+          "access": "rw",
+          "reset": 1,
+          "read_zero": false
+        },
+        {
+          "name": "reserved",
+          "hi": 23,
+          "lo": 23,
+          "access": "rw",
+          "reset": 1,
+          "read_zero": false
+        },
+        {
+          "name": "reserved",
+          "hi": 22,
+          "lo": 22,
+          "access": "rw",
+          "reset": 1,
+          "read_zero": false
+        },
+        {
+          "name": "reserved",
+          "hi": 21,
+          "lo": 21,
+          "access": "rw",
+          "reset": 1,
+          "read_zero": false
+        },
+        {
+          "name": "reserved",
+          "hi": 20,
+          "lo": 20,
+          "access": "rw",
+          "reset": 1,
+          "read_zero": false
+        },
+        {
+          "name": "reserved",
+          "hi": 19,
+          "lo": 18,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        },
+        {
+          "name": "reserved",
+          "hi": 17,
+          "lo": 17,
+          "access": "rw",
+          "reset": 1,
+          "read_zero": false
+        },
+        {
+          "name": "reserved",
+          "hi": 16,
+          "lo": 16,
+          "access": "rw",
+          "reset": 1,
+          "read_zero": false
+        },
+        {
+          "name": "reserved",
+          "hi": 15,
+          "lo": 14,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        },
+        {
+          "name": "reserved",
+          "hi": 13,
+          "lo": 13,
+          "access": "rw",
+          "reset": 1,
+          "read_zero": false
+        },
+        {
+          "name": "reserved",
+          "hi": 12,
+          "lo": 12,
+          "access": "rw",
+          "reset": 1,
+          "read_zero": false
+        },
+        {
+          "name": "reserved",
+          "hi": 11,
+          "lo": 11,
+          "access": "rw",
+          "reset": 1,
+          "read_zero": false
+        },
+        {
+          "name": "reserved",
+          "hi": 10,
+          "lo": 10,
+          "access": "rw",
+          "reset": 1,
+          "read_zero": false
+        },
+        {
+          "name": "reserved",
+          "hi": 9,
+          "lo": 9,
+          "access": "rw",
+          "reset": 1,
+          "read_zero": false
+        },
+        {
+          "name": "reserved",
+          "hi": 8,
+          "lo": 8,
+          "access": "rw",
+          "reset": 1,
+          "read_zero": false
+        },
+        {
+          "name": "reserved",
+          "hi": 7,
+          "lo": 4,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        }
+      ],
+      "source": "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-FPGA_RST_CTRL-Details"
+    },
+    {
+      "name": "A9_CPU_RST_CTRL",
+      "address": "0xF8000244",
+      "reset": "0x00000000",
+      "fields": [
+        {
+          "name": "PERI_RST",
+          "hi": 8,
+          "lo": 8,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        },
+        {
+          "name": "A9_CLKSTOP1",
+          "hi": 5,
+          "lo": 5,
+          "access": "rw",
+          "reset": 0,
+          "kind": "clock_stop"
+        },
+        {
+          "name": "A9_CLKSTOP0",
+          "hi": 4,
+          "lo": 4,
+          "access": "rw",
+          "reset": 0,
+          "kind": "clock_stop"
+        },
+        {
+          "name": "A9_RST1",
+          "hi": 1,
+          "lo": 1,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        },
+        {
+          "name": "A9_RST0",
+          "hi": 0,
+          "lo": 0,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reset"
+        }
+      ],
+      "reserved": [
+        {
+          "name": "reserved",
+          "hi": 31,
+          "lo": 9,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        },
+        {
+          "name": "reserved",
+          "hi": 7,
+          "lo": 6,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        },
+        {
+          "name": "reserved",
+          "hi": 3,
+          "lo": 2,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        }
+      ],
+      "source": "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-A9_CPU_RST_CTRL-Details"
+    },
+    {
+      "name": "RS_AWDT_CTRL",
+      "address": "0xF800024C",
+      "reset": "0x00000000",
+      "fields": [
+        {
+          "name": "CTRL1",
+          "hi": 1,
+          "lo": 1,
+          "access": "rw",
+          "reset": 0,
+          "kind": "route"
+        },
+        {
+          "name": "CTRL0",
+          "hi": 0,
+          "lo": 0,
+          "access": "rw",
+          "reset": 0,
+          "kind": "route"
+        }
+      ],
+      "reserved": [
+        {
+          "name": "reserved",
+          "hi": 31,
+          "lo": 2,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        }
+      ],
+      "source": "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-RS_AWDT_CTRL-Details"
+    },
+    {
+      "name": "REBOOT_STATUS",
+      "address": "0xF8000258",
+      "reset": "0x00400000",
+      "fields": [
+        {
+          "name": "REBOOT_STATE",
+          "hi": 31,
+          "lo": 24,
+          "access": "rw",
+          "reset": 0,
+          "kind": "value"
+        },
+        {
+          "name": "POR",
+          "hi": 22,
+          "lo": 22,
+          "access": "rw",
+          "reset": 1,
+          "kind": "reason"
+        },
+        {
+          "name": "SRST_B",
+          "hi": 21,
+          "lo": 21,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reason"
+        },
+        {
+          "name": "DBG_RST",
+          "hi": 20,
+          "lo": 20,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reason"
+        },
+        {
+          "name": "SLC_RST",
+          "hi": 19,
+          "lo": 19,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reason"
+        },
+        {
+          "name": "AWDT1_RST",
+          "hi": 18,
+          "lo": 18,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reason"
+        },
+        {
+          "name": "AWDT0_RST",
+          "hi": 17,
+          "lo": 17,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reason"
+        },
+        {
+          "name": "SWDT_RST",
+          "hi": 16,
+          "lo": 16,
+          "access": "rw",
+          "reset": 0,
+          "kind": "reason"
+        },
+        {
+          "name": "BOOTROM_ERROR_CODE",
+          "hi": 15,
+          "lo": 0,
+          "access": "rw",
+          "reset": 0,
+          "kind": "value"
+        }
+      ],
+      "reserved": [
+        {
+          "name": "reserved",
+          "hi": 23,
+          "lo": 23,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": false
+        }
+      ],
+      "source": "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-REBOOT_STATUS-Details"
+    },
+    {
+      "name": "BOOT_MODE",
+      "address": "0xF800025C",
+      "reset": null,
+      "fields": [
+        {
+          "name": "PLL_BYPASS",
+          "hi": 4,
+          "lo": 4,
+          "access": "ro",
+          "reset": 0,
+          "kind": "strap"
+        },
+        {
+          "name": "BOOT_MODE",
+          "hi": 3,
+          "lo": 0,
+          "access": "ro",
+          "reset": null,
+          "kind": "strap"
+        }
+      ],
+      "reserved": [
+        {
+          "name": "reserved",
+          "hi": 31,
+          "lo": 5,
+          "access": "rw",
+          "reset": 0,
+          "read_zero": true
+        }
+      ],
+      "source": "https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-BOOT_MODE-Details"
+    }
+  ]
+}
