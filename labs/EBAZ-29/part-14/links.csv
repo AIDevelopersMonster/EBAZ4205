@@ -1,0 +1,47 @@
+path,index,pin,id,clock,status
+/amba/adc@f8007100,0,clocks[0],12,pcap,okay (implicit)
+/amba/can@e0008000,0,can_clk,19,can0,disabled
+/amba/can@e0008000,1,pclk,36,can0_aper,disabled
+/amba/can@e0009000,0,can_clk,20,can1,disabled
+/amba/can@e0009000,1,pclk,37,can1_aper,disabled
+/amba/devcfg@f8007000,0,ref_clk,12,pcap,okay (implicit)
+/amba/devcfg@f8007000,1,fclk0,15,fclk0,okay (implicit)
+/amba/devcfg@f8007000,2,fclk1,16,fclk1,okay (implicit)
+/amba/devcfg@f8007000,3,fclk2,17,fclk2,okay (implicit)
+/amba/devcfg@f8007000,4,fclk3,18,fclk3,okay (implicit)
+/amba/dmac@f8003000,0,apb_pclk,27,dma,okay (implicit)
+/amba/ethernet@e000b000,0,pclk,30,gem0_aper,okay
+/amba/ethernet@e000b000,1,hclk,30,gem0_aper,okay
+/amba/ethernet@e000b000,2,tx_clk,13,gem0,okay
+/amba/ethernet@e000c000,0,pclk,31,gem1_aper,disabled
+/amba/ethernet@e000c000,1,hclk,31,gem1_aper,disabled
+/amba/ethernet@e000c000,2,tx_clk,14,gem1,disabled
+/amba/gpio@e000a000,0,clocks[0],42,gpio_aper,okay (implicit)
+/amba/i2c@e0004000,0,clocks[0],38,i2c0_aper,okay
+/amba/i2c@e0005000,0,clocks[0],39,i2c1_aper,disabled
+/amba/memory-controller@e000e000,0,memclk,11,smc,okay
+/amba/memory-controller@e000e000,1,aclk,44,smc_aper,okay
+/amba/sdhci@e0100000,0,clk_xin,21,sdio0,okay
+/amba/sdhci@e0100000,1,clk_ahb,32,sdio0_aper,okay
+/amba/sdhci@e0101000,0,clk_xin,22,sdio1,disabled
+/amba/sdhci@e0101000,1,clk_ahb,33,sdio1_aper,disabled
+/amba/serial@e0000000,0,uart_clk,23,uart0,okay
+/amba/serial@e0000000,1,pclk,40,uart0_aper,okay
+/amba/serial@e0001000,0,uart_clk,24,uart1,okay
+/amba/serial@e0001000,1,pclk,41,uart1_aper,okay
+/amba/spi@e0006000,0,ref_clk,25,spi0,disabled
+/amba/spi@e0006000,1,pclk,34,spi0_aper,disabled
+/amba/spi@e0007000,0,ref_clk,26,spi1,okay
+/amba/spi@e0007000,1,pclk,35,spi1_aper,okay
+/amba/spi@e000d000,0,ref_clk,10,lqspi,disabled
+/amba/spi@e000d000,1,pclk,43,lqspi_aper,disabled
+/amba/timer@f8001000,0,clocks[0],6,cpu_1x,okay (implicit)
+/amba/timer@f8002000,0,clocks[0],6,cpu_1x,okay (implicit)
+/amba/timer@f8f00200,0,clocks[0],4,cpu_3or2x,okay (implicit)
+/amba/timer@f8f00600,0,clocks[0],4,cpu_3or2x,okay (implicit)
+/amba/usb@e0002000,0,clocks[0],28,usb0_aper,disabled
+/amba/usb@e0003000,0,clocks[0],29,usb1_aper,disabled
+/amba/watchdog@f8005000,0,clocks[0],45,swdt,okay
+/amba_pl/serial@42c00000,0,ref_clk,0,armpll,okay
+/cpus/cpu@0,0,clocks[0],3,cpu_6or4x,okay (implicit)
+/cpus/cpu@1,0,clocks[0],3,cpu_6or4x,okay (implicit)
