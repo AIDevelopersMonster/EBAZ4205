@@ -1,0 +1,83 @@
+{
+  "schema": "konsol-dt-v1",
+  "source": "Offline demo (synthetic; not EBAZ hardware)",
+  "captured_at": "synthetic",
+  "dt_root": "/sys/firmware/devicetree/base",
+  "nodes": {
+    "/": {
+      "#address-cells": "00000001",
+      "#size-cells": "00000001",
+      "compatible": "73796e7468657469632c6669787475726500786c6e782c7a796e712d3730303000"
+    },
+    "/amba": {
+      "#address-cells": "00000001",
+      "#size-cells": "00000001",
+      "ranges": "",
+      "interrupt-parent": "00000002"
+    },
+    "/amba/clk@0": {
+      "phandle": "00000001",
+      "#clock-cells": "00000001",
+      "compatible": "666978747572652c636c6f636b00"
+    },
+    "/amba/intc@1000": {
+      "phandle": "00000002",
+      "#interrupt-cells": "00000003",
+      "interrupt-controller": ""
+    },
+    "/amba/gpio@2000": {
+      "phandle": "00000003",
+      "#gpio-cells": "00000002",
+      "gpio-controller": ""
+    },
+    "/amba/reset@3000": {
+      "linux,phandle": "00000004",
+      "#reset-cells": "00000001"
+    },
+    "/amba/serial@e0001000": {
+      "reg": "e000100000001000",
+      "status": "6f6b617900",
+      "compatible": "63646e732c756172742d7231703800",
+      "clocks": "00000001000000110000000100000012",
+      "resets": "0000000400000002",
+      "interrupts": "000000000000003200000004",
+      "interrupts-extended": "00000002000000000000003200000004",
+      "reset-gpios": "000000030000000500000001",
+      "binary-test": "00ff00"
+    },
+    "/amba_pl": {
+      "#address-cells": "00000002",
+      "#size-cells": "00000001",
+      "ranges": "00000000000000004000000010000000"
+    },
+    "/amba_pl/gpio@0": {
+      "reg": "000000000120000000010000",
+      "status": "64697361626c656400"
+    },
+    "/aliases": {
+      "serial0": "2f616d62612f73657269616c40653030303130303000"
+    },
+    "/chosen": {
+      "bootargs": "636f6e736f6c653d7474795053302c31313532303000",
+      "empty": ""
+    }
+  },
+  "drivers": [
+    {
+      "path": "/amba/serial@e0001000",
+      "bus": "platform",
+      "device": "e0001000.serial",
+      "driver": "xuartps"
+    },
+    {
+      "path": "/amba/gpio@2000",
+      "bus": "platform",
+      "device": "2000.gpio",
+      "driver": "UNBOUND"
+    }
+  ],
+  "transport": "SSH DIRECT; host SHA256; non-atomic",
+  "wire_bytes": 2218,
+  "wire_sha256": "93317c0b5deb3eb446988657261ceec09d72233acb68d4f61c389e6ce0e46f1b",
+  "content_sha256": "150dc08aa22659fb6f9eac3b845fd820577a6aea253ab2e61366a5ee9f5a71cd"
+}

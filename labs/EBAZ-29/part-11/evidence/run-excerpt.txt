@@ -1,0 +1,24 @@
+DIAG uid=0 original_devmem=missing
+DIAG reader=/sbin/devmem
+TYPER 0x0000FC22
+FRAME BEFORE 148 3 0x01010101
+148:     115540        131     GIC-0  54 Level     eth0
+Err:          0
+END
+FRAME CPU1 148 2 0x01020101
+148:     115544        135     GIC-0  54 Level     eth0
+Err:          0
+END
+SSH sample 1
+SSH sample 2
+SSH sample 3
+SSH sample 4
+SSH sample 5
+FRAME AFTER 148 2 0x01020101
+148:     115544        159     GIC-0  54 Level     eth0
+Err:          0
+END
+FRAME RESTORED 148 3 0x01010101
+148:     115547        163     GIC-0  54 Level     eth0
+Err:          0
+END

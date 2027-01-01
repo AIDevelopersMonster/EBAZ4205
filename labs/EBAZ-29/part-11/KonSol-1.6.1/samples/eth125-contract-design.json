@@ -1,0 +1,12 @@
+{
+  "schema": "konsol-design-reference-v1",
+  "name": "ETH125 historical reference",
+  "provenance": "EBAZ28 BT125 design and published hardware evidence; selected historical design, not a live bitstream identity",
+  "fclk0_hz": 125000000,
+  "gem0_route": "EMIO",
+  "bitstream_crc32": "F43B51FE",
+  "bitstream_sha256": "1719f592387f7a1867dac3a34e2408827a682af0379ae016895bd466d79c7e5d",
+  "regions": [
+    {"name": "AXI GPIO", "base": "0x41200000", "size": "0x10000", "kind": "axi_gpio"}
+  ]
+}

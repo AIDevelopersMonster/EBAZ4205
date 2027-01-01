@@ -1,0 +1,33 @@
+DIAG uid=0 original_devmem=missing
+DIAG reader=/sbin/devmem
+TYPER 0x0000FC22
+FRAME BEFORE 148 3 0x01010101
+           CPU0       CPU1       
+ 16:          0          0     GIC-0  27 Edge      gt
+ 17:          0          0     GIC-0  43 Level     ttc_clockevent
+ 18:     250440      21494     GIC-0  29 Edge      twd
+ 21:         43          0     GIC-0  39 Level     f8007100.adc
+141:          1          0     GIC-0  57 Level     cdns-i2c
+143:          0          0     GIC-0  35 Level     f800c000.ocmc
+145:         36          0     GIC-0  82 Level     xuartps
+146:          0          0     GIC-0  81 Level     e0007000.spi
+148:     114329        131     GIC-0  54 Level     eth0
+149:         61          0     GIC-0  56 Level     mmc0
+150:          0          0     GIC-0  45 Level     f8003000.dmac
+151:          0          0     GIC-0  46 Level     f8003000.dmac
+152:          0          0     GIC-0  47 Level     f8003000.dmac
+153:          0          0     GIC-0  48 Level     f8003000.dmac
+154:          0          0     GIC-0  49 Level     f8003000.dmac
+155:          0          0     GIC-0  72 Level     f8003000.dmac
+156:          0          0     GIC-0  73 Level     f8003000.dmac
+157:          0          0     GIC-0  74 Level     f8003000.dmac
+158:          0          0     GIC-0  75 Level     f8003000.dmac
+159:          0          0     GIC-0  40 Level     f8007000.devcfg
+IPI1:          0          0  Timer broadcast interrupts
+IPI2:       7442       9835  Rescheduling interrupts
+IPI3:         20         39  Function call interrupts
+IPI4:          0          0  CPU stop interrupts
+IPI5:          1          0  IRQ work interrupts
+IPI6:          0          0  completion interrupts
+Err:          0
+END

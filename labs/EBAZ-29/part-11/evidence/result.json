@@ -1,0 +1,81 @@
+{
+  "source": "run-excerpt.txt",
+  "status": "PASS",
+  "linux_irq": 148,
+  "gic_id": 54,
+  "delta_cpu0": 0,
+  "delta_cpu1": 24,
+  "checks": {
+    "typer": true,
+    "route": true,
+    "unchanged_neighbors": true,
+    "no_errors": true,
+    "counters": true
+  },
+  "frames": [
+    {
+      "stage": "BEFORE",
+      "irq": 148,
+      "mask": 3,
+      "reg": "0x01010101",
+      "target": 1,
+      "rows": {
+        "148": [
+          54,
+          "eth0",
+          "Level",
+          115540,
+          131
+        ]
+      }
+    },
+    {
+      "stage": "CPU1",
+      "irq": 148,
+      "mask": 2,
+      "reg": "0x01020101",
+      "target": 2,
+      "rows": {
+        "148": [
+          54,
+          "eth0",
+          "Level",
+          115544,
+          135
+        ]
+      }
+    },
+    {
+      "stage": "AFTER",
+      "irq": 148,
+      "mask": 2,
+      "reg": "0x01020101",
+      "target": 2,
+      "rows": {
+        "148": [
+          54,
+          "eth0",
+          "Level",
+          115544,
+          159
+        ]
+      }
+    },
+    {
+      "stage": "RESTORED",
+      "irq": 148,
+      "mask": 3,
+      "reg": "0x01010101",
+      "target": 1,
+      "rows": {
+        "148": [
+          54,
+          "eth0",
+          "Level",
+          115547,
+          163
+        ]
+      }
+    }
+  ]
+}
