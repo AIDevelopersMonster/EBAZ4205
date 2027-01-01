@@ -1,0 +1,673 @@
+{
+  "different_from_board": [],
+  "hz": 33333300.0,
+  "links": [
+    {
+      "id": 12,
+      "path": "/amba/adc@f8007100",
+      "pin": "clocks[0]",
+      "status": "okay (implicit)"
+    },
+    {
+      "id": 19,
+      "path": "/amba/can@e0008000",
+      "pin": "can_clk",
+      "status": "disabled"
+    },
+    {
+      "id": 36,
+      "path": "/amba/can@e0008000",
+      "pin": "pclk",
+      "status": "disabled"
+    },
+    {
+      "id": 20,
+      "path": "/amba/can@e0009000",
+      "pin": "can_clk",
+      "status": "disabled"
+    },
+    {
+      "id": 37,
+      "path": "/amba/can@e0009000",
+      "pin": "pclk",
+      "status": "disabled"
+    },
+    {
+      "id": 12,
+      "path": "/amba/devcfg@f8007000",
+      "pin": "ref_clk",
+      "status": "okay (implicit)"
+    },
+    {
+      "id": 15,
+      "path": "/amba/devcfg@f8007000",
+      "pin": "fclk0",
+      "status": "okay (implicit)"
+    },
+    {
+      "id": 16,
+      "path": "/amba/devcfg@f8007000",
+      "pin": "fclk1",
+      "status": "okay (implicit)"
+    },
+    {
+      "id": 17,
+      "path": "/amba/devcfg@f8007000",
+      "pin": "fclk2",
+      "status": "okay (implicit)"
+    },
+    {
+      "id": 18,
+      "path": "/amba/devcfg@f8007000",
+      "pin": "fclk3",
+      "status": "okay (implicit)"
+    },
+    {
+      "id": 27,
+      "path": "/amba/dmac@f8003000",
+      "pin": "apb_pclk",
+      "status": "okay (implicit)"
+    },
+    {
+      "id": 30,
+      "path": "/amba/ethernet@e000b000",
+      "pin": "pclk",
+      "status": "okay"
+    },
+    {
+      "id": 30,
+      "path": "/amba/ethernet@e000b000",
+      "pin": "hclk",
+      "status": "okay"
+    },
+    {
+      "id": 13,
+      "path": "/amba/ethernet@e000b000",
+      "pin": "tx_clk",
+      "status": "okay"
+    },
+    {
+      "id": 31,
+      "path": "/amba/ethernet@e000c000",
+      "pin": "pclk",
+      "status": "disabled"
+    },
+    {
+      "id": 31,
+      "path": "/amba/ethernet@e000c000",
+      "pin": "hclk",
+      "status": "disabled"
+    },
+    {
+      "id": 14,
+      "path": "/amba/ethernet@e000c000",
+      "pin": "tx_clk",
+      "status": "disabled"
+    },
+    {
+      "id": 42,
+      "path": "/amba/gpio@e000a000",
+      "pin": "clocks[0]",
+      "status": "okay (implicit)"
+    },
+    {
+      "id": 38,
+      "path": "/amba/i2c@e0004000",
+      "pin": "clocks[0]",
+      "status": "okay"
+    },
+    {
+      "id": 39,
+      "path": "/amba/i2c@e0005000",
+      "pin": "clocks[0]",
+      "status": "disabled"
+    },
+    {
+      "id": 11,
+      "path": "/amba/memory-controller@e000e000",
+      "pin": "memclk",
+      "status": "okay"
+    },
+    {
+      "id": 44,
+      "path": "/amba/memory-controller@e000e000",
+      "pin": "aclk",
+      "status": "okay"
+    },
+    {
+      "id": 21,
+      "path": "/amba/sdhci@e0100000",
+      "pin": "clk_xin",
+      "status": "okay"
+    },
+    {
+      "id": 32,
+      "path": "/amba/sdhci@e0100000",
+      "pin": "clk_ahb",
+      "status": "okay"
+    },
+    {
+      "id": 22,
+      "path": "/amba/sdhci@e0101000",
+      "pin": "clk_xin",
+      "status": "disabled"
+    },
+    {
+      "id": 33,
+      "path": "/amba/sdhci@e0101000",
+      "pin": "clk_ahb",
+      "status": "disabled"
+    },
+    {
+      "id": 23,
+      "path": "/amba/serial@e0000000",
+      "pin": "uart_clk",
+      "status": "okay"
+    },
+    {
+      "id": 40,
+      "path": "/amba/serial@e0000000",
+      "pin": "pclk",
+      "status": "okay"
+    },
+    {
+      "id": 24,
+      "path": "/amba/serial@e0001000",
+      "pin": "uart_clk",
+      "status": "okay"
+    },
+    {
+      "id": 41,
+      "path": "/amba/serial@e0001000",
+      "pin": "pclk",
+      "status": "okay"
+    },
+    {
+      "id": 25,
+      "path": "/amba/spi@e0006000",
+      "pin": "ref_clk",
+      "status": "disabled"
+    },
+    {
+      "id": 34,
+      "path": "/amba/spi@e0006000",
+      "pin": "pclk",
+      "status": "disabled"
+    },
+    {
+      "id": 26,
+      "path": "/amba/spi@e0007000",
+      "pin": "ref_clk",
+      "status": "okay"
+    },
+    {
+      "id": 35,
+      "path": "/amba/spi@e0007000",
+      "pin": "pclk",
+      "status": "okay"
+    },
+    {
+      "id": 10,
+      "path": "/amba/spi@e000d000",
+      "pin": "ref_clk",
+      "status": "disabled"
+    },
+    {
+      "id": 43,
+      "path": "/amba/spi@e000d000",
+      "pin": "pclk",
+      "status": "disabled"
+    },
+    {
+      "id": 6,
+      "path": "/amba/timer@f8001000",
+      "pin": "clocks[0]",
+      "status": "okay (implicit)"
+    },
+    {
+      "id": 6,
+      "path": "/amba/timer@f8002000",
+      "pin": "clocks[0]",
+      "status": "okay (implicit)"
+    },
+    {
+      "id": 4,
+      "path": "/amba/timer@f8f00200",
+      "pin": "clocks[0]",
+      "status": "okay (implicit)"
+    },
+    {
+      "id": 4,
+      "path": "/amba/timer@f8f00600",
+      "pin": "clocks[0]",
+      "status": "okay (implicit)"
+    },
+    {
+      "id": 28,
+      "path": "/amba/usb@e0002000",
+      "pin": "clocks[0]",
+      "status": "disabled"
+    },
+    {
+      "id": 29,
+      "path": "/amba/usb@e0003000",
+      "pin": "clocks[0]",
+      "status": "disabled"
+    },
+    {
+      "id": 45,
+      "path": "/amba/watchdog@f8005000",
+      "pin": "clocks[0]",
+      "status": "okay"
+    },
+    {
+      "id": 0,
+      "path": "/amba_pl/serial@42c00000",
+      "pin": "ref_clk",
+      "status": "okay"
+    },
+    {
+      "id": 3,
+      "path": "/cpus/cpu@0",
+      "pin": "clocks[0]",
+      "status": "okay (implicit)"
+    },
+    {
+      "id": 3,
+      "path": "/cpus/cpu@1",
+      "pin": "clocks[0]",
+      "status": "okay (implicit)"
+    }
+  ],
+  "model": "'KonSol EBAZ4205 ETH125 v1.2'",
+  "opp": "666.665 \u041c\u0413\u0446 \u2022 1 \u0412 | 333.332 \u041c\u0413\u0446 \u2022 1 \u0412",
+  "rows": [
+    {
+      "expr": "PS_CLK \u00d7 40",
+      "id": 0,
+      "mhz": 1333.332,
+      "name": "armpll",
+      "parent": "PS_CLK",
+      "state": "LOCKED"
+    },
+    {
+      "expr": "PS_CLK \u00d7 32",
+      "id": 1,
+      "mhz": 1066.6656,
+      "name": "ddrpll",
+      "parent": "PS_CLK",
+      "state": "LOCKED"
+    },
+    {
+      "expr": "PS_CLK \u00d7 30",
+      "id": 2,
+      "mhz": 999.999,
+      "name": "iopll",
+      "parent": "PS_CLK",
+      "state": "LOCKED"
+    },
+    {
+      "expr": "ARM / 2 / 1 \u2022 6:3:2:1",
+      "id": 3,
+      "mhz": 666.666,
+      "name": "cpu_6or4x",
+      "parent": 0,
+      "state": "ON"
+    },
+    {
+      "expr": "ARM / 2 / 2 \u2022 6:3:2:1",
+      "id": 4,
+      "mhz": 333.333,
+      "name": "cpu_3or2x",
+      "parent": 0,
+      "state": "ON"
+    },
+    {
+      "expr": "ARM / 2 / 3 \u2022 6:3:2:1",
+      "id": 5,
+      "mhz": 222.222,
+      "name": "cpu_2x",
+      "parent": 0,
+      "state": "ON"
+    },
+    {
+      "expr": "ARM / 2 / 6 \u2022 6:3:2:1",
+      "id": 6,
+      "mhz": 111.111,
+      "name": "cpu_1x",
+      "parent": 0,
+      "state": "ON"
+    },
+    {
+      "expr": "DDR / 3",
+      "id": 7,
+      "mhz": 355.5552,
+      "name": "ddr2x",
+      "parent": 1,
+      "state": "ON"
+    },
+    {
+      "expr": "DDR / 2",
+      "id": 8,
+      "mhz": 533.3328,
+      "name": "ddr3x",
+      "parent": 1,
+      "state": "ON"
+    },
+    {
+      "expr": "DDR / 15 / 7",
+      "id": 9,
+      "mhz": 10.15872,
+      "name": "dci",
+      "parent": 1,
+      "state": "ON"
+    },
+    {
+      "expr": "ARM / 40",
+      "id": 10,
+      "mhz": 33.3333,
+      "name": "lqspi",
+      "parent": 0,
+      "state": "OFF"
+    },
+    {
+      "expr": "IO / 10",
+      "id": 11,
+      "mhz": 99.9999,
+      "name": "smc",
+      "parent": 2,
+      "state": "ON"
+    },
+    {
+      "expr": "IO / 5",
+      "id": 12,
+      "mhz": 199.9998,
+      "name": "pcap",
+      "parent": 2,
+      "state": "ON"
+    },
+    {
+      "expr": "EMIO",
+      "id": 13,
+      "mhz": null,
+      "name": "gem0",
+      "parent": "EMIO",
+      "state": "EXTERNAL"
+    },
+    {
+      "expr": "IO / 60 / 0",
+      "id": 14,
+      "mhz": null,
+      "name": "gem1",
+      "parent": 2,
+      "state": "OFF"
+    },
+    {
+      "expr": "IO / 4 / 2 \u2022 DT 1",
+      "id": 15,
+      "mhz": 124.999875,
+      "name": "fclk0",
+      "parent": 2,
+      "state": "CONTINUOUS"
+    },
+    {
+      "expr": "IO / 8 / 5 \u2022 DT 1",
+      "id": 16,
+      "mhz": 24.999975,
+      "name": "fclk1",
+      "parent": 2,
+      "state": "CONTINUOUS"
+    },
+    {
+      "expr": "IO / 24 / 1 \u2022 DT 0",
+      "id": 17,
+      "mhz": 41.666625,
+      "name": "fclk2",
+      "parent": 2,
+      "state": "STOPPED"
+    },
+    {
+      "expr": "IO / 24 / 1 \u2022 DT 0",
+      "id": 18,
+      "mhz": 41.666625,
+      "name": "fclk3",
+      "parent": 2,
+      "state": "STOPPED"
+    },
+    {
+      "expr": "IO / 25 / 5",
+      "id": 19,
+      "mhz": 7.999992,
+      "name": "can0",
+      "parent": 2,
+      "state": "OFF"
+    },
+    {
+      "expr": "IO / 25 / 5",
+      "id": 20,
+      "mhz": 7.999992,
+      "name": "can1",
+      "parent": 2,
+      "state": "OFF"
+    },
+    {
+      "expr": "IO / 20",
+      "id": 21,
+      "mhz": 49.99995,
+      "name": "sdio0",
+      "parent": 2,
+      "state": "ON"
+    },
+    {
+      "expr": "IO / 20",
+      "id": 22,
+      "mhz": 49.99995,
+      "name": "sdio1",
+      "parent": 2,
+      "state": "OFF"
+    },
+    {
+      "expr": "IO / 20",
+      "id": 23,
+      "mhz": 49.99995,
+      "name": "uart0",
+      "parent": 2,
+      "state": "OFF"
+    },
+    {
+      "expr": "IO / 20",
+      "id": 24,
+      "mhz": 49.99995,
+      "name": "uart1",
+      "parent": 2,
+      "state": "ON"
+    },
+    {
+      "expr": "IO / 6",
+      "id": 25,
+      "mhz": 166.6665,
+      "name": "spi0",
+      "parent": 2,
+      "state": "OFF"
+    },
+    {
+      "expr": "IO / 6",
+      "id": 26,
+      "mhz": 166.6665,
+      "name": "spi1",
+      "parent": 2,
+      "state": "ON"
+    },
+    {
+      "expr": "CPU_2X \u2022 gate",
+      "id": 27,
+      "mhz": 222.222,
+      "name": "dma",
+      "parent": 5,
+      "state": "OFF"
+    },
+    {
+      "expr": "CPU_1X \u2022 gate",
+      "id": 28,
+      "mhz": 111.111,
+      "name": "usb0_aper",
+      "parent": 6,
+      "state": "OFF"
+    },
+    {
+      "expr": "CPU_1X \u2022 gate",
+      "id": 29,
+      "mhz": 111.111,
+      "name": "usb1_aper",
+      "parent": 6,
+      "state": "OFF"
+    },
+    {
+      "expr": "CPU_1X \u2022 gate",
+      "id": 30,
+      "mhz": 111.111,
+      "name": "gem0_aper",
+      "parent": 6,
+      "state": "ON"
+    },
+    {
+      "expr": "CPU_1X \u2022 gate",
+      "id": 31,
+      "mhz": 111.111,
+      "name": "gem1_aper",
+      "parent": 6,
+      "state": "OFF"
+    },
+    {
+      "expr": "CPU_1X \u2022 gate",
+      "id": 32,
+      "mhz": 111.111,
+      "name": "sdio0_aper",
+      "parent": 6,
+      "state": "ON"
+    },
+    {
+      "expr": "CPU_1X \u2022 gate",
+      "id": 33,
+      "mhz": 111.111,
+      "name": "sdio1_aper",
+      "parent": 6,
+      "state": "OFF"
+    },
+    {
+      "expr": "CPU_1X \u2022 gate",
+      "id": 34,
+      "mhz": 111.111,
+      "name": "spi0_aper",
+      "parent": 6,
+      "state": "OFF"
+    },
+    {
+      "expr": "CPU_1X \u2022 gate",
+      "id": 35,
+      "mhz": 111.111,
+      "name": "spi1_aper",
+      "parent": 6,
+      "state": "ON"
+    },
+    {
+      "expr": "CPU_1X \u2022 gate",
+      "id": 36,
+      "mhz": 111.111,
+      "name": "can0_aper",
+      "parent": 6,
+      "state": "OFF"
+    },
+    {
+      "expr": "CPU_1X \u2022 gate",
+      "id": 37,
+      "mhz": 111.111,
+      "name": "can1_aper",
+      "parent": 6,
+      "state": "OFF"
+    },
+    {
+      "expr": "CPU_1X \u2022 gate",
+      "id": 38,
+      "mhz": 111.111,
+      "name": "i2c0_aper",
+      "parent": 6,
+      "state": "OFF"
+    },
+    {
+      "expr": "CPU_1X \u2022 gate",
+      "id": 39,
+      "mhz": 111.111,
+      "name": "i2c1_aper",
+      "parent": 6,
+      "state": "OFF"
+    },
+    {
+      "expr": "CPU_1X \u2022 gate",
+      "id": 40,
+      "mhz": 111.111,
+      "name": "uart0_aper",
+      "parent": 6,
+      "state": "OFF"
+    },
+    {
+      "expr": "CPU_1X \u2022 gate",
+      "id": 41,
+      "mhz": 111.111,
+      "name": "uart1_aper",
+      "parent": 6,
+      "state": "ON"
+    },
+    {
+      "expr": "CPU_1X \u2022 gate",
+      "id": 42,
+      "mhz": 111.111,
+      "name": "gpio_aper",
+      "parent": 6,
+      "state": "OFF"
+    },
+    {
+      "expr": "CPU_1X \u2022 gate",
+      "id": 43,
+      "mhz": 111.111,
+      "name": "lqspi_aper",
+      "parent": 6,
+      "state": "OFF"
+    },
+    {
+      "expr": "CPU_1X \u2022 gate",
+      "id": 44,
+      "mhz": 111.111,
+      "name": "smc_aper",
+      "parent": 6,
+      "state": "ON"
+    },
+    {
+      "expr": "?",
+      "id": 45,
+      "mhz": null,
+      "name": "swdt",
+      "parent": "\u0412\u043d\u0435\u0448\u043d\u0438\u0439 / \u0443\u0442\u043e\u0447\u043d\u0438\u0442\u044c",
+      "state": "UNKNOWN"
+    },
+    {
+      "expr": "IO / 15",
+      "id": 46,
+      "mhz": 66.6666,
+      "name": "dbg_trc",
+      "parent": 2,
+      "state": "ON"
+    },
+    {
+      "expr": "CPU_1X \u2022 gate",
+      "id": 47,
+      "mhz": 111.111,
+      "name": "dbg_apb",
+      "parent": 6,
+      "state": "ON"
+    }
+  ],
+  "rx": "EMIO",
+  "source": "\u0414\u0415\u041c\u041e \u2022 \u0430\u0440\u0445\u0438\u0432 SLCR + \u043b\u043e\u043a\u0430\u043b\u044c\u043d\u044b\u0439 DT v1.2",
+  "warnings": []
+}

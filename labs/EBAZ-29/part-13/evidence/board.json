@@ -1,0 +1,13 @@
+{
+ "source":"EBAZ-29.13 manual terminal excerpts, normalized, separate reads",
+ "kernel":"4.6.0-xilinx",
+ "ps_clk_hz":33333300,
+ "registers":{
+ "0xF8000100":"0x00028000","0xF8000104":"0x00020000","0xF8000108":"0x0001E000","0xF800010C":"0x0000003F",
+ "0xF8000120":"0x1F000200","0xF8000124":"0x0C200003","0xF8000128":"0x00700F01","0xF800012C":"0x01208440",
+ "0xF8000138":"0x00000011","0xF8000140":"0x01400241","0xF8000170":"0x00200400","0xF8000180":"0x00500800",
+ "0xF8000190":"0x00101800","0xF80001A0":"0x00101800","0xF80001C4":"0x00000001"},
+ "opp_hex":"000a2c29000f424000051614000f4240",
+ "fclk_enable":3,"CONFIG_CPUFREQ_DT":false,"cpu0_cpufreq_dir":false,
+ "eth0":{"driver":"macb","mode":"mii","clocks":[1,30,1,30,1,13],"carrier":1,"speed":100,"duplex":"full","irq":148,"gic":54,"cpu_counts":[164677,198],"rx_packets":150954,"tx_packets":14161}
+}
