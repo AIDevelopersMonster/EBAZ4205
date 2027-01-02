@@ -1,0 +1,16 @@
+Checking release files
+Fresh build
+Version: DTC 1.7.2
+ebaz4205-v1.0 PASS 60 nodes 46 clocks, warnings source/decode/reverse 3 3 49
+ebaz4205-v1.1 PASS 60 nodes 46 clocks, warnings source/decode/reverse 49 3 49
+ebaz4205-v1.2 PASS 60 nodes 46 clocks, warnings source/decode/reverse 48 2 48
+eth125-v1.3 PASS 45 nodes 25 clocks, warnings source/decode/reverse 27 2 27
+eth125-v1.3-fix PASS 45 nodes 25 clocks, warnings source/decode/reverse 0 0 25
+Archived Linux PASS (MAC replaced in public copy)
+Snapshot PASS, exceptions: ['/amba/ethernet@e000b000/local-mac-address']
+PASS results/audit.json
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.006s
+
+OK

@@ -1,5 +1,7 @@
 # EBAZ4205 — справочник и лаборатория ARM + FPGA
 
+**[EBAZ-29.20 · Итоговая проверка Device Tree](labs/EBAZ-29/part-20/README.md)** · [Комплект](labs/EBAZ-29/part-20/EBAZ-29.20.zip) · [Далее](ROADMAP.md)
+
 **[EBAZ-29.19](labs/EBAZ-29/part-19/README.md) · [MIO](labs/EBAZ-29/part-19/MIO.md) · [EMIO](labs/EBAZ-29/part-19/EMIO.md)** · PINCTRL, разъёмы DATA1–DATA3 и Ethernet на базовой плате
 
 **[EBAZ-29.18 · RSTC и Reset Inspector](labs/EBAZ-29/part-18/README.md)** · [Видео](https://youtu.be/9GPXBb0OYwM) · [KonSol v1.9.1](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-18/KonSol-1.9.1.zip) · [Весь комплект](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-18/EBAZ-29.18.zip)

@@ -2,7 +2,7 @@
 
 ## Продолжение EBAZ-29 · 02.01.2027
 
-**Далее 29.20 · DT-06 и TOOL-01.** [EBAZ-29.19](labs/EBAZ-29/part-19/README.md) · [MIO](labs/EBAZ-29/part-19/MIO.md) · [EMIO](labs/EBAZ-29/part-19/EMIO.md) — завершено. Начать с фиксации исходных DTS и DTB по ревизиям и версии dtc.
+**Далее — собственное ядро Linux и PL-03.** [29.20 завершена](labs/EBAZ-29/part-20/README.md). Сначала зафиксировать конфигурацию работающего ядра, исходники и способ возврата к штатной загрузке.
 
 База стенда — EBAZ4205 XC7Z010, ETH125 (CRC32 F43B51FE), U-Boot 2015.07, Linux 4.6.0-xilinx, KonSol Loader 1.9.1 и DT Configurator 0.3. В Linux проверить model «KonSol EBAZ4205 ETH125 v1.3-test GPIO» и 45 узлов, включая memory@0 и pmu@f8891000. Если после перезапуска вернулась заводская PL, сначала восстановить связку ETH125 и DT по инструкции 29.18. Не перезаписывать NAND.
 
@@ -14,7 +14,7 @@
 | 29.17 · PASS | DT-04, DT-05 | [Исправленные имена и проверка RAM, PMU](labs/EBAZ-29/part-18/dt/). |
 | 29.18 · PASS | RST-01 | [RSTC, reset_zynq, 0 ссылок resets, автоматический контроль](labs/EBAZ-29/part-18/evidence/board.json). |
 | 29.19 · завершено | PIN-01 и NET-02 | [EBAZ-29.19](labs/EBAZ-29/part-19/README.md) · [MIO](labs/EBAZ-29/part-19/MIO.md) · [EMIO](labs/EBAZ-29/part-19/EMIO.md). 13 MIO в [резерве № 2](https://github.com/AIDevelopersMonster/EBAZ4205/issues/2). 0 из 64 GPIO EMIO выведено, 42 возможных контакта DATA. U-Boot по архиву, Linux 100 Full, ping 10/10. Рост rx_dropped исследовать отдельно. |
-| **29.20 · следующий** | DT-06, TOOL-01 · итоговая проверка каждой ревизии | Сравнить исходный DTS, DTB и декомпиляцию. Сохранить версию dtc, предупреждения, проверку ссылок, SHA256 и результат загрузки. Перечислить оставшиеся замечания. |
+| 29.20 · PASS | DT-06, TOOL-01 | [Пять ревизий](labs/EBAZ-29/part-20/README.md), [протокол](labs/EBAZ-29/part-20/run.txt). Сверены архивные загрузки, без новой прошивки. |
 
 После 29.20 — собственное ядро Linux и продолжение PL-03. Включить CONFIG_GPIO_XILINX, подтвердить привязку, gpiochip и LED6. Не управлять занятыми линиями через devmem. Отдельные опыты CPUFreq, PMU и общей памяти остаются в журнале. XADC отложен до конца курса.
 
