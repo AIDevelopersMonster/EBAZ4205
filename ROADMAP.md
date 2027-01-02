@@ -2,18 +2,18 @@
 
 ## Продолжение EBAZ-29 · 02.01.2027
 
-**Следующий этап — 29.17 · DT-04 и DT-05.** На базе v1.3-test GPIO по очереди проверить переименование `/memory` и `/pmu`. [Контроль 29.16](labs/EBAZ-29/CORRECTIONS_RU.md#regression-2916) пройден без изменения DTB. Это внутренняя проверка без отдельного видео.
+**Следующий этап — 29.19 · PIN-01 и NET-02.** [RST-01 завершён](labs/EBAZ-29/part-18/README.md). Проверяем PINCTRL, MIO и EMIO.
 
-База стенда — EBAZ4205 XC7Z010, ETH125 (CRC32 F43B51FE), U-Boot 2015.07, Linux 4.6.0-xilinx, KonSol Loader 1.8.0 и DT Configurator 0.2. В Linux проверить model «KonSol EBAZ4205 ETH125 v1.3-test GPIO» и 45 узлов. Если после перезапуска вернулась заводская PL, сначала восстановить связку ETH125 и DT по инструкции 29.15. Не перезаписывать NAND.
+База стенда — EBAZ4205 XC7Z010, ETH125 (CRC32 F43B51FE), U-Boot 2015.07, Linux 4.6.0-xilinx, KonSol Loader 1.9.1 и DT Configurator 0.3. В Linux проверить model «KonSol EBAZ4205 ETH125 v1.3-test GPIO» и 45 узлов, включая memory@0 и pmu@f8891000. Если после перезапуска вернулась заводская PL, сначала восстановить связку ETH125 и DT по инструкции 29.18. Не перезаписывать NAND.
 
 ### Последовательность работ
 
 | Выпуск | ID и задача | Что сохранить для закрытия |
 |---|---|---|
 | 29.16 · PASS | SMP-01, OBS-03 · контроль после 29.15 | DDR 256 МиБ, CMA 16 МиБ, оба ядра online. same/split 2,00/1,00 с. |
-| **29.17 · следующий** | DT-04, DT-05 · проверить memory@0 и pmu@f8891000 | Изменения по одному, diff, предупреждения dtc, загрузка из DDR, проверка RAM, PMU, консоли, rootfs и Ethernet. Сохранить проверенный профиль для возврата. |
-| 29.18 | RST-01 · контроллер сбросов /amba/slcr@f8000000/rstc@200 | Сопоставить reg, syscon, #reset-cells, найденных потребителей и reset_zynq. Зафиксировать отсутствие ссылок, если их нет. Без принудительных сбросов. |
-| 29.19 | PIN-01 · /amba/slcr@f8000000/pinctrl@700 и NET-02 | Таблица MIO и EMIO по схеме, снимку и проекту ETH125. Проверить zynq-pinctrl, UART1, SDIO0 и GEM0. Отдельно проверить сеть в U-Boot и Linux. |
+| 29.17 · PASS | DT-04, DT-05 | [Исправленные имена и проверка RAM, PMU](labs/EBAZ-29/part-18/dt/). |
+| 29.18 · PASS | RST-01 | [RSTC, reset_zynq, 0 ссылок resets, автоматический контроль](labs/EBAZ-29/part-18/evidence/board.json). |
+| **29.19 · следующий** | PIN-01 · /amba/slcr@f8000000/pinctrl@700 и NET-02 | Таблица MIO и EMIO по схеме, снимку и проекту ETH125. Проверить zynq-pinctrl, UART1, SDIO0 и GEM0. Отдельно проверить сеть в U-Boot и Linux. |
 | 29.20 | DT-06, TOOL-01 · итоговая проверка каждой ревизии | Сравнить исходный DTS, DTB и декомпиляцию. Сохранить версию dtc, предупреждения, проверку ссылок, SHA256 и результат загрузки. Перечислить оставшиеся замечания. |
 
 После 29.20 — собственное ядро Linux и продолжение PL-03. Включить CONFIG_GPIO_XILINX, подтвердить привязку, gpiochip и LED6. Не управлять занятыми линиями через devmem. Отдельные опыты CPUFreq, PMU и общей памяти остаются в журнале. XADC отложен до конца курса.
@@ -25,6 +25,8 @@
 ## История выпусков и прежние планы
 
 Ниже сохранены решения на момент каждого выпуска. Для продолжения используйте очередь выше.
+
+**[EBAZ-29.18 · RSTC и Reset Inspector](labs/EBAZ-29/part-18/README.md)** · [Видео](https://youtu.be/9GPXBb0OYwM) · [KonSol v1.9.1](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-18/KonSol-1.9.1.zip) · [Весь комплект](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-18/EBAZ-29.18.zip)
 
 **[EBAZ-29.15 · KonSol DT Configurator v0.2](labs/EBAZ-29/part-15/README.md)** · [Видео](https://youtu.be/T-n03Cik7Qw) · [Скачать конфигуратор](labs/EBAZ-29/part-15/KonSol-DT-Configurator-0.2.zip) · [Комплект ZIP](labs/EBAZ-29/part-15/EBAZ-29.15.zip) · DT v1.3-test GPIO, 45 узлов, LED6 проверен из U-Boot и Linux через MMIO. Драйвер GPIO_XILINX в ядре стенда отключён.
 

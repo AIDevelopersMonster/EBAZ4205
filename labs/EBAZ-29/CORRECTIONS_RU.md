@@ -2,7 +2,9 @@
 
 ## Точка продолжения · 02.01.2027
 
-**29.16 завершена. Далее 29.17 · DT-04 и DT-05.** Проверяем имена узлов памяти и PMU по одному. [Дорожная карта](../../ROADMAP.md) задаёт порядок работ.
+**29.18 завершена. Далее 29.19 · PIN-01 и NET-02.** [Дорожная карта](../../ROADMAP.md)
+
+**[EBAZ-29.18 · RSTC и Reset Inspector](part-18/README.md)** · [Видео](https://youtu.be/9GPXBb0OYwM) · [KonSol v1.9.1](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-18/KonSol-1.9.1.zip) · [Весь комплект](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-18/EBAZ-29.18.zip)
 
 **[29.15 · DT Configurator 0.2](part-15/README.md)** · [Видео](https://youtu.be/T-n03Cik7Qw) · [Профиль ETH125](part-15/configurator/profiles/eth125.json) · [Проверка без платы](part-15/verify.py) · [Стенд](part-15/board.json)
 
@@ -35,8 +37,8 @@
 | DT-01 | [29.1](part-1/BOARD_RU.md), [29.7](device-tree/ebaz4205-eth125.dts) · в исходном корне нет model, в рабочем есть draft | **Проверено на плате.** [Live Linux](part-7/BOARD_RU.md) показал KonSol EBAZ4205 ETH125. [Проект без draft](part-7/build/ebaz4205-video.json). Исторический пример сохранён. |
 | DT-02 | [29.1](part-1/BOARD_RU.md) · compatible содержит только xlnx,zynq-7000 | **[Проверено на плате](part-8/BOARD_RU.md)**. В v1.1 первым добавлен ebang,ebaz4205, вторым остался xlnx,zynq-7000. Изменились только compatible и model. |
 | DT-03 | [29.1](part-1/BOARD_RU.md) · unit_address_vs_reg у /fixedregulator@0 | **[DT-03 PASS, 29.9](part-9/BOARD_RU.md)**. Узел /regulator-vccpint, phandle 2, драйвер reg-fixed-voltage. Предупреждение для регулятора устранено. Для v1.2 используйте [verify.sh](part-9/verify.sh). |
-| DT-04 | [29.3](part-3/BOARD_RU.md) · /memory имеет reg без адреса в имени | **Открыто · 29.17.** В v1.3 пока /memory. Базовые показания сохранены в [29.16](#regression-2916). Проверить переход на memory@0 и обновить потребителей пути. Сохранить reg = <0 0x10000000>, проверить System RAM 0–0x0fffffff и отсутствие предупреждения. |
-| DT-05 | [29.7](device-tree/README.md) · /pmu имеет две области reg | **Открыто · 29.17.** В v1.3 пока /pmu. Счёт событий относится к PMU-01. Проверить pmu@f8891000 по первой области и зависимости старого пути. Сохранить обе области по 4 КиБ, &gic и INTID 37/38. Проверить of_node, armv7-pmu и отсутствие предупреждения. |
+| DT-04 | [29.3](part-3/BOARD_RU.md) · /memory имеет reg без адреса в имени | **PASS · 29.17.** [memory@0](part-18/dt/changes.diff), System RAM 00000000–0fffffff, 256 МиБ. |
+| DT-05 | [29.7](device-tree/README.md) · /pmu имеет две области reg | **PASS · 29.17.** [pmu@f8891000](part-18/dt/check.sh), обе области reg и IRQ сохранены, драйвер armv7-pmu. PMU-01 отдельно. |
 | DT-06 | [29.1](part-1/BOARD_RU.md) · 46 clocks_property при обратной сборке | **Частично · 29.20.** В 29.14 проверены 46 ссылок v1.2, в 29.15 сборщик проверил 25 ссылок нового дерева. Это отдельная проверка от предупреждений dtc. В [рабочем DTS](device-tree/ebaz4205-eth125.dts) уже есть метки clocks и interrupt-parent. Проверить оставшиеся phandle и linux,phandle, каждую ссылку сверять по провайдеру и аргументам. Проверить предупреждения на исходнике и декомпиляции раздельно. |
 | BOOT-01 | [29.1](part-1/BOARD_RU.md), [29.3](part-3/BOARD_RU.md) · /chosen/bootargs различается до и после загрузчика | **Открыто.** Загрузка 29.15 прошла, полную сверку параметров сохранить отдельно. Вынести root и параметры конкретного носителя в профиль запуска. Пока сохранить ttyPS0,115200 и JFFS2. Сверить /chosen, /proc/cmdline и фактический mountinfo с 31:6 для текущего профиля. |
 | BOOT-02 | [29.3](part-3/BOARD_RU.md) · резерв 0x0f2fe000 длиной 0x3000 присутствует в снимке FDT | **Проверено до передачи в 29.15.** В файле 7735 байт резерв сохранён. После его удаления и Авто-MAC в DDR 7719 байт. Сравнение карт после U-Boot остаётся открытым. **Исправлено в локальном опыте 29.7.** Для нового загрузочного DTS исключить именно старый резерв после сверки размещения. Проверить карту резервов до и после U-Boot. Другие резервы сохранять. |
@@ -50,7 +52,7 @@
 
 | ID | Источник | Решение или опыт |
 |---|---|---|
-| RST-01 | [29.12 · SLCR](part-12/README.md) | **29.18.** Подтверждены syscon и reset_zynq. Проверить описание rstc@200 и зависимости без подачи сбросов. |
+| RST-01 | [29.12 · SLCR](part-12/README.md) | **PASS · 29.18.** [rstc@200](part-18/README.md), syscon 4, reset_zynq, явных ссылок resets нет. Без подачи сбросов. |
 | PIN-01 | [29.12 · SLCR](part-12/README.md) | **29.19.** Подтверждены syscon и zynq-pinctrl. Сопоставить pinctrl@700, конфигурацию MIO и цепи EMIO с платой и ETH125. |
 | SPI-01 | [29.2](part-2/BOARD_RU.md) | **Для текущего стенда перенесено в резерв · 29.15.** SPI1 выведен на MIO46–50, подключённый клиент не найден. Удалены spi@e0007000 и alias spi0. При расширении вернуть из v1.2 и проверить CS, уровни, драйвер и обмен. |
 | CPU-01 | [29.4](part-4/BOARD_RU.md) | Две OPP при 1 В, cpufreq-dt.0 без драйвера. Связь cpu0-supply → VCCPINT подтверждена в 29.8, общий clock 3 рассмотрен в 29.4. В своём ядре проверить CONFIG_CPUFREQ_DT и политику CPUFreq. Номинал DT не заменяет измерение напряжения. |
@@ -88,6 +90,8 @@
 | 29.14 | DT-06 | 46 ссылок v1.2 у 28 узлов, 40 разных ID, 16 ссылок у disabled. DT не изменяли. | [Таблица](part-14/links.csv) |
 | 29.15 | PL-01…03, TOOL-01 | 60 → 50 → 44 → 45 узлов. Из v1.2 убраны десять disabled, I²C0 с RTC, UART0, SPI1, BRAM и UARTLite. Добавлен AXI GPIO. | [Отчёт](part-15/configurator/out/eth125/report.json), [фото X3 и Y2](part-15/evidence/rtc.jpg), [протокол](part-15/evidence/session.txt) |
 | 29.16 | OBS-03, SMP-01 | Контроль после смены DTB, без отдельного выпуска. | [Результаты](#regression-2916) |
+| 29.17 | DT-04, DT-05 | Проверка имён узлов на стенде. | [Файлы](part-18/dt/) |
+| 29.18 | RST-01 | Reset Inspector, автоматический контроль PASS. | [Данные](part-18/evidence/board.json) |
 
 Перед удалением RTC проверены пустые площадки X3 и Y2. Варианты расширения храним в исходниках v1.2. Изменение DT само по себе не переключает MIO и не программирует PL. Причина прежнего Bus error при неизвестной PL не установлена. Доступ MMIO подтверждён после загрузки проверенной ETH125.
 

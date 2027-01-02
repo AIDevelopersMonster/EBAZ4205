@@ -1,0 +1,7 @@
+base.dts:15.12-18.7: Warning (unit_address_vs_reg): /memory: node has a reg or ranges property, but no unit name
+base.dts:38.9-43.7: Warning (unit_address_vs_reg): /pmu: node has a reg or ranges property, but no unit name
+base PASS 7727 bytes SHA256 f515a0d7522c4586fa470491128fe103b1233135a6e057fe702896627a404080
+memory.dts:38.9-43.7: Warning (unit_address_vs_reg): /pmu: node has a reg or ranges property, but no unit name
+memory PASS 7731 bytes SHA256 c36978533db5f4aa02a6bfa8536c6882eec8805dd2353f839e61db231d4a6dc7
+eth125-v1.3-fix PASS 7743 bytes SHA256 a54de4800b4a9570d80df7a6a7e976a733bbd3c343e817cf6da60dbc54fdd40b
+DDR reference 7735 bytes CRC32 65E8033E

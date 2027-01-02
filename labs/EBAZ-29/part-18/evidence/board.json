@@ -1,0 +1,12 @@
+{
+  "episode":"EBAZ-29.18", "video":"https://youtu.be/9GPXBb0OYwM",
+  "board":"EBAZ4205 XC7Z010", "linux":"4.6.0-xilinx", "project":"ETH125",
+  "model":"KonSol EBAZ4205 ETH125 v1.3-test GPIO",
+  "dtb_bytes":7743, "dtb_sha256":"a54de4800b4a9570d80df7a6a7e976a733bbd3c343e817cf6da60dbc54fdd40b",
+  "bit_crc32":"F43B51FE", "nodes":45, "clocks":25, "resets":0,
+  "rstc":{"path":"/amba/slcr@f8000000/rstc@200","syscon":4,"offset":512,"bytes":72,"cells":1,"driver":"reset_zynq"},
+  "registers":{"0xF8000214":"0x00000000","0xF8000240":"0x00000000","0xF8000244":"0x00000000","0xF800024C":"0x00000000","0xF8000258":"0x00480000","0xF800025C":"0x00000004","0xF8000900":"0x0000000F","0xF8000170":"0x00200400","0xF8000180":"0x00500800","0xF800700C":"0x5802100F"},
+  "eth0":{"carrier":1,"speed_mbps":100,"duplex":"full","gic":54},
+  "result":"PASS", "scope":"DT, Reset, Clock, Linux", "report_name":"check-20270102-074036-892829.txt",
+  "next":"EBAZ-29.19 PIN-01 NET-02"
+}

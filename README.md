@@ -1,5 +1,7 @@
 # EBAZ4205 — справочник и лаборатория ARM + FPGA
 
+**[EBAZ-29.18 · RSTC и Reset Inspector](labs/EBAZ-29/part-18/README.md)** · [Видео](https://youtu.be/9GPXBb0OYwM) · [KonSol v1.9.1](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-18/KonSol-1.9.1.zip) · [Весь комплект](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-18/EBAZ-29.18.zip)
+
 **[EBAZ-29.15 · KonSol DT Configurator v0.2](labs/EBAZ-29/part-15/README.md)** · [Видео](https://youtu.be/T-n03Cik7Qw) · [Скачать конфигуратор](labs/EBAZ-29/part-15/KonSol-DT-Configurator-0.2.zip) · [Комплект ZIP](labs/EBAZ-29/part-15/EBAZ-29.15.zip) · DT v1.3-test GPIO, 45 узлов, LED6 проверен из U-Boot и Linux через MMIO. Драйвер GPIO_XILINX в ядре стенда отключён.
 
 **[EBAZ-29.14 · KonSol v1.8.0 на плате](labs/EBAZ-29/part-14/README.md)** · [46 ссылок clocks](labs/EBAZ-29/part-14/links.csv) · [Комплект ZIP](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-14/EBAZ-29.14.zip) · DT v1.2 без изменений.
