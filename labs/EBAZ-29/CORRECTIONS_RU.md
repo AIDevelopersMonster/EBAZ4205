@@ -2,7 +2,7 @@
 
 ## Точка продолжения · 02.01.2027
 
-**29.18 завершена. Далее 29.19 · PIN-01 и NET-02.** [Дорожная карта](../../ROADMAP.md)
+**[29.19 завершена](part-19/README.md). Далее 29.20 · DT-06 и TOOL-01.** [Дорожная карта](../../ROADMAP.md)
 
 **[EBAZ-29.18 · RSTC и Reset Inspector](part-18/README.md)** · [Видео](https://youtu.be/9GPXBb0OYwM) · [KonSol v1.9.1](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-18/KonSol-1.9.1.zip) · [Весь комплект](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-18/EBAZ-29.18.zip)
 
@@ -46,14 +46,14 @@
 | PL-01 | [29.2](part-2/BOARD_RU.md) · serial2 → UART Lite 0x42c00000, ttyUL2 зарегистрирован | **Выполнено для ETH125 · 29.15.** UARTLite отсутствует в карте проекта. Из DT исключены serial@42c00000 и serial2. Неиспользуемый PS UART0 и serial1 также в резерве. Консоль serial0 → UART1 @e0001000 сохранена. |
 | PL-02 | [План ETH125](../../docs/EBAZ-29_DEVICE_TREE_RU.md) · BRAM 0x40000000 | **Выполнено для ETH125 · 29.15.** В отчёте маршрутизации RAMB36 и RAMB18 равны нулю, сегмента BRAM нет. Узел убран из рабочего DT, сохранён в v1.2. DDR не изменялась. |
 | PL-03 | [29.2](part-2/BOARD_RU.md), [LED6](../../docs/AXI_GPIO/LED/README.md) · AXI GPIO 0x41200000 | **Частично · 29.15.** AXI GPIO 0x41200000, 64 КиБ, два выхода одного канала, FCLK0, без IRQ. Четыре состояния LED6 проверены в U-Boot и Linux, DATA через 5 с = 3. Устройство зарегистрировано, UNBOUND. CONFIG_GPIO_XILINX отключён. После 29.20 проверить gpiochip и LED6 через драйвер собственного ядра, восстановить состояние. При привязке драйвера исключить прямые записи MMIO. |
-| NET-02 | [29.2](part-2/BOARD_RU.md), [источники](../../docs/EBAZ-29_DEVICE_TREE_RU.md) · GEM0, macb | **Частично · 29.19.** На v1.2 подтверждены macb, MII, carrier и 100 Мбит/с full duplex. На v1.3 работал SSH. Сверить PHY 0, MII через EMIO, реальные тактовые сигналы и pinctrl. Не копировать rgmii-id и чужие настройки FCLK. Проверить carrier, скорость и фактическую передачу в Linux и U-Boot отдельно. |
+| NET-02 | [Протокол 29.19](part-19/README.md) | **Связь проверена.** U-Boot DHCP и ping по архиву ETH125. Linux macb, MII через EMIO, PHY 0, 100 Full, ping 10/10. Отдельно остаётся rx_dropped +10 за 10 с. У PHY собственный кварц, предупреждение macb о 25 МГц сохранено, инструментальных измерений не было. |
 
 ## Ядро, инструменты и аппаратные вопросы
 
 | ID | Источник | Решение или опыт |
 |---|---|---|
 | RST-01 | [29.12 · SLCR](part-12/README.md) | **PASS · 29.18.** [rstc@200](part-18/README.md), syscon 4, reset_zynq, явных ссылок resets нет. Без подачи сбросов. |
-| PIN-01 | [29.12 · SLCR](part-12/README.md) | **29.19.** Подтверждены syscon и zynq-pinctrl. Сопоставить pinctrl@700, конфигурацию MIO и цепи EMIO с платой и ETH125. |
+| PIN-01 | [MIO](part-19/MIO.md) · [EMIO](part-19/EMIO.md) | **Проверено · 29.19.** zynq-pinctrl привязан, pinctrl-* отсутствуют. Из 54 MIO 13 оставлены в [резерве](https://github.com/AIDevelopersMonster/EBAZ4205/issues/2). 64 GPIO EMIO включены в PS7, наружу не выведены. 42 кандидата на DATA без проверки монтажа. |
 | SPI-01 | [29.2](part-2/BOARD_RU.md) | **Для текущего стенда перенесено в резерв · 29.15.** SPI1 выведен на MIO46–50, подключённый клиент не найден. Удалены spi@e0007000 и alias spi0. При расширении вернуть из v1.2 и проверить CS, уровни, драйвер и обмен. |
 | CPU-01 | [29.4](part-4/BOARD_RU.md) | Две OPP при 1 В, cpufreq-dt.0 без драйвера. Связь cpu0-supply → VCCPINT подтверждена в 29.8, общий clock 3 рассмотрен в 29.4. В своём ядре проверить CONFIG_CPUFREQ_DT и политику CPUFreq. Номинал DT не заменяет измерение напряжения. |
 | CACHE-01 | [29.5](part-5/BOARD_RU.md) | **Учесть в диагностике.** PL310 включён, 512 КиБ, 8 путей. Учитывать раннюю инициализацию PL310 и SCU при отсутствии driver или cache в sysfs. Оснований менять задержки нет. |
@@ -92,6 +92,7 @@
 | 29.16 | OBS-03, SMP-01 | Контроль после смены DTB, без отдельного выпуска. | [Результаты](#regression-2916) |
 | 29.17 | DT-04, DT-05 | Проверка имён узлов на стенде. | [Файлы](part-18/dt/) |
 | 29.18 | RST-01 | Reset Inspector, автоматический контроль PASS. | [Данные](part-18/evidence/board.json) |
+| 29.19 | PIN-01, NET-02 | Карта базовой платы, ETH125 и проверка сети. | [Протокол](part-19/README.md) · [Vivado](part-19/evidence/eth125.txt) |
 
 Перед удалением RTC проверены пустые площадки X3 и Y2. Варианты расширения храним в исходниках v1.2. Изменение DT само по себе не переключает MIO и не программирует PL. Причина прежнего Bus error при неизвестной PL не установлена. Доступ MMIO подтверждён после загрузки проверенной ETH125.
 

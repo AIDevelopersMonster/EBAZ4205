@@ -1,0 +1,35 @@
+ER125_20261219_182344_859_Reports.zip
+Выдержки из отчётов Vivado. Для route_io оставлены шар и порт. Локальные пути исключены.
+
+[ps7_after.tcllist]
+CONFIG.PCW_ENET0_ENET0_IO EMIO
+CONFIG.PCW_ENET0_GRP_MDIO_IO EMIO
+CONFIG.PCW_EN_EMIO_GPIO 1
+CONFIG.PCW_GPIO_EMIO_GPIO_ENABLE 1
+CONFIG.PCW_GPIO_EMIO_GPIO_IO 64
+CONFIG.PCW_GPIO_EMIO_GPIO_WIDTH 64
+
+[bd_after.txt]
+PORT /ebaz28_led_o O /ebaz28_axi_gpio_gpio_io_o {}
+
+[route_io.rpt]
+U14 eth125_rx_clk
+U15 eth125_tx_clk
+V16 eth125_rxd[1]
+V17 eth125_rxd[2]
+V18 eth125_txd[2]
+W13 ebaz28_led_o[1]
+W14 ebaz28_led_o[0]
+W15 eth125_mdio_mdc
+W16 eth125_rx_dv
+W18 eth125_txd[0]
+W19 eth125_tx_en[0]
+Y14 eth125_mdio_mdio_io
+Y16 eth125_rxd[0]
+Y17 eth125_rxd[3]
+Y18 eth125_txd[1]
+Y19 eth125_txd[3]
+
+[ethernet_route.log]
+WARNING: [Synth 8-7071] port 'GPIO_O' of module 'ps7_reference_bd_processing_system7_0_0' is unconnected for instance 'processing_system7_0'
+WARNING: [Synth 8-7071] port 'GPIO_T' of module 'ps7_reference_bd_processing_system7_0_0' is unconnected for instance 'processing_system7_0'

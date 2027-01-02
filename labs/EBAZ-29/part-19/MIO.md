@@ -1,6 +1,6 @@
 # EBAZ-29.19 · Карта 54 MIO платы EBAZ4205
 
-[Дорожная карта](../../../ROADMAP.md) · [Сверка площадок № 2](https://github.com/AIDevelopersMonster/EBAZ4205/issues/2) · [Исходная карта PS](../../../docs/EBAZ-23_PS_MIO_EMIO_AVAILABLE_PINS_RU.md)
+[Итоги](README.md) · [EMIO](EMIO.md) · [Дорожная карта](../../../ROADMAP.md) · [Сверка площадок № 2](https://github.com/AIDevelopersMonster/EBAZ4205/issues/2) · [Исходная карта PS](../../../docs/EBAZ-23_PS_MIO_EMIO_AVAILABLE_PINS_RU.md)
 
 В резерве **13 линий**. Это кандидаты для исследования на данной ревизии. Их электрическая доступность пока не подтверждена. DT v1.3-test GPIO и проект ETH125 оставляем без изменений.
 
