@@ -2,7 +2,7 @@
 
 ## Продолжение EBAZ-29 · 02.01.2027
 
-**Следующий этап — 29.19 · PIN-01 и NET-02.** [RST-01 завершён](labs/EBAZ-29/part-18/README.md). Проверяем PINCTRL, MIO и EMIO.
+**В работе — 29.19 · PIN-01 и NET-02.** [RST-01 завершён](labs/EBAZ-29/part-18/README.md). [Карта 54 MIO](labs/EBAZ-29/part-19/MIO.md) опубликована. 13 линий оставлены в [резерве до проверки площадок](https://github.com/AIDevelopersMonster/EBAZ4205/issues/2). Далее сверяем EMIO GEM0 и MDIO с ETH125, отдельно проверяем GPIO банков 2 и 3 и NET-02.
 
 База стенда — EBAZ4205 XC7Z010, ETH125 (CRC32 F43B51FE), U-Boot 2015.07, Linux 4.6.0-xilinx, KonSol Loader 1.9.1 и DT Configurator 0.3. В Linux проверить model «KonSol EBAZ4205 ETH125 v1.3-test GPIO» и 45 узлов, включая memory@0 и pmu@f8891000. Если после перезапуска вернулась заводская PL, сначала восстановить связку ETH125 и DT по инструкции 29.18. Не перезаписывать NAND.
 
@@ -13,7 +13,7 @@
 | 29.16 · PASS | SMP-01, OBS-03 · контроль после 29.15 | DDR 256 МиБ, CMA 16 МиБ, оба ядра online. same/split 2,00/1,00 с. |
 | 29.17 · PASS | DT-04, DT-05 | [Исправленные имена и проверка RAM, PMU](labs/EBAZ-29/part-18/dt/). |
 | 29.18 · PASS | RST-01 | [RSTC, reset_zynq, 0 ссылок resets, автоматический контроль](labs/EBAZ-29/part-18/evidence/board.json). |
-| **29.19 · следующий** | PIN-01 · /amba/slcr@f8000000/pinctrl@700 и NET-02 | Таблица MIO и EMIO по схеме, снимку и проекту ETH125. Проверить zynq-pinctrl, UART1, SDIO0 и GEM0. Отдельно проверить сеть в U-Boot и Linux. |
+| **29.19 · в работе** | PIN-01 · /amba/slcr@f8000000/pinctrl@700 и NET-02 | Таблица MIO и EMIO по схеме, снимку и проекту ETH125. Проверить zynq-pinctrl, UART1, SDIO0 и GEM0. Отдельно проверить сеть в U-Boot и Linux. |
 | 29.20 | DT-06, TOOL-01 · итоговая проверка каждой ревизии | Сравнить исходный DTS, DTB и декомпиляцию. Сохранить версию dtc, предупреждения, проверку ссылок, SHA256 и результат загрузки. Перечислить оставшиеся замечания. |
 
 После 29.20 — собственное ядро Linux и продолжение PL-03. Включить CONFIG_GPIO_XILINX, подтвердить привязку, gpiochip и LED6. Не управлять занятыми линиями через devmem. Отдельные опыты CPUFreq, PMU и общей памяти остаются в журнале. XADC отложен до конца курса.
