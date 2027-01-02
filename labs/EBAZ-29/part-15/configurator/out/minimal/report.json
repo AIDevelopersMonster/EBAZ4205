@@ -1,0 +1,31 @@
+{
+  "model": "KonSol EBAZ4205 ETH125 v1.3-test",
+  "nodes": 44,
+  "clocks": 24,
+  "removed": [
+    "/amba/can@e0008000",
+    "/amba/can@e0009000",
+    "/amba/ethernet@e000c000",
+    "/amba/i2c@e0004000",
+    "/amba/i2c@e0004000/rtc@51",
+    "/amba/i2c@e0005000",
+    "/amba/memory-controller@e000e000/flash@e2000000",
+    "/amba/sdhci@e0101000",
+    "/amba/serial@e0000000",
+    "/amba/spi@e0006000",
+    "/amba/spi@e0007000",
+    "/amba/spi@e000d000",
+    "/amba/usb@e0002000",
+    "/amba/usb@e0003000",
+    "/amba_pl/axi_bram_ctrl@40000000",
+    "/amba_pl/serial@42c00000"
+  ],
+  "aliases_removed": [
+    "serial1",
+    "serial2",
+    "spi0"
+  ],
+  "disabled": [],
+  "bytes": 7311,
+  "sha256": "232825d96e95557a2e2460eac510afeca52d3b376c92abcf719eff40d9e54ee0"
+}

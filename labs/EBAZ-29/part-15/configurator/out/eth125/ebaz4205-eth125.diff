@@ -1,0 +1,267 @@
+--- v1.2
++++ eth125
+@@ -1,7 +1,7 @@
+ /dts-v1/;
+ /memreserve/ 0xf2fe000 0x3000;
+ / {
+-    model = "KonSol EBAZ4205 ETH125 v1.2";
++    model = "KonSol EBAZ4205 ETH125 v1.3-test GPIO";
+     #address-cells = <0x1>;
+     #size-cells = <0x1>;
+     compatible = "ebang,ebaz4205", "xlnx,zynq-7000";
+@@ -11,9 +11,6 @@
+     aliases {
+         ethernet0 = "/amba/ethernet@e000b000";
+         serial0 = "/amba/serial@e0001000";
+-        serial1 = "/amba/serial@e0000000";
+-        serial2 = "/amba_pl/serial@42c00000";
+-        spi0 = "/amba/spi@e0007000";
+     };
+     memory {
+         device_type = "memory";
+@@ -67,28 +64,6 @@
+             interrupt-parent = <0x3>;
+             clocks = <0x1 0xc>;
+         };
+-        can@e0008000 {
+-            compatible = "xlnx,zynq-can-1.0";
+-            status = "disabled";
+-            clocks = <0x1 0x13 0x1 0x24>;
+-            clock-names = "can_clk", "pclk";
+-            reg = <0xe0008000 0x1000>;
+-            interrupts = <0x0 0x1c 0x4>;
+-            interrupt-parent = <0x3>;
+-            tx-fifo-depth = <0x40>;
+-            rx-fifo-depth = <0x40>;
+-        };
+-        can@e0009000 {
+-            compatible = "xlnx,zynq-can-1.0";
+-            status = "disabled";
+-            clocks = <0x1 0x14 0x1 0x25>;
+-            clock-names = "can_clk", "pclk";
+-            reg = <0xe0009000 0x1000>;
+-            interrupts = <0x0 0x33 0x4>;
+-            interrupt-parent = <0x3>;
+-            tx-fifo-depth = <0x40>;
+-            rx-fifo-depth = <0x40>;
+-        };
+         gpio@e000a000 {
+             compatible = "xlnx,zynq-gpio-1.0";
+             #gpio-cells = <0x2>;
+@@ -99,31 +74,6 @@
+             interrupt-parent = <0x3>;
+             interrupts = <0x0 0x14 0x4>;
+             reg = <0xe000a000 0x1000>;
+-        };
+-        i2c@e0004000 {
+-            compatible = "cdns,i2c-r1p10";
+-            status = "okay";
+-            clocks = <0x1 0x26>;
+-            interrupt-parent = <0x3>;
+-            interrupts = <0x0 0x19 0x4>;
+-            reg = <0xe0004000 0x1000>;
+-            #address-cells = <0x1>;
+-            #size-cells = <0x0>;
+-            clock-frequency = <0x61a80>;
+-            rtc@51 {
+-                compatible = "nxp,pcf8563";
+-                reg = <0x51>;
+-            };
+-        };
+-        i2c@e0005000 {
+-            compatible = "cdns,i2c-r1p10";
+-            status = "disabled";
+-            clocks = <0x1 0x27>;
+-            interrupt-parent = <0x3>;
+-            interrupts = <0x0 0x30 0x4>;
+-            reg = <0xe0005000 0x1000>;
+-            #address-cells = <0x1>;
+-            #size-cells = <0x0>;
+         };
+         interrupt-controller@f8f01000 {
+             compatible = "arm,cortex-a9-gic";
+@@ -154,16 +104,6 @@
+             interrupts = <0x0 0x3 0x4>;
+             reg = <0xf800c000 0x1000>;
+         };
+-        serial@e0000000 {
+-            compatible = "xlnx,xuartps", "cdns,uart-r1p8";
+-            status = "okay";
+-            clocks = <0x1 0x17 0x1 0x28>;
+-            clock-names = "uart_clk", "pclk";
+-            reg = <0xe0000000 0x1000>;
+-            interrupts = <0x0 0x1b 0x4>;
+-            device_type = "serial";
+-            port-number = <0x1>;
+-        };
+         serial@e0001000 {
+             compatible = "xlnx,xuartps", "cdns,uart-r1p8";
+             status = "okay";
+@@ -173,41 +113,6 @@
+             interrupts = <0x0 0x32 0x4>;
+             device_type = "serial";
+             port-number = <0x0>;
+-        };
+-        spi@e0006000 {
+-            compatible = "xlnx,zynq-spi-r1p6";
+-            reg = <0xe0006000 0x1000>;
+-            status = "disabled";
+-            interrupt-parent = <0x3>;
+-            interrupts = <0x0 0x1a 0x4>;
+-            clocks = <0x1 0x19 0x1 0x22>;
+-            clock-names = "ref_clk", "pclk";
+-            #address-cells = <0x1>;
+-            #size-cells = <0x0>;
+-        };
+-        spi@e0007000 {
+-            compatible = "xlnx,zynq-spi-r1p6";
+-            reg = <0xe0007000 0x1000>;
+-            status = "okay";
+-            interrupt-parent = <0x3>;
+-            interrupts = <0x0 0x31 0x4>;
+-            clocks = <0x1 0x1a 0x1 0x23>;
+-            clock-names = "ref_clk", "pclk";
+-            #address-cells = <0x1>;
+-            #size-cells = <0x0>;
+-            is-decoded-cs = <0x0>;
+-            num-cs = <0x2>;
+-        };
+-        spi@e000d000 {
+-            clock-names = "ref_clk", "pclk";
+-            clocks = <0x1 0xa 0x1 0x2b>;
+-            compatible = "xlnx,zynq-qspi-1.0";
+-            status = "disabled";
+-            interrupt-parent = <0x3>;
+-            interrupts = <0x0 0x13 0x4>;
+-            reg = <0xe000d000 0x1000>;
+-            #address-cells = <0x1>;
+-            #size-cells = <0x0>;
+         };
+         memory-controller@e000e000 {
+             #address-cells = <0x1>;
+@@ -270,13 +175,6 @@
+                     reg = <0x7e00000 0x200000>;
+                 };
+             };
+-            flash@e2000000 {
+-                status = "disabled";
+-                compatible = "cfi-flash";
+-                reg = <0xe2000000 0x2000000>;
+-                #address-cells = <0x1>;
+-                #size-cells = <0x1>;
+-            };
+         };
+         ethernet@e000b000 {
+             compatible = "cdns,zynq-gem", "cdns,gem";
+@@ -293,16 +191,6 @@
+                 reg = <0x0>;
+             };
+         };
+-        ethernet@e000c000 {
+-            compatible = "cdns,zynq-gem", "cdns,gem";
+-            reg = <0xe000c000 0x1000>;
+-            status = "disabled";
+-            interrupts = <0x0 0x2d 0x4>;
+-            clocks = <0x1 0x1f 0x1 0x1f 0x1 0xe>;
+-            clock-names = "pclk", "hclk", "tx_clk";
+-            #address-cells = <0x1>;
+-            #size-cells = <0x0>;
+-        };
+         sdhci@e0100000 {
+             compatible = "arasan,sdhci-8.9a";
+             status = "okay";
+@@ -315,16 +203,6 @@
+             xlnx,has-cd = <0x0>;
+             xlnx,has-power = <0x0>;
+             xlnx,has-wp = <0x0>;
+-        };
+-        sdhci@e0101000 {
+-            compatible = "arasan,sdhci-8.9a";
+-            status = "disabled";
+-            clock-names = "clk_xin", "clk_ahb";
+-            clocks = <0x1 0x16 0x1 0x21>;
+-            interrupt-parent = <0x3>;
+-            interrupts = <0x0 0x2f 0x4>;
+-            reg = <0xe0101000 0x1000>;
+-            broken-adma2;
+         };
+         slcr@f8000000 {
+             #address-cells = <0x1>;
+@@ -409,24 +287,6 @@
+             reg = <0xf8f00600 0x20>;
+             clocks = <0x1 0x4>;
+         };
+-        usb@e0002000 {
+-            compatible = "xlnx,zynq-usb-2.20a", "chipidea,usb2";
+-            status = "disabled";
+-            clocks = <0x1 0x1c>;
+-            interrupt-parent = <0x3>;
+-            interrupts = <0x0 0x15 0x4>;
+-            reg = <0xe0002000 0x1000>;
+-            phy_type = "ulpi";
+-        };
+-        usb@e0003000 {
+-            compatible = "xlnx,zynq-usb-2.20a", "chipidea,usb2";
+-            status = "disabled";
+-            clocks = <0x1 0x1d>;
+-            interrupt-parent = <0x3>;
+-            interrupts = <0x0 0x2c 0x4>;
+-            reg = <0xe0003000 0x1000>;
+-            phy_type = "ulpi";
+-        };
+         watchdog@f8005000 {
+             clocks = <0x1 0x2d>;
+             compatible = "cdns,wdt-r1p2";
+@@ -443,38 +303,20 @@
+         #size-cells = <0x1>;
+         compatible = "simple-bus";
+         ranges;
+-        axi_bram_ctrl@40000000 {
+-            compatible = "xlnx,axi-bram-ctrl-4.0";
+-            reg = <0x40000000 0x2000>;
+-            xlnx,bram-addr-width = <0xb>;
+-            xlnx,bram-inst-mode = "EXTERNAL";
+-            xlnx,ecc = <0x0>;
+-            xlnx,ecc-onoff-reset-value = <0x0>;
+-            xlnx,ecc-type = <0x0>;
+-            xlnx,fault-inject = <0x0>;
+-            xlnx,memory-depth = <0x800>;
+-            xlnx,s-axi-ctrl-addr-width = <0x20>;
+-            xlnx,s-axi-ctrl-data-width = <0x20>;
+-            xlnx,s-axi-id-width = <0xc>;
+-            xlnx,s-axi-supports-narrow-burst = <0x0>;
+-            xlnx,select-xpm = <0x0>;
+-            xlnx,single-port-bram = <0x1>;
+-        };
+-        serial@42c00000 {
+-            clock-names = "ref_clk";
+-            clocks = <0x1 0x0>;
+-            compatible = "xlnx,xps-uartlite-1.00.a";
+-            current-speed = <0x1c200>;
+-            device_type = "serial";
+-            interrupt-parent = <0x3>;
+-            interrupts = <0x0 0x1d 0x1>;
+-            port-number = <0x2>;
+-            reg = <0x42c00000 0x10000>;
+-            xlnx,baudrate = <0x2580>;
+-            xlnx,data-bits = <0x8>;
+-            xlnx,odd-parity = <0x0>;
+-            xlnx,s-axi-aclk-freq-hz-d = "124.99987";
+-            xlnx,use-parity = <0x0>;
++        gpio@41200000 {
++            compatible = "xlnx,axi-gpio-2.0", "xlnx,xps-gpio-1.00.a";
++            reg = <0x41200000 0x10000>;
++            gpio-controller;
++            #gpio-cells = <0x2>;
++            clocks = <0x1 0xf>;
++            clock-names = "s_axi_aclk";
++            xlnx,gpio-width = <0x2>;
++            xlnx,is-dual = <0x0>;
++            xlnx,all-inputs = <0x0>;
++            xlnx,all-outputs = <0x1>;
++            xlnx,dout-default = <0x3>;
++            xlnx,tri-default = <0x0>;
++            xlnx,interrupt-present = <0x0>;
+             status = "okay";
+         };
+     };

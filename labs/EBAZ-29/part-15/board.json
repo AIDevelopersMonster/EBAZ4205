@@ -1,0 +1,14 @@
+{
+  "source": "Operator session excerpts and live DT screenshots. Reference MAC for offline replay only.",
+  "board": "EBAZ4205 XC7Z010",
+  "kernel": "4.6.0-xilinx",
+  "uboot": "2015.07",
+  "bit_crc32": "F43B51FE",
+  "bit_sha256": "1719f592387f7a1867dac3a34e2408827a682af0379ae016895bd466d79c7e5d",
+  "dtb_sha256": "a437ea24de6fce0cea1af60fc6246cd8608791d8634596855f011c966dae28c6",
+  "reference_mac_hex": "000a35000122",
+  "ddr_crc32": "E11EAC22",
+  "dtb_ddr_address": "0x02000000",
+  "live": {"nodes":45,"properties":276,"driver_links":29,"phandle_warnings":0,"gpio":"UNBOUND"},
+  "gpio": {"linux_data_first":"0x00000002","tri":"0xFFFFFFFF","data_after_5s":"0x00000003","led_four_states":"operator confirmed in U-Boot and Linux"}
+}

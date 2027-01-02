@@ -1,0 +1,19 @@
+{
+  "can@e0008000": "/amba/can@e0008000",
+  "can@e0009000": "/amba/can@e0009000",
+  "i2c@e0005000": "/amba/i2c@e0005000",
+  "spi@e0006000": "/amba/spi@e0006000",
+  "spi@e000d000": "/amba/spi@e000d000",
+  "flash@e2000000": "/amba/memory-controller@e000e000/flash@e2000000",
+  "ethernet@e000c000": "/amba/ethernet@e000c000",
+  "sdhci@e0101000": "/amba/sdhci@e0101000",
+  "usb@e0002000": "/amba/usb@e0002000",
+  "usb@e0003000": "/amba/usb@e0003000",
+  "uart0": "/amba/serial@e0000000",
+  "spi1": "/amba/spi@e0007000",
+  "i2c0": "/amba/i2c@e0004000",
+  "rtc": "/amba/i2c@e0004000/rtc@51",
+  "uartlite": "/amba_pl/serial@42c00000",
+  "bram": "/amba_pl/axi_bram_ctrl@40000000",
+  "axi_gpio": "/amba_pl/gpio@41200000"
+}

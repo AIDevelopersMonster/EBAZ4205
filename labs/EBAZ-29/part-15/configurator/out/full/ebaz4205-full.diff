@@ -1,0 +1,11 @@
+--- v1.2
++++ full
+@@ -1,7 +1,7 @@
+ /dts-v1/;
+ /memreserve/ 0xf2fe000 0x3000;
+ / {
+-    model = "KonSol EBAZ4205 ETH125 v1.2";
++    model = "KonSol EBAZ4205 ETH125 v1.3-test";
+     #address-cells = <0x1>;
+     #size-cells = <0x1>;
+     compatible = "ebang,ebaz4205", "xlnx,zynq-7000";

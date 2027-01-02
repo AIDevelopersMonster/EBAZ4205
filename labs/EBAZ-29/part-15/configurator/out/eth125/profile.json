@@ -1,0 +1,9 @@
+{
+  "model": "KonSol EBAZ4205 ETH125 v1.3-test GPIO",
+  "include": [
+    "axi_gpio"
+  ],
+  "status": {
+    "axi_gpio": "okay"
+  }
+}

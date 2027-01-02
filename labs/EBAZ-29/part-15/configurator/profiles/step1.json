@@ -1,0 +1,12 @@
+{
+  "model": "KonSol EBAZ4205 ETH125 v1.3-test",
+  "include": [
+    "uart0",
+    "spi1",
+    "i2c0",
+    "rtc",
+    "uartlite",
+    "bram"
+  ],
+  "status": {}
+}

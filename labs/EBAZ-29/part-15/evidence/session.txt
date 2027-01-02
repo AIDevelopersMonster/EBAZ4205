@@ -1,0 +1,36 @@
+EBAZ-29.15 | Selected operator excerpts, not a continuous console capture
+Before reprogramming PL (previous image identity unknown)
+devmem 0x41200004 32
+Bus error
+
+U-Boot
+DDR_CRC_PASS address=0x00100000 size=2083878 CRC32=f43b51fe
+fpga loadb 0 0x00100000 0x1fcc26
+part number = "7z010clg400"
+bytes in bitstream = 2083740
+echo $?
+0
+md.l 0xf800700c 1
+f800700c: 50021004
+md.l 0x41200000 2
+41200000: 00000003 ffffffff
+DTB_DDR_PASS addr=0x02000000 size=7719 CRC32=E11EAC22
+
+Linux
+# CONFIG_GPIO_XILINX is not set
+tr '\000' '\n' < /sys/firmware/devicetree/base/model
+KonSol EBAZ4205 ETH125 v1.3-test GPIO
+41200000.gpio -> ../../../devices/soc0/amba_pl/41200000.gpio
+devmem 0x41200000 32
+0x00000002
+devmem 0x41200004 32
+0xFFFFFFFF
+dmesg | grep -i pcf8563
+[no lines]
+devmem 0x41200000 32 1
+devmem 0x41200000 32 2
+devmem 0x41200000 32 3
+sleep 5
+devmem 0x41200000 32
+0x00000003
+[All four LED states confirmed by operator. The captured final excerpt omits the write of 0.]

@@ -1,0 +1,22 @@
+{
+  "model": "KonSol EBAZ4205 ETH125 v1.3-test",
+  "include": [
+    "can@e0008000",
+    "can@e0009000",
+    "i2c@e0005000",
+    "spi@e0006000",
+    "spi@e000d000",
+    "flash@e2000000",
+    "ethernet@e000c000",
+    "sdhci@e0101000",
+    "usb@e0002000",
+    "usb@e0003000",
+    "uart0",
+    "spi1",
+    "i2c0",
+    "rtc",
+    "uartlite",
+    "bram"
+  ],
+  "status": {}
+}
