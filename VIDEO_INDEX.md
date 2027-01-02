@@ -1,5 +1,7 @@
 # EBAZ4205 — видеолетопись / Video index
 
+**[EBAZ-29.15 · KonSol DT Configurator v0.2](labs/EBAZ-29/part-15/README.md)** · [Видео](https://youtu.be/T-n03Cik7Qw) · [Комплект ZIP](labs/EBAZ-29/part-15/EBAZ-29.15.zip) · Создание DT v1.3 для ETH125 и проверка AXI GPIO.
+
 **[EBAZ-29.13 · Clock Inspector и KonSol v1.8.0](labs/EBAZ-29/part-13/README.md)** · [Видео](https://youtu.be/yr10Edn5t5k) · [KonSol](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-13/KonSol_EBAZ_Loader_v1.8.0.zip) · [Лабораторная ZIP](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-13/EBAZ-29.13.zip) · PLL, FCLK, GEM0 и потребители DT v1.2.
 
 **[EBAZ-29.12 · SLCR Inspector и KonSol v1.7.0](labs/EBAZ-29/part-12/README.md)** · [Видео](https://youtu.be/ih831w2juK0) · [KonSol](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-12/KonSol_EBAZ_Loader_v1.7.0.zip) · [Лабораторная ZIP](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-12/EBAZ-29.12.zip) · SYSCON / REGMAP, DT v1.2.

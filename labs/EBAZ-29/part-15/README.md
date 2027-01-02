@@ -2,7 +2,7 @@
 
 ![Иллюстрация конфигуратора](banner.jpg)
 
-[Комплект ZIP](EBAZ-29.15.zip) · [Конфигуратор Windows](KonSol-DT-Configurator-0.2.zip) · [Исходники](configurator/) · [Загрузчик и ETH125](KonSol_EBAZ_Loader_v1.8.0.zip) · [Результат сборки](configurator/out/eth125/) · [Контрольные суммы](SHA256SUMS)
+[Смотреть EBAZ-29.15 на YouTube](https://youtu.be/T-n03Cik7Qw) · [Комплект ZIP](EBAZ-29.15.zip) · [Конфигуратор Windows](KonSol-DT-Configurator-0.2.zip) · [Исходники](configurator/) · [Загрузчик и ETH125](KonSol_EBAZ_Loader_v1.8.0.zip) · [Результат сборки](configurator/out/eth125/) · [Контрольные суммы](SHA256SUMS)
 
 **Результат стенда.** EBAZ4205 XC7Z010 загрузила Linux 4.6.0-xilinx с деревом KonSol EBAZ4205 ETH125 v1.3-test GPIO. U-Boot 2015.07 и Linux управляли четырьмя состояниями LED6. Устройство 41200000.gpio зарегистрировано без привязанного драйвера. Проверен прямой доступ MMIO. Записи образов в NAND не требуются.
 

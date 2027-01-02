@@ -1,6 +1,6 @@
 # EBAZ-29. Собственный Device Tree для ETH125
 
-**[EBAZ-29.15 · KonSol DT Configurator v0.2](../labs/EBAZ-29/part-15/README.md)** · [Скачать конфигуратор](../labs/EBAZ-29/part-15/KonSol-DT-Configurator-0.2.zip) · [Комплект ZIP](../labs/EBAZ-29/part-15/EBAZ-29.15.zip) · DT v1.3-test GPIO, 45 узлов, LED6 проверен из U-Boot и Linux через MMIO. Драйвер GPIO_XILINX в ядре стенда отключён.
+**[EBAZ-29.15 · KonSol DT Configurator v0.2](../labs/EBAZ-29/part-15/README.md)** · [Видео](https://youtu.be/T-n03Cik7Qw) · [Скачать конфигуратор](../labs/EBAZ-29/part-15/KonSol-DT-Configurator-0.2.zip) · [Комплект ZIP](../labs/EBAZ-29/part-15/EBAZ-29.15.zip) · DT v1.3-test GPIO, 45 узлов, LED6 проверен из U-Boot и Linux через MMIO. Драйвер GPIO_XILINX в ядре стенда отключён.
 
 **[EBAZ-29.13 · Clock Inspector и KonSol v1.8.0](../labs/EBAZ-29/part-13/README.md)** · [Видео](https://youtu.be/yr10Edn5t5k) · [KonSol](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-13/KonSol_EBAZ_Loader_v1.8.0.zip) · [Лабораторная ZIP](https://github.com/AIDevelopersMonster/EBAZ4205/raw/main/labs/EBAZ-29/part-13/EBAZ-29.13.zip) · PLL, FCLK, GEM0 и потребители DT v1.2.
 
